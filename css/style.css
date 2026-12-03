@@ -1224,8 +1224,8 @@ body.lb-lock { overflow: hidden; }
 .mm-match-lines .s { stroke: #F24972; }
 .mm-mota { position: absolute; top: calc(48.3% - 4.5cqw); transform: translateX(-50%); display: grid; justify-items: center; gap: .9cqw; font-size: clamp(10px, 1.5cqw, 15px); font-weight: 600; white-space: nowrap; }
 .mm-mota i { width: 9cqw; height: 9cqw; border-radius: 50%; background: #0CC19E; display: grid; place-items: center; }
-.mm-mota i.own { background: #484985; }
-.mm-mota i.both { box-shadow: 0 0 0 .5cqw #fff, 0 0 0 1cqw #F24972; }
+.mm-mota i.own { background: #F24972; }
+.mm-mota i.both { box-shadow: 0 0 0 .5cqw #fff, 0 0 0 1cqw #2C1F47; }
 .mm-mota img { width: 62%; height: 62%; }
 .mm-person { position: absolute; display: flex; align-items: center; gap: 1.4cqw; margin: -4cqw 0 0 -4cqw; }
 .mm-person img { width: 8cqw; height: 8cqw; border-radius: 50%; object-fit: cover; border: .5cqw solid #fff; box-shadow: 0 6px 16px rgba(44, 31, 71, .18); flex: none; }
