@@ -415,6 +415,8 @@ figcaption.cap { font-size: 14px; color: var(--muted); margin-top: 12px; }
 .stack { display: grid; gap: clamp(16px, 2.4vw, 32px); }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); }
 @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+/* odd item count: last one sits centred at the same size */
+@media (min-width: 641px) { .pair--odd-center > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - clamp(16px, 2.4vw, 32px)) / 2); } }
 
 .swatches { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: clamp(12px, 2vw, 24px); }
 .swatch {
@@ -954,8 +956,8 @@ body.lb-lock { overflow: hidden; }
 .slideshow-frame .slide { grid-area: 1 / 1; width: 100%; height: auto; opacity: 0; }
 .slideshow-frame .slide.is-active { opacity: 1; }
 .slideshow-count { color: var(--muted); margin-left: 8px; font-variant-numeric: tabular-nums; }
-.stroke-visuals .slideshow-frame { position: relative; }
-.stroke-visuals .slideshow-frame::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 1px solid var(--line); border-radius: inherit; pointer-events: none; }
+/* stroke sits outside the frame so fading slides can never paint over it */
+.stroke-visuals .slideshow-frame { outline: 1px solid var(--line); outline-offset: 0; }
 .stroke-visuals .slideshow-frame .slide { outline: 0; }
 .figure video { display: block; width: 100%; height: auto; }
 .stroke-visuals figure video { outline: 1px solid var(--line); outline-offset: -1px; }
