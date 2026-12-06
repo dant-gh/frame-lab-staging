@@ -1355,3 +1355,7 @@ body.lb-lock { overflow: hidden; }
 .category-head { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
 .category-head > div { display: grid; gap: clamp(6px, 1vw, 12px); }
 @media (max-width: 720px) { .category-head { grid-template-columns: 1fr; } }
+
+/* Work-in-progress tag on case-study sections */
+.wip-tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #FFF4DB; color: #8A5A00; font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+.wip-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #F2A516; }
