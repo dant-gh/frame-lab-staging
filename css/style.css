@@ -1359,3 +1359,6 @@ body.lb-lock { overflow: hidden; }
 /* Work-in-progress tag on case-study sections */
 .wip-tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #FFF4DB; color: #8A5A00; font-size: 13px; font-weight: 700; letter-spacing: .02em; }
 .wip-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #F2A516; }
+
+/* 25% smaller figure grid (OPG product visuals) */
+@media (min-width: 721px) { .stack--75 { width: 75%; margin-inline: auto; } }
