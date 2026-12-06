@@ -1481,7 +1481,7 @@ body.lb-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .nf-loose { animation: none; } .nf-move { transition: none; } }
 
 /* ---------- Contact: content right, location accordion with map ---------- */
-.contact { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: none; gap: clamp(40px, 6vw, 96px); }
+.contact { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: var(--max); gap: clamp(40px, 6vw, 96px); }
 .contact-body { grid-column: 1; min-width: 0; }
 .contact-loc details > summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; cursor: pointer; }
 .contact-loc details > summary::-webkit-details-marker { display: none; }
@@ -1497,7 +1497,7 @@ body.lb-lock { overflow: hidden; }
 .map-canvas { position: relative; }
 .map-canvas > img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent), linear-gradient(#000 86%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, #000 82%, transparent), linear-gradient(#000 86%, transparent); mask-composite: intersect; }
 .map-pin { position: absolute; width: 0; height: 0; }
-.map-pin-dot { position: absolute; left: -19px; top: -19px; width: 38px; height: 38px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); display: grid; place-items: center; box-shadow: 0 0 0 6px rgba(255,255,255,.85); z-index: 1; }
+.map-pin-dot { position: absolute; left: -19px; top: -19px; width: 38px; height: 38px; border-radius: 50%; background: #fff; border: 2px solid #C4C4C0; display: grid; place-items: center; box-shadow: 0 0 0 6px rgba(255,255,255,.85); z-index: 1; }
 .map-pin-dot img { width: 13px; height: auto; display: block; }
 .map-pin::before { content: ""; position: absolute; left: -19px; top: -19px; width: 38px; height: 38px; border-radius: 50%; background: var(--red); opacity: .35; animation: map-pulse 2.4s ease-out infinite; }
 @keyframes map-pulse { 0% { transform: scale(1); opacity: .4; } 100% { transform: scale(2.4); opacity: 0; } }
