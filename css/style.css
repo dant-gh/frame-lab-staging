@@ -212,6 +212,35 @@ p { margin: 0; text-wrap: pretty; }
   .stamp::after { right: 8px; border-bottom-width: 3px; border-right-width: 3px; }
   .stamp-top, .stamp-foot { font-size: 12px; letter-spacing: .32em; }
   .stamp-main { font-size: 22px; letter-spacing: .08em; white-space: nowrap; line-height: 1.25; padding-block: 10px; border-block: 1.5px solid var(--red); }
+  /* the stamp is under construction too: the bottom-right L lost a screw,
+     hangs from its last nail and swings; every few seconds the whole badge jolts */
+  .stamp { pointer-events: auto; animation: stamp-jolt 6s var(--ease) infinite; }
+  .stamp::after { transform-origin: calc(100% - 1.5px) 1.5px; animation: stamp-swing 6s cubic-bezier(.45,0,.55,1) infinite; }
+  .stamp-nail { position: absolute; right: 6px; top: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px #fff; z-index: 1; }
+  .stamp:hover, .stamp:hover::after { animation-play-state: paused; }
+  .stamp:hover::after { transform: rotate(0deg); transition: transform .5s cubic-bezier(.3,1.5,.5,1); }
+  @keyframes stamp-swing {
+    0%   { transform: rotate(-24deg); }
+    6%   { transform: rotate(-44deg); }
+    14%  { transform: rotate(-12deg); }
+    24%  { transform: rotate(-36deg); }
+    34%  { transform: rotate(-18deg); }
+    46%  { transform: rotate(-31deg); }
+    58%  { transform: rotate(-22deg); }
+    72%  { transform: rotate(-28deg); }
+    86%  { transform: rotate(-25deg); }
+    100% { transform: rotate(-24deg); }
+  }
+  @keyframes stamp-jolt {
+    0%, 100% { transform: translateY(-50%) rotate(-8deg); }
+    2%  { transform: translateY(calc(-50% + 3px)) rotate(-6.5deg); }
+    4%  { transform: translateY(calc(-50% - 1px)) rotate(-9deg); }
+    6%  { transform: translateY(-50%) rotate(-8deg); }
+  }
+}
+@media (min-width: 1100px) and (prefers-reduced-motion: reduce) {
+  .stamp, .stamp::after { animation: none; }
+  .stamp::after { transform: rotate(-24deg); }
 }
 
 /* ---------- Category nav (work page) ---------- */
@@ -1067,6 +1096,8 @@ body.lb-lock { overflow: hidden; }
 @media (max-width: 640px) { .stills, .under-video .pair { grid-template-columns: 1fr; } }
 .video-embed video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
 .wall--tiles .tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wall--tiles .tile--video-contain { background: #fff; }
+.wall--tiles .tile--video-contain video { object-fit: contain; padding: 6%; }
 .about-meme { margin: clamp(8px, 2vw, 20px) 0 0; width: min(480px, 100%); }
 .about-meme img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
 .about-meme figcaption { margin-top: 6px; font-size: 12px; }
@@ -1451,7 +1482,7 @@ body.lb-lock { overflow: hidden; }
 
 /* ---------- Contact: content right, location accordion with map ---------- */
 .contact { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: none; gap: clamp(40px, 6vw, 96px); }
-.contact-body { grid-column: 2; min-width: 0; }
+.contact-body { grid-column: 1; min-width: 0; }
 .contact-loc details > summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; cursor: pointer; }
 .contact-loc details > summary::-webkit-details-marker { display: none; }
 .contact-loc summary > span:first-child { white-space: nowrap; }
