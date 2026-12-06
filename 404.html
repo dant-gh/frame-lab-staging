@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Lexend+Giga:wght@600&display=swap">
-  <link rel="stylesheet" href="/css/style.css?v=20261206b">
+  <link rel="stylesheet" href="/css/style.css?v=20261206f">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -31,12 +31,50 @@
   </header>
 
   <main>
-    <section class="wrap contact">
-      <div>
-        <span class="eyebrow">404</span>
-        <h1 style="margin-top:24px">This frame is empty.</h1>
-        <p class="lead" style="margin-top:24px">The page you were looking for has moved or never existed. Head back to the work, or <a href="/contact.html">say hi</a>.</p>
-        <a class="web-cta" href="/" style="margin-top:32px;background:var(--red)">Back to the work <span aria-hidden="true">↗</span></a>
+    <section class="wrap nf">
+      <figure class="nf-sheet" style="margin:0">
+        <svg viewBox="0 0 760 330" role="img" aria-label="404, where the zero is the Frame Lab mark with its bottom-right corner fallen out of place">
+          <!-- spec marks -->
+          <text class="nf-spec" x="8" y="18">GRID 24 × 24</text>
+          <text class="nf-spec" x="752" y="18" text-anchor="end">REV. 404</text>
+          <!-- left 4 -->
+          <text class="nf-four" x="40" y="250">4</text>
+          <!-- the zero: Frame Lab mark, top-left L in place -->
+          <g transform="translate(296 82)">
+            <rect class="nf-l" x="0" y="36" width="108" height="24"/>
+            <rect class="nf-l" x="0" y="36" width="24" height="132"/>
+            <!-- where the missing corner should be -->
+            <rect class="nf-ghost" x="120" y="0" width="24" height="132"/>
+            <rect class="nf-ghost" x="36" y="108" width="108" height="24"/>
+            <!-- the runaway corner -->
+            <g class="nf-move">
+              <g class="nf-loose">
+                <rect class="nf-l" x="120" y="0" width="24" height="132"/>
+                <rect class="nf-l" x="36" y="108" width="108" height="24"/>
+              </g>
+            </g>
+          </g>
+          <!-- right 4 -->
+          <text class="nf-four" x="560" y="250">4</text>
+          <!-- annotations -->
+          <circle class="nf-dot" cx="440" cy="120" r="3"/>
+          <path class="nf-note-line" d="M440 120 L470 64 H560"/>
+          <text class="nf-note" x="566" y="69">missing corner</text>
+          <circle class="nf-dot" cx="478" cy="262" r="3"/>
+          <path class="nf-note-line" d="M478 262 L512 296 H560"/>
+          <text class="nf-note" x="566" y="301">on a coffee break</text>
+        </svg>
+        <figcaption class="nf-cap"><strong>Fig. 404</strong> — Frame, incomplete</figcaption>
+      </figure>
+
+      <div class="nf-text">
+        <span class="eyebrow">Error 404 · Frame incomplete</span>
+        <h1>Oops. This page fell out of frame.</h1>
+        <p class="lead">We checked the grid, the safe space and behind the creative wall. Nothing. Somewhere out there, a corner of our logo is having the time of its life.</p>
+        <div class="nf-actions">
+          <a class="web-cta" href="/">Back to the work <span aria-hidden="true">↗</span></a>
+          <a class="chip" href="/contact.html">Say hi instead</a>
+        </div>
       </div>
     </section>
   </main>
@@ -52,6 +90,6 @@
     </div>
   </footer>
 
-  <script src="/js/main.js?v=20261206b"></script>
+  <script src="/js/main.js?v=20261206f"></script>
 </body>
 </html>
