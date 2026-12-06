@@ -1238,3 +1238,54 @@ body.lb-lock { overflow: hidden; }
 .mm-own { position: absolute; display: flex; align-items: center; gap: .8cqw; font-size: clamp(10px, 1.4cqw, 14px); font-weight: 700; color: #484985; }
 .mm-own img { width: 3.6cqw; height: 3.6cqw; border-radius: 50%; object-fit: cover; }
 @media (max-width: 560px) { .mm-mota { font-size: 9px; gap: 3px; } .mm-own { font-size: 9px; } }
+
+/* ---------- About hero (big type) ---------- */
+.about-hero { padding-block: clamp(64px, 11vw, 160px) clamp(24px, 4vw, 48px); }
+.about-line {
+  max-width: 15ch;
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(44px, 8.4vw, 132px);
+  line-height: .98;
+  letter-spacing: -.035em;
+  color: var(--text);
+  text-wrap: balance;
+}
+.about-line .w { display: inline-block; }
+.about-line .soft { font-weight: 400; color: var(--muted); }
+.js .about-line .w { animation: heroWord .8s var(--ease) both; animation-delay: calc(var(--i) * 70ms + 120ms); }
+@keyframes heroWord { from { opacity: 0; transform: translateY(.45em) rotate(3deg); } to { opacity: 1; transform: none; } }
+
+.hero-link {
+  position: relative;
+  color: var(--red);
+  text-decoration: none;
+  white-space: nowrap;
+  background: linear-gradient(var(--red), var(--red)) left 92% / 100% .07em no-repeat;
+  transition: background-size .45s var(--ease), color .3s var(--ease);
+  padding-inline: .04em;
+  margin-inline: -.04em;
+  border-radius: .08em;
+}
+.hero-link:hover, .hero-link:focus-visible { background-size: 100% 100%; color: var(--on-red); background-position: left bottom; }
+.hero-arrow { display: inline-block; font-size: .62em; vertical-align: .55em; margin-left: .06em; transition: transform .35s var(--ease); }
+.hero-link:hover .hero-arrow { transform: translate(.12em, -.12em); }
+
+.bull-sym { display: inline-block; color: var(--red); min-width: 2.1ch; font-variant-numeric: tabular-nums; }
+.bull:hover .bull-sym { cursor: default; }
+
+.about-bye {
+  display: flex; align-items: center; gap: .45em;
+  margin: clamp(28px, 4vw, 56px) 0 0;
+  font-size: clamp(22px, 2.6vw, 36px);
+  font-weight: 500;
+  color: var(--muted);
+}
+.bye-star { width: 1em; height: 1em; fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; animation: byeSpin 9s linear infinite; }
+.js .about-bye { animation: heroWord .8s var(--ease) both; animation-delay: 1.1s; }
+@keyframes byeSpin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .about-line .w, .js .about-bye, .bye-star { animation: none; }
+}

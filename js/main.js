@@ -165,3 +165,21 @@ document.querySelectorAll('.carousel').forEach((c) => {
     track.scrollBy({ left: step * +b.dataset.dir, behavior: 'smooth' });
   }));
 });
+
+/* About: "bull%&$" symbols scramble on load and on hover */
+(() => {
+  const el = document.querySelector('[data-scramble]');
+  if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const final = el.textContent, pool = '%&$#@!*?§';
+  let t;
+  const run = (ticks) => {
+    clearInterval(t);
+    let n = 0;
+    t = setInterval(() => {
+      if (++n >= ticks) { el.textContent = final; clearInterval(t); return; }
+      el.textContent = final.split('').map(() => pool[Math.floor(Math.random() * pool.length)]).join('');
+    }, 70);
+  };
+  setTimeout(() => run(18), 1000);
+  el.closest('.bull').addEventListener('mouseenter', () => run(12));
+})();
