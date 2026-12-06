@@ -954,7 +954,8 @@ body.lb-lock { overflow: hidden; }
 .slideshow-frame .slide { grid-area: 1 / 1; width: 100%; height: auto; opacity: 0; }
 .slideshow-frame .slide.is-active { opacity: 1; }
 .slideshow-count { color: var(--muted); margin-left: 8px; font-variant-numeric: tabular-nums; }
-.stroke-visuals .slideshow-frame { outline: 1px solid var(--line); outline-offset: -1px; }
+.stroke-visuals .slideshow-frame { position: relative; }
+.stroke-visuals .slideshow-frame::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 1px solid var(--line); border-radius: inherit; pointer-events: none; }
 .stroke-visuals .slideshow-frame .slide { outline: 0; }
 .figure video { display: block; width: 100%; height: auto; }
 .stroke-visuals figure video { outline: 1px solid var(--line); outline-offset: -1px; }
