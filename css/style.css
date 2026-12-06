@@ -1362,3 +1362,23 @@ body.lb-lock { overflow: hidden; }
 
 /* 25% smaller figure grid (OPG product visuals) */
 @media (min-width: 721px) { .stack--75 { width: 75%; margin-inline: auto; } }
+
+/* MotaMeet — On the web */
+.web-cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; padding: 14px 22px; border-radius: 999px; background: #F24972; color: #fff; font-weight: 700; text-decoration: none; transition: transform .25s var(--ease), background .25s; }
+.web-cta:hover { background: #d93a62; transform: translateY(-2px); }
+.web-cta span { transition: transform .25s var(--ease); }
+.web-cta:hover span { transform: translate(2px, -2px); }
+.web-stack { display: grid; gap: clamp(12px, 2vw, 24px); margin-bottom: clamp(12px, 2vw, 24px); }
+.web-shot { margin: 0; }
+.web-shot .figure { outline: 1px solid var(--line); outline-offset: -1px; }
+.web-shot figcaption { margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.web-steps { row-gap: clamp(20px, 3vw, 36px); }
+
+/* Sofascore — On the web */
+.web-cta--sofa { background: #374DF5; }
+.web-cta--sofa:hover { background: #2234C9; }
+.stage .web-browser { border-radius: clamp(6px, 1vw, 14px); }
+.stage .web-phone { border: clamp(3px, .5vw, 7px) solid #151515; border-radius: clamp(14px, 2.4vw, 34px); background: #151515; }
+.web-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px) clamp(12px, 2vw, 24px); margin-top: clamp(20px, 3vw, 36px); }
+.web-grid .stage { aspect-ratio: 4 / 3; }
+@media (max-width: 760px) { .web-grid { grid-template-columns: 1fr; } }
