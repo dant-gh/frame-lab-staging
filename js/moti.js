@@ -271,9 +271,8 @@
     window.__moti = S;
   };
 
-  const reactions = buttons.filter((b) => POSE[b.dataset.trigger] || /^motiTurn|motiJump/.test(b.dataset.trigger));
   buttons.forEach((b) => b.addEventListener('click', () => fire(b.dataset.trigger)));
-  canvas.addEventListener('click', () => { if (reactions.length) fire(reactions[Math.floor(Math.random() * reactions.length)].dataset.trigger); });
+  canvas.addEventListener('click', () => fire('motiLaugh')); // tapping Moti makes him laugh
   window.addEventListener('resize', resize);
   if (stageEl && 'ResizeObserver' in window) new ResizeObserver(resize).observe(stageEl);
   if ('IntersectionObserver' in window) {

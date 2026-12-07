@@ -539,8 +539,6 @@ figcaption.cap { font-size: 14px; color: var(--muted); margin-top: 12px; }
   letter-spacing: var(--title-tracking);
   font-size: clamp(20px, 3.2vw, 40px);
   text-decoration: none;
-  background: linear-gradient(var(--red), var(--red)) left bottom / 100% 3px no-repeat;
-  padding-bottom: 6px;
   overflow-wrap: anywhere;
   transition: color .2s;
 }
@@ -1360,7 +1358,6 @@ body.lb-lock { overflow: hidden; }
   gap: clamp(22px, 3vw, 36px);
   overflow: hidden;
 }
-.tier::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--red); }
 .tier-head { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px clamp(16px, 2.4vw, 32px); }
 .tier-num { grid-row: span 2; font-size: clamp(52px, 7vw, 104px); font-weight: 800; letter-spacing: -.04em; line-height: .85; }
 .tier-head h3 { font-size: clamp(26px, 3.2vw, 44px); letter-spacing: -.02em; line-height: 1.05; align-self: end; }
@@ -1522,3 +1519,50 @@ body.lb-lock { overflow: hidden; }
 .reel figcaption { font-size: 13px; color: var(--muted); }
 @media (max-width: 860px) { .reels { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Contact photo: black and white, two short red L shapes from the Frame Lab mark hugging opposite corners */
+.contact-photo { --t: clamp(5px, .7vw, 8px); --g: clamp(8px, 1.1vw, 12px);
+  /* the mark's proportions: bars 4 thick, arms 18 across and 22 down */ --arm-x: calc(var(--t) * 4.5); --arm-y: calc(var(--t) * 5.5);
+  position: relative; margin: 0; width: min(100%, 308px);
+  padding: calc(var(--t) + var(--g)); }
+.cp-l::before, .cp-l::after { content: ""; position: absolute; background: var(--red); }
+.cp-l--tl::before { left: 0; top: 0; width: var(--arm-x); height: var(--t); }
+.cp-l--tl::after { left: 0; top: 0; width: var(--t); height: var(--arm-y); }
+.cp-l--br::before { right: 0; bottom: 0; width: var(--arm-x); height: var(--t); }
+.cp-l--br::after { right: 0; bottom: 0; width: var(--t); height: var(--arm-y); }
+.cp-img { position: relative; overflow: hidden; aspect-ratio: 1; background: #F4F4F2; }
+.cp-img img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+/* phones and narrow tablets: one column, photo right under the email address */
+/* right column on desktop: photo, and under it the map, its left edge on the photo's left edge */
+.contact-side { grid-column: 2; align-self: start; justify-self: start; margin-left: clamp(0px, 3vw, 48px); display: grid; gap: clamp(20px, 2.4vw, 32px); width: calc(100% - clamp(0px, 3vw, 48px)); justify-items: start; }
+.side-map { margin-left: var(--cp-pad); width: min(calc(2 * (308px - 2 * var(--cp-pad))), calc(100% - var(--cp-pad))); } /* twice the photo, as far as the column allows */
+.side-map .map-pin-label { position: absolute; left: 28px; top: -14px; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; z-index: 1; }
+.contact-side { --cp-pad: calc(clamp(5px, .7vw, 8px) + clamp(8px, 1.1vw, 12px)); }
+/* desktop: the map lives under the photo, so "Based in" is a plain row */
+@media (min-width: 861px) {
+  .contact-loc details > .map-frame, .contact-loc .loc-chev { display: none; }
+  .contact-loc details > summary { cursor: default; pointer-events: none; }
+  .contact-loc summary:hover .loc-value { color: var(--text); }
+}
+/* phones and narrow tablets: one column, photo right under the email address, map back in the accordion */
+@media (max-width: 860px) {
+  .contact { gap: 0; }
+  .contact-body, .contact-side { display: contents; }
+  .contact-body > .contact-list, .contact-body > .services { order: 2; }
+  .side-map { display: none; }
+  .contact-photo { grid-column: 1; order: 1; justify-self: start; width: min(100%, 196px); margin-top: 28px; }
+}
+
+/* email + copy button */
+.mail-row { display: flex; align-items: center; gap: 10px; margin-top: 36px; flex-wrap: wrap; }
+.mail-row .contact-mail { margin-top: 0; }
+.copy-mail { position: relative; display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s; }
+.copy-mail:hover, .copy-mail:focus-visible { color: var(--red); border-color: var(--red); }
+.copy-mail svg { grid-area: 1 / 1; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: opacity .2s, transform .2s; }
+.copy-mail .ic-done { opacity: 0; transform: scale(.6); }
+.copy-mail.is-done { color: var(--red); border-color: var(--red); }
+.copy-mail.is-done .ic-copy { opacity: 0; transform: scale(.6); }
+.copy-mail.is-done .ic-done { opacity: 1; transform: none; }
+.copy-tip { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 4px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.copy-mail.is-done .copy-tip:not(:empty) { opacity: 1; }
+@media (max-width: 860px) { .mail-row { margin-top: 28px; } .copy-mail { width: 34px; height: 34px; } .copy-mail svg { width: 16px; height: 16px; } }

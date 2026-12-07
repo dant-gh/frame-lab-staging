@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Lexend+Giga:wght@600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261208e">
+  <link rel="stylesheet" href="css/style.css?v=20261208k">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -43,8 +43,11 @@
     <section class="wrap contact">
       <div class="contact-body">
         <h1>Have a project in mind? Let’s frame it together.</h1>
-        <p class="lead" style="margin-top:24px">I’m currently taking on new projects for early 2027. Tell me a little about what you’re building — a product, a brand or a story in motion — and I’ll get back to you within two working days.</p>
-        <a class="contact-mail" href="mailto:danko.tantegl@gmail.com">danko.tantegl@gmail.com</a>
+        <p class="lead" style="margin-top:24px">Tell me a little about what you’re building — a product, a brand or a story in motion.</p>
+        <div class="mail-row">
+          <a class="contact-mail" href="mailto:danko.tantegl@gmail.com">danko.tantegl@gmail.com</a>
+          <button type="button" class="copy-mail" data-copy="danko.tantegl@gmail.com" aria-label="Copy email address"><svg class="ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="copy-tip" role="status" aria-live="polite"></span></button>
+        </div>
         <ul class="contact-list">
           <li class="contact-loc">
             <details>
@@ -64,6 +67,20 @@
           <span>Websites</span><span>Mobile apps</span><span>UI / UX</span><span>Visual identity</span><span>Logo design</span><span>Animation</span>
         </div>
       </div>
+      <div class="contact-side">
+        <figure class="contact-photo">
+          <span class="cp-l cp-l--tl" aria-hidden="true"></span>
+          <span class="cp-l cp-l--br" aria-hidden="true"></span>
+          <div class="cp-img"><img src="assets/contact/danko.jpg" alt="Danko Tantegl" width="800" height="800"></div>
+        </figure>
+        <div class="side-map"><div class="map-canvas">
+                <img src="assets/contact/europe-map.svg" alt="Map of Europe with Zagreb, Croatia marked" width="402" height="375">
+                <span class="map-pin" style="left:49.97%;top:68.51%">
+                  <span class="map-pin-dot"><img src="assets/brand/framelab-mark.svg" alt="" width="12" height="14"></span>
+                  <span class="map-pin-label">Zagreb</span>
+                </span>
+              </div></div>
+      </div>
     </section>
   </main>
 
@@ -78,6 +95,14 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261208e"></script>
+  <script>
+    document.querySelectorAll('.copy-mail').forEach((b) => b.addEventListener('click', async () => {
+      const tip = b.querySelector('.copy-tip');
+      try { await navigator.clipboard.writeText(b.dataset.copy); tip.textContent = 'Copied'; }
+      catch (e) { tip.textContent = 'Press ⌘C / Ctrl+C'; const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+      b.classList.add('is-done'); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('is-done'); tip.textContent = ''; }, 1600);
+    }));
+  </script>
+  <script src="js/main.js?v=20261208k"></script>
 </body>
 </html>
