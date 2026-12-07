@@ -98,6 +98,12 @@
           if (fr[0].type === 'KeyFrameId' || key === 'opacity') { if (key === 'opacity') { if (mix >= 0.5) c[key] = v; continue; } if (mix >= 0.5 || c[key] === undefined) c[key] = v; continue; }
           if (fr[0].type === 'KeyFrameColor') { c[key] = mix >= 1 ? v : lerpColor(c[key] ?? 0, v, mix); continue; }
           const cur = this.get(c, key);
+          // Frame Lab: a mirror flip (scale changing sign, like the hair on Point Left) snaps at mix 0.5 the way it
+          // does in Turn Left, instead of squeezing through zero while a pose blends in or out
+          if ((key === 'scaleX' || key === 'scaleY') && mix < 1 && cur * v < 0) {
+            c[key] = (mix >= 0.5 ? Math.sign(v) : Math.sign(cur)) * (Math.abs(cur) + (Math.abs(v) - Math.abs(cur)) * mix);
+            continue;
+          }
           c[key] = mix === 1 ? v : cur + (v - cur) * mix;
         }
       }

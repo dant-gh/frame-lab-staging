@@ -25,7 +25,8 @@
   const clamp01 = (v) => Math.max(0, Math.min(1, v));
   const easeInOut = (p) => 0.5 - 0.5 * Math.cos(Math.PI * clamp01(p));
   const S = {
-    moti: null, ctx: null, dur: {}, scale: 1, frame: 0, ready: false, gestures: [], timers: [],
+    moti: null, ctx: null, dur: {}, scale: 1, frame: 0, ready: false, gestures: [], timers: [], pending: null, pointEnd: {},
+    point: { anim: null, p: 0, target: 0, rate: 1, last: 0, holdUntil: 0 },
     turn: { anim: null, p: 0, target: 0, rate: SPEED, pending: null, last: 0 },
     walk: { from: 0, to: 0, t0: 0, dur: 0.3 },
     gait: GAITS.walk, x: 0, last: 0,
@@ -79,7 +80,25 @@
       const mix = clamp01(Math.min(g.blendIn ? (t - g.t0) / FADE : 1, 1 - (t - g.end) / FADE));
       layers.push({ anim: g.name, t: Math.min((t - g.t0) * g.rate, d[g.name] - 1e-3), mix });
     }
+    updatePoint(t);
+    if (S.point.anim) layers.push({ anim: S.point.anim, t: Math.max(0, S.point.p), mix: 1 });
     return layers;
+  }
+
+  // --- pointing: Point Left / Right turn the head and flip the hair exactly like Turn Left / Right, so they
+  // are played the same way: never blended, the timeline scrubs forward into the pose, holds, and scrubs back.
+  const POINT_HOLD = 0.85; // s in the pose
+  function startPoint(name) {
+    S.point = { anim: name, p: 0, target: S.pointEnd[name], rate: 1, last: now(), holdUntil: now() + S.pointEnd[name] + POINT_HOLD };
+  }
+  function unwindPoint() { if (S.point.anim) { S.point.target = 0; S.point.rate = SPEED; } }
+  function updatePoint(t) {
+    const P = S.point;
+    if (!P.anim) return;
+    const dt = Math.min(0.1, Math.max(0, t - P.last)); P.last = t;
+    P.p = P.p < P.target ? Math.min(P.target, P.p + dt * P.rate) : Math.max(P.target, P.p - dt * P.rate);
+    if (P.target > 0 && t >= P.holdUntil) unwindPoint();
+    if (P.target === 0 && P.p <= 0) P.anim = null;
   }
 
   // --- moving: run / walk off one side, come back in from the other, stop in the middle and face us ---
@@ -87,7 +106,6 @@
   const setWalking = (on, dur = 0.3) => { S.walk = { from: walkNow(), to: on ? 1 : 0, t0: now(), dur }; };
   const edge = () => (canvas.width / 2) / S.scale + SIDE;
   function move(dir, kind) {
-    clearLater();
     const gait = GAITS[kind];
     S.gait = gait;
     face(dir);
@@ -172,6 +190,7 @@
     requestAnimationFrame(draw);
     const t = now(), dt = Math.min(0.05, Math.max(0, t - S.last)); S.last = t;
     updateLoco(t, dt);
+    flushPending();
     const ctx = S.ctx;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -180,35 +199,75 @@
     if (window.motiTeeth) window.motiTeeth(ctx, S.moti, S.scale);
   }
 
+  // Front poses (wave, point, laugh…) are authored facing us; mixed with a side-on turn or a walk they
+  // pull the rig apart. So a pose never plays while he is turned: pressed mid-turn he turns back first,
+  // pressed mid-walk/run it plays as soon as he has stopped and faces us. Turning or setting off ends a
+  // running pose first (a short blend) so the two never overlap. Jump is fine side-on and plays any time.
+  const isTurned = () => S.turn.p > 0 || S.turn.target > 0 || S.turn.pending || !!S.point.anim;
+  const posesBusy = () => S.gestures.some((g) => g.name !== 'Jump' && now() < g.end + FADE);
+  function endPoses() {
+    const t = now();
+    S.gestures.forEach((g) => { if (g.name !== 'Jump') g.end = Math.min(g.end, t); });
+    S.pending = null;
+  }
+  // run fn once any running pose has blended out
+  function afterPoses(fn) {
+    clearLater();
+    let wait = posesBusy() ? FADE * 1000 + 20 : 0;
+    endPoses();
+    if (S.point.anim) { unwindPoint(); wait = Math.max(wait, (S.point.p / S.point.rate) * 1000 + 30); }
+    if (wait) later(wait, fn); else fn();
+  }
+  const play = (name) => {
+    if (/^Point/.test(name)) { endPoses(); startPoint(name); } else gesture(name);
+  };
+  function pose(name) {
+    if (S.loco || isTurned()) {
+      S.pending = name;
+      if (!S.loco) { clearLater(); face(0); unwindPoint(); }
+      return;
+    }
+    play(name);
+  }
+  function flushPending() {
+    if (S.pending && !S.loco && !isTurned()) { const n = S.pending; S.pending = null; play(n); }
+  }
+  const turn = (dir) => { if (S.loco) return; afterPoses(() => { face(dir); later(1300, () => face(0)); }); };
   const ACTIONS = {
-    motiTurnLeft: () => { if (S.loco) return; clearLater(); face(-1); later(1300, () => face(0)); },
-    motiTurnRight: () => { if (S.loco) return; clearLater(); face(1); later(1300, () => face(0)); },
+    motiTurnLeft: () => turn(-1),
+    motiTurnRight: () => turn(1),
     motiJump: () => gesture('Jump', 1, false),
-    runLeft: () => move(-1, 'run'),
-    runRight: () => move(1, 'run'),
-    walkLeft: () => move(-1, 'walk'),
-    walkRight: () => move(1, 'walk'),
+    runLeft: () => afterPoses(() => move(-1, 'run')),
+    runRight: () => afterPoses(() => move(1, 'run')),
+    walkLeft: () => afterPoses(() => move(-1, 'walk')),
+    walkRight: () => afterPoses(() => move(1, 'walk')),
   };
   const fire = (name) => {
     if (!S.ready || !name) return;
-    if (ACTIONS[name]) ACTIONS[name](); else if (POSE[name]) gesture(POSE[name]);
+    if (ACTIONS[name]) ACTIONS[name](); else if (POSE[name]) pose(POSE[name]);
   };
 
   const load = (src) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const start = async () => {
     try {
       await load('../js/vendor/moti/moti_data.js');
-      await load('../js/vendor/moti/moti_renderer.js');
+      await load('../js/vendor/moti/moti_renderer.js?v=2');
       await load('../js/vendor/moti/moti_teeth.js').catch(() => {});
     } catch (e) { return; }
     S.moti = new window.Moti(window.MOTI_DATA);
     for (const name of Object.keys(S.moti.anims)) { const a = S.moti.anims[name]; S.dur[name] = a.duration / a.fps; }
+    // where each Point animation's motion ends (its last changing keyframe): the pose is held from there
+    for (const name of ['Point Left', 'Point Right']) {
+      const a = S.moti.anims[name];
+      let f = 0; for (const o of a.objects) for (const pr of o.props) { const fr = pr.frames; for (let i = 1; i < fr.length; i++) if (fr[i].v !== fr[i - 1].v) f = Math.max(f, fr[i].f); }
+      S.pointEnd[name] = f / a.fps;
+    }
     S.ctx = canvas.getContext('2d');
     resize();
     S.ready = true;
     S.last = now();
     requestAnimationFrame(draw);
-    gesture('Wave');
+    pose('Wave');
     window.__moti = S;
   };
 
