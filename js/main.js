@@ -166,3 +166,41 @@ document.querySelectorAll('.carousel').forEach((c) => {
   }));
 });
 
+
+// ---------- Resume timeline: rail fills with scroll, active company, counting numbers ----------
+(() => {
+  const tl = document.querySelector('.cv-timeline');
+  if (!tl) return;
+  const items = [...tl.querySelectorAll('.cv-item')];
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = tl.getBoundingClientRect();
+    const mid = window.innerHeight * 0.55;
+    tl.style.setProperty('--p', Math.min(1, Math.max(0, (mid - r.top) / r.height)).toFixed(4));
+    let active = null;
+    items.forEach((it) => { const b = it.getBoundingClientRect(); if (b.top < mid && b.bottom > mid * 0.4) active = it; });
+    items.forEach((it) => it.classList.toggle('is-active', it === active));
+  };
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
+  update();
+
+  const nums = document.querySelectorAll('.cv-stats [data-count]');
+  if (calm || !('IntersectionObserver' in window)) return;
+  nums.forEach((n) => { n.textContent = '0'; });
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    const n = e.target, to = +n.dataset.count, t0 = performance.now(), dur = 1400;
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
+      n.textContent = Math.round(to * ease);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }), { threshold: 0.6 });
+  nums.forEach((n) => io.observe(n));
+})();
