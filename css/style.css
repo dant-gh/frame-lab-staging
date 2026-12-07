@@ -1172,8 +1172,9 @@ body.lb-lock { overflow: hidden; }
 .ui-row figure:nth-child(2) { margin-top: clamp(14px, 3vw, 44px) !important; }
 .ui-row .cap { margin-top: 12px; text-align: center; }
 .ui-row--dark .cap { color: rgba(255, 255, 255, .72); }
-.moti-stage { position: relative; display: grid; justify-items: center; gap: 20px; padding: clamp(20px, 4vw, 48px); background: #F4F4F2; border-radius: var(--radius); }
-#moti-canvas { display: block; width: min(460px, 100%); aspect-ratio: 1; cursor: pointer; }
+.moti-stage { --moti-pad: clamp(20px, 4vw, 48px); position: relative; display: grid; justify-items: center; gap: 20px; padding: var(--moti-pad); background: #F4F4F2; border-radius: var(--radius); overflow: hidden; }
+/* full stage width, so Moti can walk and run out past the edges */
+#moti-canvas { display: block; width: calc(100% + 2 * var(--moti-pad)); margin-inline: calc(-1 * var(--moti-pad)); height: min(460px, calc(100vw - 80px)); cursor: pointer; }
 .moti-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .moti-btn { background: #fff; color: var(--text); cursor: pointer; font-family: inherit; }
 .map-frame { outline: 1px solid var(--line); outline-offset: -1px; }

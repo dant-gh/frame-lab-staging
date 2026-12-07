@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Lexend+Giga:wght@600&display=swap">
-  <link rel="stylesheet" href="../css/style.css?v=20261207g">
+  <link rel="stylesheet" href="../css/style.css?v=20261208b">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -56,7 +56,7 @@
     <section class="wrap">
       <div class="moti-stage reveal">
         <canvas id="moti-canvas" width="900" height="900" aria-label="Moti, the animated MotaMeet character. Use the buttons to make him react."></canvas>
-        <div class="moti-actions" role="group" aria-label="Make Moti react"><button type="button" class="chip moti-btn" data-trigger="motiWave">Wave</button><button type="button" class="chip moti-btn" data-trigger="motiJump">Jump</button><button type="button" class="chip moti-btn" data-trigger="motiLaugh">Laugh</button><button type="button" class="chip moti-btn" data-trigger="motiDelight">Delight</button><button type="button" class="chip moti-btn" data-trigger="motiSurprised">Surprised</button><button type="button" class="chip moti-btn" data-trigger="motiShrug">Shrug</button><button type="button" class="chip moti-btn" data-trigger="motiTurnLeft">Turn left</button><button type="button" class="chip moti-btn" data-trigger="motiTurnRight">Turn right</button><button type="button" class="chip moti-btn" data-trigger="motiPointLeft">Point left</button><button type="button" class="chip moti-btn" data-trigger="motiPointRight">Point right</button></div>
+        <div class="moti-actions" role="group" aria-label="Make Moti react"><button type="button" class="chip moti-btn" data-trigger="motiWave">Wave</button><button type="button" class="chip moti-btn" data-trigger="motiJump">Jump</button><button type="button" class="chip moti-btn" data-trigger="motiLaugh">Laugh</button><button type="button" class="chip moti-btn" data-trigger="motiDelight">Delight</button><button type="button" class="chip moti-btn" data-trigger="motiSurprised">Surprised</button><button type="button" class="chip moti-btn" data-trigger="motiShrug">Shrug</button><button type="button" class="chip moti-btn" data-trigger="motiTurnLeft">Turn left</button><button type="button" class="chip moti-btn" data-trigger="motiTurnRight">Turn right</button><button type="button" class="chip moti-btn" data-trigger="motiPointLeft">Point left</button><button type="button" class="chip moti-btn" data-trigger="motiPointRight">Point right</button><button type="button" class="chip moti-btn" data-trigger="walkLeft">Walk left</button><button type="button" class="chip moti-btn" data-trigger="walkRight">Walk right</button><button type="button" class="chip moti-btn" data-trigger="runLeft">Run left</button><button type="button" class="chip moti-btn" data-trigger="runRight">Run right</button></div>
       </div>
       <p class="credits" style="margin-top:14px">Live, not a video. Tap a command, or tap Moti himself for a surprise.</p>
     </section>
@@ -93,7 +93,7 @@
     <section class="wrap case-section">
       <div class="case-text reveal">
         <div><span class="eyebrow">04</span><h2 style="margin-top:14px">And on the web</h2></div>
-        <div><p>On the web the same file runs through Rive’s web runtime. That is exactly what you are playing with above: the file and triggers from the apps, loaded only when it scrolls into view so the page stays light.</p><p>Moti also guides visitors on the MotaMeet website, explaining how it works one step at a time, with the full range of expressions shown below.</p><a class="web-cta" href="https://motameet.com/" target="_blank" rel="noopener">Check Moti out on web <span aria-hidden="true">↗</span></a></div>
+        <div><p>On the web, Moti runs on MotaMeet’s own lightweight renderer, which draws his rig and animations straight from the same Rive file. That is what you are playing with above: the reactions from the apps, plus a walk and a run coded on top of the rig, loaded only when it scrolls into view so the page stays light.</p><p>Moti also guides visitors on the MotaMeet website, explaining how it works one step at a time, with the full range of expressions shown below.</p><a class="web-cta" href="https://motameet.com/" target="_blank" rel="noopener">Check Moti out on web <span aria-hidden="true">↗</span></a></div>
       </div>
       <figure class="figure figure--natural reveal" style="margin:0;background:#fff;outline:1px solid var(--line);outline-offset:-1px;padding:clamp(16px,3vw,40px) 0"><img src="../assets/projects/moti-rive/character-overview.png" alt="Five Moti poses and expressions from the Rive file" loading="lazy" width="1776" height="348"></figure>
     </section>
@@ -127,8 +127,7 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261207g"></script>
-  <script src="../js/vendor/rive.js"></script>
-  <script src="../js/moti.js?v=20261207g"></script>
+  <script src="../js/main.js?v=20261208b"></script>
+  <script src="../js/moti.js?v=20261208b"></script>
 </body>
 </html>
