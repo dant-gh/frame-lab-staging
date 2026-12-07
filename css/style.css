@@ -1172,7 +1172,7 @@ body.lb-lock { overflow: hidden; }
 .ui-row figure:nth-child(2) { margin-top: clamp(14px, 3vw, 44px) !important; }
 .ui-row .cap { margin-top: 12px; text-align: center; }
 .ui-row--dark .cap { color: rgba(255, 255, 255, .72); }
-.moti-stage { display: grid; justify-items: center; gap: 20px; padding: clamp(20px, 4vw, 48px); background: #F4F4F2; border-radius: var(--radius); }
+.moti-stage { position: relative; display: grid; justify-items: center; gap: 20px; padding: clamp(20px, 4vw, 48px); background: #F4F4F2; border-radius: var(--radius); }
 #moti-canvas { display: block; width: min(460px, 100%); aspect-ratio: 1; cursor: pointer; }
 .moti-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .moti-btn { background: #fff; color: var(--text); cursor: pointer; font-family: inherit; }
