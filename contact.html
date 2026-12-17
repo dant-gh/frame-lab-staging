@@ -18,8 +18,8 @@
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Lexend+Giga:wght@600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261208o">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Lexend+Giga:wght@600&family=Sora:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=20261212g">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -32,7 +32,8 @@
         <span class="brand-by">by Danko Tantegl</span>
       </a>
       <nav class="nav" aria-label="Main">
-        <a href="index.html">Work</a>
+        <a href="index.html">Hi</a>
+        <a href="work.html">Work</a>
         <a href="about.html">About</a>
         <a href="contact.html" aria-current="page">Contact</a>
       </nav>
@@ -40,9 +41,11 @@
   </header>
 
   <main>
-    <section class="wrap contact">
-      <div class="contact-body">
-        <h1>Have a project in mind? Let’s frame it together.</h1>
+    <section class="fx fx-hero fx-contact" aria-labelledby="contactTitle">
+    <canvas class="fx-canvas" data-bp="contact" aria-hidden="true"></canvas>
+    <div class="wrap contact">
+      <div class="contact-body" data-bp-avoid>
+        <h1 id="contactTitle">Have a project in mind? Let’s <em>frame it</em> together.</h1>
         <p class="lead" style="margin-top:24px">Tell me a little about what you’re building — a product, a brand or a story in motion.</p>
         <div class="mail-row">
           <a class="contact-mail" href="mailto:danko.tantegl@gmail.com">danko.tantegl@gmail.com</a>
@@ -52,7 +55,7 @@
           <li class="contact-loc">
             <details>
               <summary><span>Based in</span><span class="loc-value">Zagreb, Croatia · working remotely<svg class="loc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
-              <div class="map-frame"><div class="map-canvas">
+              <div class="map-frame"><div class="map-canvas" style="--px:49.97%;--py:68.51%">
                 <img src="assets/contact/europe-map.svg" alt="Map of Europe with Zagreb, Croatia marked" width="402" height="375" loading="lazy">
                 <span class="map-pin" style="left:49.97%;top:68.51%">
                   <span class="map-pin-dot"><img src="assets/brand/framelab-mark.svg" alt="" width="12" height="14"></span>
@@ -68,12 +71,13 @@
         </div>
       </div>
       <div class="contact-side">
-        <figure class="contact-photo">
+        <figure class="contact-photo" data-bp-avoid>
           <span class="cp-l cp-l--tl" aria-hidden="true"></span>
           <span class="cp-l cp-l--br" aria-hidden="true"></span>
           <div class="cp-img"><img src="assets/contact/danko.jpg" alt="Danko Tantegl" width="800" height="800"></div>
+
         </figure>
-        <div class="side-map"><div class="map-canvas">
+        <div class="side-map" data-bp-avoid><div class="map-canvas" style="--px:49.97%;--py:68.51%">
                 <img src="assets/contact/europe-map.svg" alt="Map of Europe with Zagreb, Croatia marked" width="402" height="375">
                 <span class="map-pin" style="left:49.97%;top:68.51%">
                   <span class="map-pin-dot"><img src="assets/brand/framelab-mark.svg" alt="" width="12" height="14"></span>
@@ -81,6 +85,7 @@
                 </span>
               </div></div>
       </div>
+    </div>
     </section>
   </main>
 
@@ -103,6 +108,8 @@
       b.classList.add('is-done'); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('is-done'); tip.textContent = ''; }, 1600);
     }));
   </script>
-  <script src="js/main.js?v=20261208o"></script>
+  <script src="js/main.js?v=20261212g"></script>
+  <script src="js/map-dots.js?v=20261212g"></script>
+  <script src="js/blueprint.js?v=20261212g"></script>
 </body>
 </html>

@@ -1,7 +1,18 @@
 // Header border on scroll
 const header = document.querySelector('.site-header');
-const onScroll = () => header && header.classList.toggle('is-scrolled', window.scrollY > 8);
+// (the solid background only appears while the header is shown again mid-page; see the hide/show block below)
+const onScroll = () => { if (header && window.scrollY <= 8) header.classList.remove('is-scrolled'); };
 onScroll();
+if (header && window.scrollY > 8) header.classList.add('is-scrolled');
+// Over a dark hero the header starts transparent and inverted
+const darkHero = document.querySelector('.fx-hero');
+if (header && darkHero) {
+  header.classList.add('on-dark');
+  darkHero.classList.add('under-header');
+  const setH = () => document.documentElement.style.setProperty('--hh', header.offsetHeight + 'px');
+  setH();
+  window.addEventListener('resize', setH);
+}
 window.addEventListener('scroll', onScroll, { passive: true });
 
 // Reveal elements as they enter the viewport
@@ -203,4 +214,95 @@ document.querySelectorAll('.carousel').forEach((c) => {
     requestAnimationFrame(step);
   }), { threshold: 0.6 });
   nums.forEach((n) => io.observe(n));
+})();
+
+// Hide the header while scrolling down (it slides out as it is, no background first),
+// bring it back on any scroll up — then with its solid background
+(() => {
+  if (!header) return;
+  let lastY = window.scrollY, ticking = false, t;
+  const update = () => {
+    const y = window.scrollY, dy = y - lastY;
+    if (y <= 8) { header.classList.remove('is-hidden', 'is-scrolled'); clearTimeout(t); }
+    else if (dy > 4 && !header.contains(document.activeElement)) {
+      if (!header.classList.contains('is-hidden')) {
+        header.classList.add('is-hidden');
+        clearTimeout(t);   // swap to the solid look only once it is out of view
+        t = setTimeout(() => header.classList.contains('is-hidden') && header.classList.add('is-scrolled'), 460);
+      }
+    } else if (dy < -4) { clearTimeout(t); header.classList.add('is-scrolled'); header.classList.remove('is-hidden'); }
+    if (Math.abs(dy) > 4 || y <= 8) lastY = y;
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  header.addEventListener('focusin', () => { header.classList.remove('is-hidden'); if (window.scrollY > 8) header.classList.add('is-scrolled'); });
+})();
+
+// Work page: floating "See work" button — on once "From strategy to design" scrolls in, off again when the work sections are reached
+(() => {
+  const btn = document.querySelector('.float-work');
+  const start = document.getElementById('how-i-work');
+  const work = document.getElementById('product-design') || document.querySelector('.hi-next');   // Hi page: hide at the closing "See work" row
+  if (!btn || !start || !work) return;
+  const update = () => {
+    const vh = innerHeight;
+    const on = start.getBoundingClientRect().top < vh * 0.6 && work.getBoundingClientRect().top > vh * 0.85;
+    btn.classList.toggle('is-on', on);
+    btn.setAttribute('aria-hidden', on ? 'false' : 'true');
+    btn.tabIndex = on ? 0 : -1;
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+
+// Mobile: tabs move into a drawer behind a menu button on the right
+(() => {
+  if (!header) return;
+  const nav = header.querySelector('.nav'), wrap = header.querySelector('.wrap');
+  if (!nav || !wrap) return;
+  nav.id = nav.id || 'site-nav';
+  nav.querySelectorAll('a').forEach((a, i) => { a.dataset.i = String(i + 1).padStart(2, '0'); });
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'menu-btn';
+  btn.setAttribute('aria-controls', nav.id); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Menu');
+  btn.innerHTML = '<span aria-hidden="true"></span>';
+  wrap.appendChild(btn);
+  const mq = window.matchMedia('(max-width: 720px)');
+  const set = (open) => {
+    header.classList.toggle('menu-open', open);
+    document.documentElement.classList.toggle('menu-lock', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    if (open) header.classList.remove('is-hidden');
+  };
+  btn.addEventListener('click', () => set(!header.classList.contains('menu-open')));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && header.classList.contains('menu-open')) { set(false); btn.focus(); } });
+  mq.addEventListener('change', () => set(false));
+})();
+
+// Skills ticker: keep enough copies of the list that the loop never shows a gap, at any screen width
+(() => {
+  document.querySelectorAll('.fx-ticker-track').forEach((track) => {
+    const box = track.parentElement;
+    const set = [...track.children].slice(0, track.children.length);
+    // one "unit" = the first full list (items up to the first repeat)
+    const first = set[0].textContent;
+    let n = 1; while (n < set.length && set[n].textContent !== first) n++;
+    const unit = set.slice(0, n).map((el) => el.cloneNode(true));
+    const fill = () => {
+      track.textContent = '';
+      unit.forEach((el) => track.appendChild(el.cloneNode(true)));
+      const uw = track.scrollWidth || 1;
+      const half = Math.max(1, Math.ceil((box.clientWidth + uw) / uw));   // copies per half: wider than the screen plus one list
+      track.textContent = '';
+      for (let i = 0; i < half * 2; i++) unit.forEach((el) => track.appendChild(el.cloneNode(true)));
+      track.style.animationDuration = Math.round((uw * half) / 40) + 's';  // constant speed: 40px per second
+    };
+    fill();
+    let w = box.clientWidth;
+    window.addEventListener('resize', () => { if (Math.abs(box.clientWidth - w) > 40) { w = box.clientWidth; fill(); } });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fill);
+  });
 })();
