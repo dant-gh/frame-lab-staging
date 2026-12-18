@@ -2769,3 +2769,23 @@ main:has(> .fx:last-child) + .site-footer, main:has(> .fx + .float-work:last-chi
 .fx-contact .contact-list .li-icon svg { transition: fill .2s var(--ease); }
 .fx-contact .contact-li:hover .li-icon, .fx-contact .contact-li:focus-visible .li-icon { background: var(--red); }
 .fx-contact .contact-li:hover .li-icon svg, .fx-contact .contact-li:focus-visible .li-icon svg { fill: #fff; }
+.stage.stage--plain { background: none; }
+/* MotaMeet · Mota stories: two phones side by side in one image, close together */
+.stage--two .device { width: 23%; top: 9%; }
+.stage--two .device:nth-child(1) { left: 26%; }
+.stage--two .device:nth-child(2) { left: 51%; }
+@media (max-width: 760px) {
+  .stage--two { aspect-ratio: 1 / 1.05; }
+  .stage--two .device { width: 44%; top: 5%; }
+  .stage--two .device:nth-child(1) { left: 5%; }
+  .stage--two .device:nth-child(2) { left: 51%; }
+}
+/* Mota stories phones: 4× the gap between them */
+.stage--two .device:nth-child(1) { left: 23%; }
+.stage--two .device:nth-child(2) { left: 54%; }
+@media (max-width: 760px) {
+  .stage--two .device { width: 42%; }
+  .stage--two .device:nth-child(1) { left: 4%; }
+  .stage--two .device:nth-child(2) { left: 54%; }
+}
+.stage--two .device { filter: none; }
