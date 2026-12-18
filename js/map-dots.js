@@ -1,6 +1,5 @@
 // Contact map: the dotted continent redrawn on a canvas so it can react.
 // - Pointer: dots near the cursor lift, brighten and push gently away; a thin readout follows the cursor.
-// - Idle: a soft scan pulse leaves Zagreb every few seconds.
 // The original SVG <img> stays as the no-JS / reduced-data fallback.
 (() => {
   const maps = document.querySelectorAll('.fx-contact .map-canvas');
@@ -57,7 +56,6 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       const R = 70 * k;                                  // hover radius in map units → px
-      const wave = calm ? -1 : (t % 4.2) * 150;          // scan pulse radius (map units)
       for (const d of dots) {
         let x = d.x * k, y = d.y * k, r = d.r * k, lift = 0, hot = 0;
         // hover: lift, brighten, push away
@@ -69,19 +67,14 @@
             if (dist > 0.1) { x += dx / dist * e * 6 * k; y += dy / dist * e * 6 * k; }
           }
         }
-        // scan pulse from Zagreb
-        if (wave >= 0) {
-          const dz = Math.hypot(d.x - px, d.y - py), band = Math.abs(dz - wave);
-          if (band < 9) { const f = (1 - band / 9) * Math.max(0, 1 - wave / 420); lift = Math.max(lift, f * 0.7); hot = Math.max(hot, f * 0.55); }
-        }
-        const a = 0.3 + lift * 0.7;
+        const a = 0.25 + lift * 0.75;   // resting dots: white at 25%
         const rr = r * (1 + lift * 0.75);
         if (hot > 0.04) {
           // white core turning red at the hottest point
-          const g = Math.round(244 - hot * 244), b = Math.round(241 - hot * 193);
-          ctx.fillStyle = `rgba(244,${g},${b},${Math.min(1, a)})`;
+          const cr = Math.round(255 - hot * 11), g = Math.round(255 - hot * 255), b = Math.round(255 - hot * 207);
+          ctx.fillStyle = `rgba(${cr},${g},${b},${Math.min(1, a)})`;
         } else {
-          ctx.fillStyle = `rgba(244,244,241,${Math.min(1, a)})`;
+          ctx.fillStyle = `rgba(255,255,255,${Math.min(1, a)})`;
         }
         ctx.beginPath(); ctx.arc(x, y, rr, 0, 6.2832); ctx.fill();
       }
@@ -95,7 +88,7 @@
         ctx.moveTo(ptr.sx, ptr.sy - c); ctx.lineTo(ptr.sx, ptr.sy + c);
         ctx.stroke();
       }
-      raf = on && (ptr.a > 0.01 || !calm) ? requestAnimationFrame(draw) : 0;
+      raf = on && (ptr.in || ptr.a > 0.01) ? requestAnimationFrame(draw) : 0;
     };
 
     const kick = () => { if (!raf && on) raf = requestAnimationFrame(draw); };

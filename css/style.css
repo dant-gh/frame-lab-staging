@@ -2531,18 +2531,10 @@ main:has(> .fx:last-child) + .site-footer, main:has(> .fx + .float-work:last-chi
 .site-header.is-scrolled .nav a:hover, .site-header.is-scrolled .nav a[aria-current="page"] { color: #fff; }
 @media (max-width: 720px) { .site-header.is-scrolled .menu-btn { color: #F4F4F1; } }
 
-/* ---------- Mobile header: same scroll behaviour as desktop (larger at the top, compact once scrolled) ---------- */
+/* ---------- Mobile header: always the compact size (same at the top and when scrolled) ---------- */
 @media (max-width: 720px) {
-  .site-header .wrap { transition: height .35s var(--ease); }
-  .site-header .brand-mark { transition: width .35s var(--ease); }
-  .site-header .brand-name, .site-header .brand-by { transition: font-size .35s var(--ease), padding .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease); }
-  .site-header:not(.is-scrolled) .wrap { height: 78px; }
-  .site-header:not(.is-scrolled) .brand { gap: 12px; }
-  .site-header:not(.is-scrolled) .brand-mark { width: 26px; }
-  .site-header:not(.is-scrolled) .brand-name { font-size: 15px; }
-  .site-header:not(.is-scrolled) .brand-by { font-size: 14.5px; padding-left: 12px; }
-  .site-header.is-scrolled .wrap { height: 60px; }
-  .site-header.is-scrolled .brand-mark { width: 20px; }
+  .site-header .wrap { height: 60px; }
+  .site-header .brand-mark { width: 20px; }
 }
 
 /* ---------- Work hero: more room between the title and the buttons ---------- */
@@ -2720,3 +2712,35 @@ main:has(> .fx:last-child) + .site-footer, main:has(> .fx + .float-work:last-chi
 
 /* ---------- Floating "See work": right side, a little higher ---------- */
 .float-work { left: auto; right: clamp(16px, 2.4vw, 32px); bottom: clamp(32px, 5vw, 64px); }
+
+/* ---------- Contact: map without corner brackets; services as plain text split by red squares ---------- */
+.fx-contact .side-map > .map-canvas, .fx-contact .contact-list .map-canvas { background: none; }
+.fx-contact .services { gap: 10px 0; }
+.fx-contact .services span { padding: 0; border: 0; border-radius: 0; background: none; }
+.fx-contact .services span::before { content: none; }
+.fx-contact .services span:not(:last-child)::after { content: "" !important; display: inline-block; width: 5px; height: 5px; margin: 0 14px 1px; vertical-align: middle; background: var(--red); }
+
+/* ---------- Case cover on a dark band (Sofascore): no white gap between the hero and the dark section below ---------- */
+.js .case-cover--dark { transform: none !important; }   /* no parallax here, so the band lines up exactly */
+.case-cover--dark { padding-bottom: clamp(40px, 6vw, 96px); margin-bottom: 0; }
+.case-cover--dark::before { content: ""; position: absolute; z-index: -1; left: 50%; width: 100vw; transform: translateX(-50%); top: var(--lift, 0px); bottom: 0; background: #0B0B0C; }
+.case-cover--dark + .fx { margin-top: 0; }
+
+/* ---------- We-Dentify: animated logo cover 25% smaller on desktop; comparison table without the top rule ---------- */
+@media (min-width: 1024px) { .case-cover > .brand-intro { width: calc(80.5% * .75); } }
+.compare { border-top: 0; }
+
+/* ---------- Metrics row: three times the space above it on desktop ---------- */
+@media (min-width: 1024px) { .fx-nums { margin-top: calc(clamp(28px, 4vw, 48px) * 3); } }
+
+/* ---------- About process steps on phones: static (no signal, hover or moving wires) and half the spacing ---------- */
+@media (max-width: 720px) {
+  .fx-about-sec .flow-step, .fx-about-sec .flow-arrow::before, .fx-about-sec .flow-loop svg { animation: none; }
+  .fx-about-sec .flow-step { transition: none; }
+  .fx-about-sec .flow-step:hover { border-color: rgba(244, 244, 241, .12); background: linear-gradient(180deg, rgba(244, 244, 241, .045), rgba(244, 244, 241, .015)); }
+  .fx-about-sec .flow { row-gap: 4px; }
+  .fx-about-sec .flow-arrow { height: 19px; }
+  .fx-about-sec .flow-arrow::before { bottom: 7px; }
+  .fx-about-sec .flow-arrow svg { width: 11px; height: 11px; }
+}
+.fx-about-sec .tier:not([data-spec])::before { content: none; display: none; }
