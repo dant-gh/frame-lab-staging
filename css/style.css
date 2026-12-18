@@ -2789,3 +2789,13 @@ main:has(> .fx:last-child) + .site-footer, main:has(> .fx + .float-work:last-chi
   .stage--two .device:nth-child(2) { left: 54%; }
 }
 .stage--two .device { filter: none; }
+/* Hi hero buttons on phones: always two equal buttons side by side, scaling down on narrow screens */
+@media (max-width: 560px) {
+  .fx-hero--hi .fx-cta { display: grid; grid-auto-flow: column; grid-template-columns: 1fr 1fr; grid-auto-columns: 1fr; gap: 8px; justify-self: stretch; }
+  .fx-hero--hi .fx-cta .fx-btn { min-width: 0; padding-inline: clamp(6px, 2.6vw, 12px); font-size: clamp(12px, 4vw, 15px); gap: clamp(5px, 1.6vw, 8px); }
+}
+/* Hi · Product building module on phones: no step circles */
+@media (max-width: 720px) {
+  .fx-flow li::before { content: none; display: none; }
+  .fx-flow li { padding-top: 0; }
+}
