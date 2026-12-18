@@ -92,18 +92,38 @@
     };
 
     const kick = () => { if (!raf && on) raf = requestAnimationFrame(draw); };
-    host.addEventListener('pointermove', (e) => {
+    let hideT = 0;
+    const show = (e, touch) => {
       const r = host.getBoundingClientRect();
       ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; ptr.in = true;
-      if (ptr.sx < -100) { ptr.sx = ptr.x; ptr.sy = ptr.y; }
+      if (ptr.sx < -100 || touch && !host.classList.contains('is-hover')) { ptr.sx = ptr.x; ptr.sy = ptr.y; }
       // readout in map grid units, Zagreb at 0/0
       const gx = Math.round((ptr.x / k - px) / 6.2), gy = Math.round((py - ptr.y / k) / 6.2);
       hud.textContent = `ZG ${gx >= 0 ? '+' : ''}${gx} · ${gy >= 0 ? '+' : ''}${gy}`;
-      hud.style.transform = `translate(${ptr.x + 14}px, ${ptr.y + 14}px)`;
+      // on touch the finger covers the area below the point, so the readout sits above it, kept inside the map
+      let tx = ptr.x + 14, ty = ptr.y + 14;
+      if (touch) {
+        // keep the label clear of a fingertip (~60px around the press point): above it, or beside it near the top edge
+        const w = hud.offsetWidth || 90, h = hud.offsetHeight || 20, gap = 62;
+        if (ptr.y - gap - h >= 0) { tx = Math.max(0, Math.min(r.width - w, ptr.x - w / 2)); ty = ptr.y - gap - h; }
+        else { tx = ptr.x + gap + w <= r.width ? ptr.x + gap : Math.max(0, ptr.x - gap - w); ty = Math.max(0, ptr.y - h / 2); }
+      }
+      hud.style.transform = `translate(${tx}px, ${ty}px)`;
       host.classList.add('is-hover');
+      clearTimeout(hideT);
       kick();
+    };
+    const hide = () => { ptr.in = false; host.classList.remove('is-hover'); kick(); };
+    host.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'mouse' || e.buttons) show(e, e.pointerType !== 'mouse');
     });
-    host.addEventListener('pointerleave', () => { ptr.in = false; host.classList.remove('is-hover'); kick(); });
+    host.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') show(e, true); });
+    // touch: the effect stays after the finger lifts, then fades; a tap elsewhere hides it sooner
+    const release = (e) => { if (e.pointerType !== 'mouse') { clearTimeout(hideT); hideT = setTimeout(hide, 2600); } };
+    host.addEventListener('pointerup', release);
+    host.addEventListener('pointercancel', release);
+    host.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
+    document.addEventListener('pointerdown', (e) => { if (!host.contains(e.target) && host.classList.contains('is-hover')) { clearTimeout(hideT); hide(); } });
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver((es) => { on = es[0].isIntersecting; if (on) kick(); }).observe(host);

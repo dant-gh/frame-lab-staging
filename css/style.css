@@ -2674,7 +2674,6 @@ main:has(> .fx:last-child) + .site-footer, main:has(> .fx + .float-work:last-chi
   mask-image: linear-gradient(90deg, #000 82%, transparent), linear-gradient(#000 86%, transparent); mask-composite: intersect; }
 .fx-contact .map-readout { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; padding: 4px 7px; font: 500 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; color: #F4F4F1; background: rgba(11, 11, 12, .85); border: 1px solid rgba(244, 0, 48, .6); opacity: 0; transition: opacity .2s; white-space: nowrap; }
 .fx-contact .map-canvas.is-hover .map-readout { opacity: 1; }
-@media (hover: none) { .fx-contact .map-readout { display: none; } }
 
 /* ---------- Hi hero: fills the screen, content centred vertically, skills ticker at the bottom ---------- */
 .fx-hero.fx-hero--hi { min-height: calc(100svh - var(--hh, 76px)); display: flex; flex-direction: column; }
@@ -2744,3 +2743,29 @@ main:has(> .fx:last-child) + .site-footer, main:has(> .fx + .float-work:last-chi
   .fx-about-sec .flow-arrow svg { width: 11px; height: 11px; }
 }
 .fx-about-sec .tier:not([data-spec])::before { content: none; display: none; }
+/* About process steps: never a scroll box of their own (no drag/snap inside the list) */
+.fx-about-sec .flow { overflow: visible; scroll-snap-type: none; overscroll-behavior: auto; }
+.fx-about-sec .flow-step { scroll-snap-align: none; }
+/* About process modules on phones: no top-left corner bracket; "Iterate" full width like the steps */
+@media (max-width: 720px) {
+  .fx-about-sec .tier {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 22' fill='rgba(244,244,241,0.4)'%3E%3Cpath d='M14 0H18V22H0V18H14Z'/%3E%3C/svg%3E") right 14px bottom 14px / 18px 22px no-repeat,
+      radial-gradient(circle, rgba(244, 244, 241, .07) 1px, transparent 1.2px) 0 0 / 16px 16px,
+      color-mix(in srgb, var(--fx-panel) 90%, transparent);
+  }
+  .fx-about-sec .flow-loop { align-self: stretch; margin: 10px 0 0; }
+}
+/* Contact map on touch screens: press to see the effect and coordinates; vertical page scrolling still works */
+.fx-contact .map-canvas.has-dots { touch-action: pan-y; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+/* Mobile menu drawer: plain dark background, no grid lines */
+@media (max-width: 720px) { .site-header .nav { background: #0c0c0d; } }
+/* Contact · LinkedIn icon: white box, dark "in", no red corner marks */
+.fx-contact .contact-list .li-icon { --ic: #0c0c0d; background: #F4F4F1; box-shadow: none; }
+.fx-contact .contact-list .li-icon::before, .fx-contact .contact-list .li-icon::after { content: none; }
+.fx-contact .contact-li:hover .li-icon { background: #fff; }
+.fx-contact .contact-list .li-icon svg { fill: #0c0c0d; color: #0c0c0d; }
+.fx-contact .contact-list .li-icon { transition: background-color .2s var(--ease); }
+.fx-contact .contact-list .li-icon svg { transition: fill .2s var(--ease); }
+.fx-contact .contact-li:hover .li-icon, .fx-contact .contact-li:focus-visible .li-icon { background: var(--red); }
+.fx-contact .contact-li:hover .li-icon svg, .fx-contact .contact-li:focus-visible .li-icon svg { fill: #fff; }
