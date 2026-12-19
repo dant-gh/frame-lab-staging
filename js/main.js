@@ -306,3 +306,74 @@ document.querySelectorAll('.carousel').forEach((c) => {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fill);
   });
 })();
+
+// Hi hero: project carousel — slow endless auto-scroll, plus drag (mouse), swipe (touch) and trackpad scrolling
+(() => {
+  const track = document.querySelector('.hi-projects-track');
+  if (!track) return;
+  // random order on every visit, alternating dark and light covers
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const all = [...track.children];
+  let darks = shuffle(all.filter((c) => c.dataset.tone === 'dark')), lights = shuffle(all.filter((c) => c.dataset.tone !== 'dark'));
+  if (lights.length > darks.length) [darks, lights] = [lights, darks];   // start with the bigger group
+  const cards = [];
+  while (darks.length || lights.length) { if (darks.length) cards.push(darks.shift()); if (lights.length) cards.push(lights.shift()); }
+  cards.forEach((c) => track.appendChild(c));
+  const originals = [...track.children];
+  // two extra copies so the loop never runs out of cards
+  for (let r = 0; r < 2; r++) originals.forEach((el) => {
+    const c = el.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; track.appendChild(c);
+  });
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let setW = 0, pos = 0, last = 0, pausedUntil = 0, hover = false, inView = true, drag = null;
+  const measure = () => { setW = originals[originals.length - 1].getBoundingClientRect().right - originals[0].getBoundingClientRect().left + parseFloat(getComputedStyle(track).columnGap || 0); };
+  const wrap = () => {
+    if (!setW) return;
+    if (track.scrollLeft >= setW * 2) track.scrollLeft -= setW;
+    else if (track.scrollLeft < setW * 0.5) track.scrollLeft += setW;
+    pos = track.scrollLeft;
+  };
+  const start = () => { measure(); track.scrollLeft = setW; pos = setW; };
+  const hold = (ms = 1800) => { pausedUntil = performance.now() + ms; };
+  const tick = (t) => {
+    const dt = last ? Math.min(64, t - last) : 16; last = t;
+    if (!reduce && inView && !hover && !drag && t > pausedUntil && setW) {
+      pos += dt * 0.035;                         // ~35 px per second
+      track.scrollLeft = pos;
+      if (pos >= setW * 2) { pos -= setW; track.scrollLeft = pos; }
+    }
+    requestAnimationFrame(tick);
+  };
+  track.addEventListener('scroll', () => { if (!drag && Math.abs(track.scrollLeft - pos) > 2) { hold(); wrap(); } }, { passive: true });
+  track.addEventListener('wheel', () => hold(), { passive: true });
+  track.addEventListener('touchstart', () => hold(4000), { passive: true });
+  track.addEventListener('touchend', () => hold(), { passive: true });
+  track.addEventListener('focusin', () => hold(6000));
+  track.addEventListener('mouseenter', () => { hover = true; });
+  track.addEventListener('mouseleave', () => { hover = false; });
+  // mouse drag
+  track.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { x: e.clientX, s: track.scrollLeft, moved: false, id: e.pointerId };
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) > 5) { drag.moved = true; track.classList.add('is-dragging'); }
+    if (drag.moved) { track.scrollLeft = drag.s - dx; wrap(); drag.s = track.scrollLeft + dx; }
+  });
+  const end = () => {
+    if (!drag) return;
+    const moved = drag.moved; drag = null; track.classList.remove('is-dragging'); hold();
+    if (moved) { justDragged = true; setTimeout(() => { justDragged = false; }, 0); }
+  };
+  let justDragged = false;
+  track.addEventListener('click', (ev) => { if (justDragged) { ev.preventDefault(); ev.stopPropagation(); } }, true);
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', end);
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { inView = es[0].isIntersecting; }).observe(track);
+  let rw = window.innerWidth;
+  window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - rw) > 40) { rw = window.innerWidth; const off = setW ? (track.scrollLeft % setW) / setW : 0; measure(); track.scrollLeft = setW + off * setW; pos = track.scrollLeft; } });
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+  requestAnimationFrame(tick);
+})();
