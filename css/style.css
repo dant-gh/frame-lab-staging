@@ -3016,3 +3016,5 @@ main:has(> .fx:last-child) + .site-footer, main:has(> .fx + .float-work:last-chi
   -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.55), #000 4%, #000 96%, rgba(0,0,0,.55));
           mask-image: linear-gradient(90deg, rgba(0,0,0,.55), #000 4%, #000 96%, rgba(0,0,0,.55)); }
 @media (max-width: 720px) { .fx-hero--hi > .hi-projects { -webkit-mask-image: none; mask-image: none; } }
+/* Hi carousel on phones: same space above and below the covers as on desktop */
+@media (max-width: 720px) { .hi-projects-track { padding-block: 20px; } }

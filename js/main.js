@@ -377,3 +377,27 @@ document.querySelectorAll('.carousel').forEach((c) => {
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
   requestAnimationFrame(tick);
 })();
+
+// Hi hero on phones: shrink the headline (whole pixels) until the hero, including the project covers, fits the screen
+(() => {
+  const hero = document.querySelector('.fx-hero--hi');
+  const title = hero && hero.querySelector('.fx-title');
+  if (!title) return;
+  const mq = window.matchMedia('(max-width: 720px)');
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+  document.body.appendChild(probe);
+  const fit = () => {
+    title.style.fontSize = '';
+    if (!mq.matches) return;
+    const target = probe.offsetHeight;
+    let fs = Math.ceil(parseFloat(getComputedStyle(title).fontSize));
+    for (let n = 0; hero.offsetHeight > target && fs > 34 && n < 80; n++) { fs -= 1; title.style.fontSize = fs + 'px'; }
+  };
+  let w = window.innerWidth;
+  fit();
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', () => { if (window.innerWidth !== w) { w = window.innerWidth; fit(); } });
+  window.addEventListener('orientationchange', () => setTimeout(fit, 200));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
