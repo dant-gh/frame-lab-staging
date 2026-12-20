@@ -3147,3 +3147,4 @@ main:has(> .fx:last-child) + .site-footer, main:has(> .fx + .float-work:last-chi
 @media (prefers-reduced-motion: reduce) {
   .d2c-card { border-color: rgba(45, 212, 167, .6); background: rgba(45, 212, 167, .08); } .d2c-pic { background: #2DD4A7; } .d2c-btn { background: var(--red); box-shadow: none; }
 }
+@media (prefers-reduced-motion: reduce) { .fx-tile { fill: rgba(244, 244, 241, .22); } }
