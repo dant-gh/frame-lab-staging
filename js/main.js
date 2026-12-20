@@ -1,3 +1,22 @@
+// Hero headline: every word rises into place, the same way on every page
+(() => {
+  const h = document.querySelector('main h1');
+  if (!h) return;
+  let i = 0;
+  const walk = (node) => [...node.childNodes].forEach((n) => {
+    if (n.nodeType === 1) { walk(n); return; }
+    if (n.nodeType !== 3 || !n.data.trim()) return;
+    const f = document.createDocumentFragment();
+    n.data.split(/(\s+)/).forEach((t) => {
+      if (!t.trim()) { if (t) f.append(' '); return; }
+      const o = document.createElement('span'), w = document.createElement('span');
+      o.className = 'hw'; w.style.setProperty('--i', i++); w.textContent = t; o.append(w); f.append(o);
+    });
+    n.replaceWith(f);
+  });
+  walk(h); h.classList.add('is-split');
+})();
+
 // Header border on scroll
 const header = document.querySelector('.site-header');
 // (the solid background only appears while the header is shown again mid-page; see the hide/show block below)
@@ -262,7 +281,7 @@ document.querySelectorAll('.carousel').forEach((c) => {
   const nav = header.querySelector('.nav'), wrap = header.querySelector('.wrap');
   if (!nav || !wrap) return;
   nav.id = nav.id || 'site-nav';
-  nav.querySelectorAll('a').forEach((a, i) => { a.dataset.i = String(i + 1).padStart(2, '0'); });
+  nav.querySelectorAll('a').forEach((a, i) => a.style.setProperty('--i', i));
   const btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'menu-btn';
   btn.setAttribute('aria-controls', nav.id); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Menu');
@@ -461,4 +480,79 @@ document.querySelectorAll('.carousel').forEach((c) => {
     o('diff').innerHTML = ch.length ? ch.map((k) => `<b>- ${esc(line[k](base))}</b>\n<em>+ ${esc(line[k](v))}</em>`).join('\n') : 'No changes yet. Edit the card to open one.';
   };
   form.addEventListener('input', draw); draw();
+})();
+
+// Hi: problem, prototype, test, design, code, live product. Loops by itself; hover wipes back half of the previous stage, a click shows the next one
+(() => {
+  const root = document.querySelector('.stg');
+  if (!root) return;
+  const box = root.querySelector('.bp-stamp-frame'), view = root.querySelector('.st-view'), L = [...root.querySelectorAll('.st-l')], steps = [...root.querySelectorAll('.st-steps button')], edge = root.querySelector('.st-edge');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, wide = matchMedia('(min-width: 1100px)'), N = L.length, HOLD = 800, WIPE = 420;
+  let cur = still ? N - 1 : 0, z = 1, raf = 0, timer = 0, held = false, seen = true;
+  const p = L.map(() => 100);
+  const put = (i, v) => { p[i] = v; L[i].style.clipPath = v >= 100 ? 'none' : `inset(0 ${100 - v}% 0 0)`; };
+  const mark = () => steps.forEach((s, i) => { s.classList.toggle('is-on', i === cur); s.setAttribute('aria-pressed', i === cur); });
+  const line = (v) => { edge.style.left = v + '%'; edge.classList.toggle('is-on', v > 0 && v < 100); };
+  // move layers to new reveal widths together; the last one carries the red edge
+  const run = (moves, ms, done) => {
+    cancelAnimationFrame(raf);
+    const from = moves.map(([i]) => p[i]), t0 = performance.now();
+    const step = (now) => {
+      const k = still ? 1 : Math.min(1, Math.max(0, (now - t0) / ms)), e = k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2;
+      moves.forEach(([i, to], m) => { put(i, from[m] + (to - from[m]) * e); });
+      line(p[moves[moves.length - 1][0]]);
+      if (k < 1) raf = requestAnimationFrame(step); else if (done) done();
+    };
+    step(t0);
+  };
+  const go = (to, wait) => {
+    if (to === cur) { run([[cur, 100]], 200, () => queue(wait)); return; }
+    const old = cur; cur = to; reset();
+    L[cur].style.zIndex = ++z; put(cur, 0); mark();
+    run([[old, 100], [cur, 100]], WIPE, () => queue(wait));
+  };
+  const next = () => go((cur + 1) % N);
+  function queue(wait) { clearTimeout(timer); if (!held && !still && seen && wide.matches && !document.hidden) timer = setTimeout(next, wait > 0 ? wait : HOLD); }
+  const half = () => {
+    const prev = (cur + N - 1) % N;
+    L[prev].style.zIndex = ++z; put(prev, 100); L[cur].style.zIndex = ++z;
+    run([[cur, 50]], 320);
+  };
+  const hold = () => { held = true; clearTimeout(timer); };
+  const free = () => { held = false; run([[cur, 100]], 260, queue); };
+  const mouse = (fn) => (e) => { if (e.pointerType !== 'touch') fn(); };
+  // the loop waits while the pointer or keyboard focus is anywhere on the panel
+  box.addEventListener('pointerenter', mouse(hold));
+  box.addEventListener('pointerleave', mouse(() => { if (!box.querySelector(':focus-visible')) free(); }));
+  box.addEventListener('focusin', () => { if (box.querySelector(':focus-visible')) hold(); });
+  box.addEventListener('focusout', (e) => { if (held && !box.contains(e.relatedTarget) && !box.matches(':hover')) free(); });
+  view.addEventListener('pointerenter', mouse(half));
+  view.addEventListener('pointerleave', mouse(() => run([[cur, 100]], 260, queue)));
+  // the Prototype stage is a working one: taps inside its phone act there instead of moving to the next stage
+  const pr = root.querySelector('.st-proto'), $ = (q) => pr.querySelector(q);
+  const OFFER = { camping: 'Tents for the weekend', cooking: 'Weekend cooking class', hiking: 'Boots for the trail' };
+  let taps = [], waits = [], used = false;
+  const later = (fn, ms) => waits.push(setTimeout(fn, ms));
+  const log = (t) => { taps = [...taps, '✓ ' + t].slice(-3); [...pr.querySelectorAll('.lg tspan')].forEach((s, i) => { s.textContent = taps[i] || ''; }); };
+  const pick = (v) => { pr.querySelectorAll('.mo').forEach((g) => g.classList.toggle('on', g.dataset.v === v)); $('.of-t').textContent = OFFER[v]; };
+  const chat = (on) => { waits.forEach(clearTimeout); waits = []; pr.querySelectorAll('.b2, .b3, .b4').forEach((b) => b.classList.remove('on')); pr.classList.toggle('is-chat', on); if (on) later(() => $('.b2').classList.add('on'), 700); };
+  const reset = () => { if (!used) return; used = false; chat(false); pick('camping'); $('.sr').classList.remove('on'); taps = []; [...pr.querySelectorAll('.lg tspan')].forEach((s, i) => { s.textContent = i ? '' : 'None yet. Tap the phone.'; }); };
+  const tap = (el) => {
+    const { p: what, v } = el.dataset;
+    used = true;
+    if (what === 'mota') { pick(v); log(v[0].toUpperCase() + v.slice(1) + ' offer shown'); }
+    if (what === 'star') log(el.classList.toggle('on') ? 'Samantha saved' : 'Samantha removed');
+    if (what === 'send') { chat(true); log('Chat opened'); }
+    if (what === 'back') { chat(false); log('Back to match'); }
+    if (what === 'day') { $('.b2').classList.add('on'); $('.b3-t').textContent = v; $('.b3').classList.add('on'); $('.b4').classList.remove('on'); later(() => $('.b4').classList.add('on'), 700); log(v.replace('?', '') + ' suggested'); }
+    run([[cur, 100]], 200, () => queue(8000));
+  };
+  view.addEventListener('click', (e) => {
+    const inPhone = L[cur] === pr && e.target.closest('.ph'), el = inPhone && e.target.closest('[data-p]');
+    if (el) tap(el); else if (inPhone) run([[cur, 100]], 200, () => queue(8000)); else go((cur + 1) % N, 4000);
+  });
+  steps.forEach((s, i) => s.addEventListener('click', () => go(i, 4000)));
+  document.addEventListener('visibilitychange', () => queue()); wide.addEventListener('change', () => queue());
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; queue(); }).observe(root);
+  L.forEach((l, i) => { l.style.zIndex = i === cur ? ++z : 0; }); mark(); queue();
 })();
