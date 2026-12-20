@@ -3335,3 +3335,23 @@ main h1, main .fx-title, main .fx-about .about-line, .nf-text h1 { font-size: cl
 @keyframes h1-rise { from { transform: translateY(125%); } }
 @keyframes h1-safe { to { opacity: 1; } }
 .fx-contact h1 em { white-space: nowrap; }
+
+/* Sofascore: App of the Day */
+.case-section.aotd { padding-top: clamp(16px, 2vw, 28px); }
+.aotd-panel { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 88px); padding: clamp(26px, 3.6vw, 56px); border-radius: 18px; background: #2638C9; color: #fff; }
+.aotd-copy { display: grid; justify-items: start; align-content: start; }
+.aotd-app { display: flex; align-items: center; gap: 14px; margin: 0 0 clamp(22px, 2.4vw, 36px); font-size: 16px; line-height: 1.4; }
+.aotd-app img { width: 56px; height: 56px; border-radius: 13px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .3); }
+.aotd-copy h2 { margin: 0; color: #fff; font-size: clamp(32px, 4vw, 60px); font-size: round(up, clamp(32px, 4vw, 60px), 1px); line-height: 1.05; text-wrap: balance; }
+.aotd-copy > p:not(.aotd-app) { margin: 20px 0 0; max-width: 52ch; font-size: 20px; line-height: 1.5; color: #fff; }
+.aotd-btn { margin-top: clamp(24px, 2.4vw, 36px); background: #fff; color: #1B2AA3; font-size: 16px; }
+.aotd-btn:hover { background: #0E0E10; color: #fff; transform: translateY(-2px); }
+.aotd-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.aotd-log h3 { margin: 0 0 8px; color: #fff; font-size: 22px; }
+.aotd-log ol { margin: 0; padding: 0; list-style: none; }
+.aotd-log li { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 4px 16px; padding: 20px 0; border-top: 1px solid rgba(255, 255, 255, .28); font-size: 18px; line-height: 1.4; }
+.aotd-log li:first-child { border-top: 0; }
+.aotd-log li > span { font-size: 16px; line-height: 25px; font-variant-numeric: tabular-nums; }
+.aotd-log small { grid-column: 2; font-size: 16px; line-height: 1.45; color: rgba(255, 255, 255, .86); }
+@media (max-width: 900px) { .aotd-panel { grid-template-columns: minmax(0, 1fr); } .aotd-copy > p:not(.aotd-app) { font-size: 18px; } }
+@media (max-width: 480px) { .aotd-log li { grid-template-columns: minmax(0, 1fr); } .aotd-log small { grid-column: 1; } }
