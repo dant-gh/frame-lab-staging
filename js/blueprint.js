@@ -522,7 +522,7 @@
       let fails = 0, k = 0;
       let cap = Math.round((W * H * (cut ? 0.6 : 1)) / (small ? 26000 : 52000));
       if (cv.dataset.bp === 'contact') cap = 0;   // contact: grid only, no drawings
-      if (small && cv.closest('.fx-case, .fx-hero--hi')) cap = 0;   // case-study and Hi heroes on phones: grid only, no drawings
+      if (cv.closest('.fx-hero--hi') || (small && cv.closest('.fx-case'))) cap = 0;   // Hi hero, and case studies on phones: grid only, no drawings
       const tries = cv.dataset.bp === 'contact' ? 3000 : 260;   // contact has only small free pockets
       while (fails < tries && els.length < cap) {
         const [kind, ...args] = set[k % set.length];
