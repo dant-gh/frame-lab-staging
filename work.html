@@ -19,10 +19,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Lexend+Giga:wght@600&family=Sora:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261219p">
+  <link rel="stylesheet" href="css/style.css?v=20261219q">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="wrap">
@@ -35,43 +36,34 @@
         <a href="index.html">Hi</a>
         <a href="work.html" aria-current="page">Work</a>
         <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
+        <a href="contact.html">Let’s talk</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="fx fx-hero fx-hero--work" aria-labelledby="workTitle">
       <canvas class="fx-canvas" aria-hidden="true"></canvas>
       <div class="wrap fx-hero-inner">
         <h1 class="fx-title" id="workTitle"><span class="ln"><span>Selected <em>work</em>.</span></span><span class="ln"><span class="soft">Products, brands, motion.</span></span></h1>
         <nav class="chips" aria-label="Work sections">
-          <a class="chip" href="#product-design">Product design <span class="count">09</span></a>
-          <a class="chip" href="#visual-identity">Logo &amp; Visual identity <span class="count">09</span></a>
-          <a class="chip" href="#animation">Animation <span class="count">04</span></a>
+          <a class="chip" href="#product-design">Product design &amp; strategy <span class="count">03</span></a>
+          <a class="chip" href="#visual-identity">Brand &amp; motion <span class="count">05</span></a>
+          <a class="chip" href="#archive">Past projects <span class="count">15</span></a>
           <a class="chip" href="#creative-wall">Creative wall <span class="count">117</span></a>
         </nav>
       </div>
     </section>
 
-    <!-- ===================== Product design ===================== -->
     <section class="wrap category" id="product-design">
       <div class="category-head reveal">
         <div>
           <span class="idx">01</span>
-          <h2>Product design</h2>
+          <h2>Product design &amp; strategy</h2>
         </div>
-        <p>Websites and mobile apps designed around real use — clear flows, calm interfaces and design systems that scale with the product.</p>
+        <p>Digital products shaped from the first decision to the shipped build: strategy, architecture, systems and code.</p>
       </div>
-
       <div class="grid">
-        <a class="card reveal" href="work/motameet-app.html">
-          <div class="card-media"><img src="assets/projects/motameet-app/cover.jpg?v=2" alt="MotaMeet: Find your people. Android phones showing a match with Samantha Livingstone and the Groups screen" loading="lazy" width="1920" height="1080"></div>
-          <div class="card-meta">
-            <div><h3>MotaMeet <span class="card-year">(2026)</span></h3><p class="card-type">iOS, Android &amp; web · Meet people through shared interests</p></div>
-            <span class="card-arrow" aria-hidden="true">↗</span>
-          </div>
-        </a>
         <a class="card reveal" href="work/sofascore.html">
           <div class="card-media"><img src="assets/projects/sofascore/cover.jpg?v=4" alt="Sofascore on iPhone on blue" loading="lazy" width="1920" height="1080"></div>
           <div class="card-meta">
@@ -79,7 +71,83 @@
             <span class="card-arrow" aria-hidden="true">↗</span>
           </div>
         </a>
-        <h3 class="grid-subtitle reveal">From the recent past,<br> which seems like eternity</h3>
+        <a class="card reveal" href="work/motameet-app.html">
+          <div class="card-media"><img src="assets/projects/motameet-app/cover.jpg?v=2" alt="MotaMeet: Find your people. Android phones showing a match with Samantha Livingstone and the Groups screen" loading="lazy" width="1920" height="1080"></div>
+          <div class="card-meta">
+            <div><h3>MotaMeet <span class="card-year">(2026)</span></h3><p class="card-type">iOS, Android &amp; web · Meet people through shared interests</p></div>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+        <a class="card card--wide reveal" href="work/design-to-code.html">
+          <div class="card-media"><img src="assets/projects/motameet-app/workflow/02-figma-claude-simulators.jpg?v=3" alt="Illustration of Claude reading a Figma frame and running the app on iOS and Android simulators" loading="lazy" width="2880" height="1800"></div>
+          <div class="card-meta">
+            <div><h3>Design to code <span class="card-year">(2026)</span></h3><p class="card-type">Design engineering · Figma, Claude &amp; GitHub in one loop</p></div>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      </div>
+      <nav class="deep reveal" aria-label="Go straight to a topic"><span>Straight to</span><a href="work/sofascore.html#monetization">Monetization at Sofascore</a><a href="work/motameet-app.html#product-architecture">Product architecture of MotaMeet</a><a href="work/motameet-app.html#strategy">Strategy for MotaMeet</a></nav>
+    </section>
+
+    <section class="wrap category" id="visual-identity">
+      <div class="category-head reveal">
+        <div>
+          <span class="idx">02</span>
+          <h2>Brand identity &amp; product motion</h2>
+        </div>
+        <p>Logos, characters and the rules that hold them together, built to stay recognisable on every screen and surface.</p>
+      </div>
+      <div class="grid">
+        <a class="card reveal" href="work/gt-sport-auto.html">
+          <div class="card-media"><img src="assets/projects/gt-sport-auto/cover.jpg?v=3" alt="GT Sport Auto horizontal lockup on white" loading="lazy" width="1920" height="1080"></div>
+          <div class="card-meta">
+            <div><h3>GT Sport Auto <span class="card-year">(2026)</span></h3><p class="card-type">Visual identity · Brand guide</p></div>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+        <a class="card reveal" href="work/opg-balenovic.html">
+          <div class="card-media"><img src="assets/projects/opg-balenovic/cover.jpg?v=3" alt="OPG Balenović logo with the tagline “med s velebitskih pašnjaka”" loading="lazy" width="1920" height="1080"></div>
+          <div class="card-meta">
+            <div><h3>OPG Balenović <span class="card-year">(2026)</span></h3><p class="card-type">Visual identity · Logo &amp; label</p></div>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+        <a class="card reveal" href="work/motameet-identity.html">
+          <div class="card-media"><img src="assets/projects/motameet-identity/cover.jpg?v=4" alt="MotaMeet logo on white" loading="lazy" width="1920" height="1080"></div>
+          <div class="card-meta">
+            <div><h3>MotaMeet <span class="card-year">(2026)</span></h3><p class="card-type">Visual identity · Logo redesign</p></div>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+        <a class="card reveal" href="work/moti-rive.html">
+          <div class="card-media"><img src="assets/projects/moti-rive/cover.jpg?v=2" alt="Moti, the MotaMeet character, saying hi above a row of animation commands" loading="lazy" width="1920" height="1080"></div>
+          <div class="card-meta">
+            <div><h3>Moti <span class="card-year">(2025)</span></h3><p class="card-type">Interactive Rive character · Apps, web &amp; social reels</p></div>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+        <a class="card reveal" href="work/frame-lab-identity.html">
+          <div class="card-media">
+            <img src="assets/projects/frame-lab-identity/cover.jpg?v=4" alt="Frame Lab horizontal left lockup in colour on white" loading="lazy" width="1920" height="1080">
+          </div>
+          <div class="card-meta">
+            <div><h3>Frame Lab <span class="card-year">(2026)</span></h3><p class="card-type">Visual identity · Logo &amp; brand guidelines</p></div>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap category category--archive" id="archive">
+      <div class="category-head reveal">
+        <div>
+          <span class="idx">03</span>
+          <h2>Experiments &amp; past projects</h2>
+        </div>
+        <p>From the recent past, which seems like eternity.</p>
+      </div>
+      <h3 class="arch-title reveal">Products</h3>
+      <div class="grid grid--3">
         <a class="card reveal" href="work/we-dentify.html">
           <div class="card-media"><img src="assets/projects/we-dentify/cover.jpg" alt="We-Dentify logo next to the teeth chart from the app, on white" loading="lazy" width="1920" height="1080"></div>
           <div class="card-meta">
@@ -130,46 +198,12 @@
           </div>
         </a>
       </div>
-    </section>
-
-    <!-- ===================== Logo & Visual identity ===================== -->
-    <section class="wrap category" id="visual-identity">
-      <div class="category-head reveal">
-        <div>
-          <span class="idx">02</span>
-          <h2>Logo &amp; Visual identity</h2>
-        </div>
-        <p>Logos, typography, colour and the rules that hold them together — identities built to stay recognisable on every screen and surface.</p>
-      </div>
-
-      <div class="grid">
-        <a class="card reveal" href="work/gt-sport-auto.html">
-          <div class="card-media"><img src="assets/projects/gt-sport-auto/cover.jpg?v=3" alt="GT Sport Auto horizontal lockup on white" loading="lazy" width="1920" height="1080"></div>
+      <h3 class="arch-title reveal">Logos</h3>
+      <div class="grid grid--3">
+        <a class="card reveal" href="work/onetech.html">
+          <div class="card-media"><img src="assets/projects/onetech/cover.jpg?v=4" alt="OneTech logo with “One Tech” lettering on white" loading="lazy" width="1920" height="1080"></div>
           <div class="card-meta">
-            <div><h3>GT Sport Auto <span class="card-year">(2026)</span></h3><p class="card-type">Visual identity · Brand guide</p></div>
-            <span class="card-arrow" aria-hidden="true">↗</span>
-          </div>
-        </a>
-        <a class="card reveal" href="work/opg-balenovic.html">
-          <div class="card-media"><img src="assets/projects/opg-balenovic/cover.jpg?v=3" alt="OPG Balenović logo with the tagline “med s velebitskih pašnjaka”" loading="lazy" width="1920" height="1080"></div>
-          <div class="card-meta">
-            <div><h3>OPG Balenović <span class="card-year">(2026)</span></h3><p class="card-type">Visual identity · Logo &amp; label</p></div>
-            <span class="card-arrow" aria-hidden="true">↗</span>
-          </div>
-        </a>
-        <a class="card reveal" href="work/motameet-identity.html">
-          <div class="card-media"><img src="assets/projects/motameet-identity/cover.jpg?v=4" alt="MotaMeet logo on white" loading="lazy" width="1920" height="1080"></div>
-          <div class="card-meta">
-            <div><h3>MotaMeet <span class="card-year">(2026)</span></h3><p class="card-type">Visual identity · Logo redesign</p></div>
-            <span class="card-arrow" aria-hidden="true">↗</span>
-          </div>
-        </a>
-        <a class="card reveal" href="work/frame-lab-identity.html">
-          <div class="card-media">
-            <img src="assets/projects/frame-lab-identity/cover.jpg?v=4" alt="Frame Lab horizontal left lockup in colour on white" loading="lazy" width="1920" height="1080">
-          </div>
-          <div class="card-meta">
-            <div><h3>Frame Lab <span class="card-year">(2026)</span></h3><p class="card-type">Visual identity · Logo &amp; brand guidelines</p></div>
+            <div><h3>OneTech <span class="card-year">(2020)</span></h3><p class="card-type">Visual identity · Logo &amp; guidelines</p></div>
             <span class="card-arrow" aria-hidden="true">↗</span>
           </div>
         </a>
@@ -177,13 +211,6 @@
           <div class="card-media"><img src="assets/projects/we-dentify-identity/cover.jpg?v=3" alt="We-Dentify horizontal logo" loading="lazy" width="1920" height="1080"></div>
           <div class="card-meta">
             <div><h3>We-Dentify <span class="card-year">(2018)</span></h3><p class="card-type">Logo design · Dental app</p></div>
-            <span class="card-arrow" aria-hidden="true">↗</span>
-          </div>
-        </a>
-        <a class="card reveal" href="work/onetech.html">
-          <div class="card-media"><img src="assets/projects/onetech/cover.jpg?v=4" alt="OneTech logo with “One Tech” lettering on white" loading="lazy" width="1920" height="1080"></div>
-          <div class="card-meta">
-            <div><h3>OneTech <span class="card-year">(2020)</span></h3><p class="card-type">Visual identity · Logo &amp; guidelines</p></div>
             <span class="card-arrow" aria-hidden="true">↗</span>
           </div>
         </a>
@@ -209,26 +236,8 @@
           </div>
         </a>
       </div>
-    </section>
-
-    <!-- ===================== Animation ===================== -->
-    <section class="wrap category" id="animation">
-      <div class="category-head reveal">
-        <div>
-          <span class="idx">03</span>
-          <h2>Animation</h2>
-        </div>
-        <p>Motion that explains and delights — logo reveals, UI transitions, explainers and lightweight Lottie animations for product teams.</p>
-      </div>
-
-      <div class="grid">
-        <a class="card reveal" href="work/moti-rive.html">
-          <div class="card-media"><img src="assets/projects/moti-rive/cover.jpg?v=2" alt="Moti, the MotaMeet character, saying hi above a row of animation commands" loading="lazy" width="1920" height="1080"></div>
-          <div class="card-meta">
-            <div><h3>Moti <span class="card-year">(2025)</span></h3><p class="card-type">Interactive Rive character · Apps, web &amp; social reels</p></div>
-            <span class="card-arrow" aria-hidden="true">↗</span>
-          </div>
-        </a>
+      <h3 class="arch-title reveal" id="animation">Animation</h3>
+      <div class="grid grid--3">
         <a class="card reveal" href="work/mozda-dogodine.html">
           <div class="card-media"><span class="play" aria-hidden="true"></span><img src="assets/projects/mozda-dogodine/cover.jpg" alt="Black-and-white illustrated street scene from the Možda dogodine video" loading="lazy" width="1920" height="1080"></div>
           <div class="card-meta">
@@ -252,6 +261,7 @@
         </a>
       </div>
     </section>
+
     <!-- ===================== Creative wall ===================== -->
     <section class="wrap category" id="creative-wall">
       <div class="category-head reveal">
@@ -265,7 +275,7 @@
         <a class="tile tile--wide tile--video reveal" href="https://www.youtube.com/watch?v=OfLRYc2RYas" target="_blank" rel="noopener" aria-label="Watch Curious Blue Cat and the Sleeping guy on YouTube"><img src="assets/wall/videos/OfLRYc2RYas.jpg" alt="" loading="lazy" width="1280" height="720"><span class="tile-play" aria-hidden="true"></span></a>
         <figure class="tile tile--light reveal"><img src="assets/projects/motameet/02.gif" alt="" loading="lazy" width="800" height="600"></figure>
         <figure class="tile tile--wide tile--light reveal"><img src="assets/projects/motameet-identity/page-30.jpg" alt="" loading="lazy" width="1920" height="1080"></figure>
-        <figure class="tile tile--tall tile--video-clip reveal"><video src="assets/wall/videos/gelato-rush-gameplay.mp4" poster="assets/wall/videos/gelato-rush-gameplay.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gelato Rush gameplay"></video></figure>
+        <figure class="tile tile--tall tile--video-clip reveal"><video src="assets/wall/videos/gelato-rush-gameplay.mp4" poster="assets/wall/videos/gelato-rush-gameplay.jpg" muted loop playsinline preload="none" data-auto aria-label="Gelato Rush gameplay"></video></figure>
         <a class="tile tile--wide tile--video reveal" href="https://www.youtube.com/watch?v=pZmSJU6M_tM" target="_blank" rel="noopener" aria-label="Watch Curious Blue Cat and the Liar machine on YouTube"><img src="assets/wall/videos/pZmSJU6M_tM.jpg" alt="" loading="lazy" width="1280" height="720"><span class="tile-play" aria-hidden="true"></span></a>
         <figure class="tile reveal"><img src="assets/projects/shots-animated/stills/43-expansion.jpg" alt="" loading="lazy" width="800" height="600"></figure>
         <figure class="tile reveal"><img src="assets/projects/shots-animated/stills/75-atomic-design-template-for-sketch.jpg" alt="" loading="lazy" width="800" height="600"></figure>
@@ -277,7 +287,7 @@
         <figure class="tile tile--light reveal"><img src="assets/wall/logos/city-crm.jpg" alt="" loading="lazy" width="760" height="570"></figure>
         <figure class="tile reveal"><img src="assets/projects/shots-animated/stills/10-domality-logo.jpg" alt="" loading="lazy" width="800" height="600"></figure>
         <figure class="tile tile--wide reveal"><img src="assets/projects/gt-sport-auto/page-33.jpg" alt="" loading="lazy" width="1920" height="1080"></figure>
-        <figure class="tile tile--light tile--video-contain reveal"><video src="assets/wall/videos/flatcat-character.mp4" poster="assets/wall/videos/flatcat-character.jpg" autoplay muted loop playsinline preload="metadata" aria-label="FlatCat character animation"></video></figure>
+        <figure class="tile tile--light tile--video-contain reveal"><video src="assets/wall/videos/flatcat-character.mp4" poster="assets/wall/videos/flatcat-character.jpg" muted loop playsinline preload="none" data-auto aria-label="FlatCat character animation"></video></figure>
         <figure class="tile tile--wide reveal"><img src="assets/projects/mce/02.gif" alt="" loading="lazy" width="620" height="348"></figure>
         <figure class="tile tile--wide tile--light reveal"><img src="assets/projects/motameet-identity/page-13.jpg" alt="" loading="lazy" width="1920" height="1080"></figure>
         <figure class="tile tile--wide reveal"><img src="assets/projects/porthop/hero.jpg" alt="" loading="lazy" width="1920" height="960"></figure>
@@ -290,7 +300,7 @@
         <figure class="tile tile--light reveal"><img src="assets/projects/mce/illustrations.jpg?v=6" alt="" loading="lazy" width="1920" height="1590"></figure>
         <figure class="tile tile--wide reveal"><img src="assets/projects/gt-sport-auto/page-28.jpg" alt="" loading="lazy" width="1920" height="1080"></figure>
         <figure class="tile reveal"><img src="assets/projects/shots-animated/stills/97-cat-the-digital-marketing-director.jpg" alt="" loading="lazy" width="800" height="600"></figure>
-        <figure class="tile tile--tall tile--video-clip reveal"><video src="assets/wall/videos/gelato-rush-intro.mp4" poster="assets/wall/videos/gelato-rush-intro.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gelato Rush intro"></video></figure>
+        <figure class="tile tile--tall tile--video-clip reveal"><video src="assets/wall/videos/gelato-rush-intro.mp4" poster="assets/wall/videos/gelato-rush-intro.jpg" muted loop playsinline preload="none" data-auto aria-label="Gelato Rush intro"></video></figure>
         <figure class="tile tile--wide tile--light reveal"><img src="assets/projects/mce/09.gif" alt="" loading="lazy" width="460" height="258"></figure>
         <figure class="tile tile--big reveal"><img src="assets/projects/porthop/layout.jpg" alt="" loading="lazy" width="1920" height="4730"></figure>
         <figure class="tile tile--light reveal"><img src="assets/projects/shots-animated/stills/14-motameet-onboarding.jpg" alt="" loading="lazy" width="800" height="600"></figure>
@@ -378,13 +388,13 @@
         <figure class="tile tile--light reveal"><img src="assets/wall/illustrations/spittle-guy.jpg" alt="" loading="lazy" width="521" height="521"></figure>
         <figure class="tile tile--wide tile--light reveal"><img src="assets/wall/illustrations/expand-construction.jpg" alt="" loading="lazy" width="882" height="555"></figure>
         <figure class="tile tile--light reveal"><img src="assets/wall/illustrations/smajlic.jpg" alt="" loading="lazy" width="511" height="555"></figure>
-        <figure class="tile tile--wide tile--video-clip reveal"><video src="assets/wall/videos/dragon-animation.mp4" poster="assets/wall/videos/dragon-animation.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Dragon animation in progress"></video></figure>
+        <figure class="tile tile--wide tile--video-clip reveal"><video src="assets/wall/videos/dragon-animation.mp4" poster="assets/wall/videos/dragon-animation.jpg" muted loop playsinline preload="none" data-auto aria-label="Dragon animation in progress"></video></figure>
       </div>
     </section>
     <section class="fx fx-section hi-next work-contact" aria-labelledby="contactCta">
       <div class="wrap hi-next-inner">
         <h2 class="fx-h2" id="contactCta">Have a project in mind? <em>Let’s frame it.</em></h2>
-        <a class="fx-btn fx-btn--red fx-btn--xl" href="contact.html">Contact <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+        <a class="fx-btn fx-btn--red fx-btn--xl" href="contact.html">Let’s talk <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
       </div>
     </section>
   </main>
@@ -400,8 +410,8 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261219p"></script>
-  <script src="js/fx.js?v=20261219p"></script>
-  <script src="js/blueprint.js?v=20261219p"></script>
+  <script src="js/main.js?v=20261219q"></script>
+  <script src="js/fx.js?v=20261219q"></script>
+  <script src="js/blueprint.js?v=20261219q"></script>
 </body>
 </html>

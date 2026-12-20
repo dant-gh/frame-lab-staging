@@ -22,7 +22,7 @@ if ('IntersectionObserver' in window) {
     entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
     });
-  }, { rootMargin: '0px 0px -8% 0px' });
+  }, { rootMargin: '100000px 0px 20% 0px' });
   items.forEach((el) => io.observe(el));
 } else {
   items.forEach((el) => el.classList.add('is-in'));
@@ -156,7 +156,7 @@ document.querySelectorAll('.slideshow').forEach((show) => {
   const slides = [...show.querySelectorAll('.slide')];
   const cap = show.querySelector('.slideshow-cap');
   const count = show.querySelector('.slideshow-count');
-  if (slides.length < 2) return;
+  if (slides.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let i = 0;
   setInterval(() => {
     slides[i].classList.remove('is-active');
@@ -325,6 +325,12 @@ document.querySelectorAll('.carousel').forEach((c) => {
     const c = el.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; track.appendChild(c);
   });
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let stopped = false;
+  const pb = document.createElement('button');
+  pb.type = 'button'; pb.className = 'hi-pause';
+  const paint = () => { pb.setAttribute('aria-label', stopped ? 'Play project carousel' : 'Pause project carousel'); pb.innerHTML = stopped ? '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg>' : '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.500 1H12v12H8.500z"/></svg>'; };
+  paint(); pb.addEventListener('click', () => { stopped = !stopped; paint(); });
+  if (!reduce) track.parentElement.appendChild(pb);
   let setW = 0, pos = 0, last = 0, pausedUntil = 0, hover = false, inView = true, drag = null;
   const measure = () => { setW = originals[originals.length - 1].getBoundingClientRect().right - originals[0].getBoundingClientRect().left + parseFloat(getComputedStyle(track).columnGap || 0); };
   const wrap = () => {
@@ -337,7 +343,7 @@ document.querySelectorAll('.carousel').forEach((c) => {
   const hold = (ms = 1800) => { pausedUntil = performance.now() + ms; };
   const tick = (t) => {
     const dt = last ? Math.min(64, t - last) : 16; last = t;
-    if (!reduce && inView && !hover && !drag && t > pausedUntil && setW) {
+    if (!reduce && !stopped && inView && !hover && !drag && t > pausedUntil && setW) {
       pos += dt * 0.035;                         // ~35 px per second
       track.scrollLeft = pos;
       if (pos >= setW * 2) { pos -= setW; track.scrollLeft = pos; }
@@ -400,4 +406,37 @@ document.querySelectorAll('.carousel').forEach((c) => {
   window.addEventListener('resize', () => { if (window.innerWidth !== w) { w = window.innerWidth; fit(); } });
   window.addEventListener('orientationchange', () => setTimeout(fit, 200));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+
+// Creative wall clips: load and play only while on screen; leave them still for visitors who prefer less motion
+(() => {
+  const vids = document.querySelectorAll('video[data-auto]');
+  if (!vids.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { vids.forEach((v) => { v.controls = true; }); return; }
+  const io = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => {
+    if (isIntersecting) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
+  }), { rootMargin: '100px 0px' });
+  vids.forEach((v) => io.observe(v));
+})();
+
+// Case studies: section nav sticks to the top, sits under the header when that is showing, and marks the current section
+(() => {
+  const nav = document.querySelector('.case-nav');
+  if (!nav) return;
+  const row = nav.firstElementChild, links = [...nav.querySelectorAll('a')], secs = links.map((a) => document.getElementById(a.hash.slice(1)));
+  let cur = null, ticking = false;
+  const update = () => {
+    ticking = false;
+    nav.style.top = header && !header.classList.contains('is-hidden') ? header.offsetHeight + 'px' : '0px';
+    let on = null;
+    secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.35) on = links[i]; });
+    if (on === cur) return;
+    links.forEach((a) => { a.classList.toggle('is-on', a === on); if (a === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (on) row.scrollTo({ left: on.offsetLeft - row.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' });
+    cur = on;
+  };
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
+  if (header) new MutationObserver(req).observe(header, { attributes: true, attributeFilter: ['class'] });
+  update();
 })();

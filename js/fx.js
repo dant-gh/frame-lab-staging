@@ -7,7 +7,7 @@
   if ('IntersectionObserver' in window && !calm) {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+    }), { rootMargin: '100000px 0px 5% 0px' });
     targets.forEach((t) => io.observe(t));
   } else {
     targets.forEach((t) => t.classList.add('is-in'));

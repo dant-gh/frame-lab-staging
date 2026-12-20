@@ -19,10 +19,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Lexend+Giga:wght@600&family=Sora:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="../css/style.css?v=20261219p">
+  <link rel="stylesheet" href="../css/style.css?v=20261219q">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="wrap">
@@ -35,12 +36,12 @@
         <a href="../index.html">Hi</a>
         <a href="../work.html" aria-current="page">Work</a>
         <a href="../about.html">About</a>
-        <a href="../contact.html">Contact</a>
+        <a href="../contact.html">Let’s talk</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="fx fx-hero fx-case fx-case--cover" style="--fx-bg:#0A0F2E;--bp:79,100,255;--bp2:39,57,209">
       <canvas class="fx-canvas" data-bp="sofascore" aria-hidden="true"></canvas>
       <div class="wrap case-hero">
@@ -58,6 +59,18 @@
     </section>
 
     <section class="wrap case-cover case-cover--dark"><figure class="figure figure--natural reveal" style="margin:0"><img src="../assets/projects/sofascore/cover.jpg?v=4" alt="Sofascore logo, Sport insights platform, next to iPhones showing a player season, the personal feed and a basketball box score" width="1920" height="1080"></figure></section>
+
+    <nav class="case-nav" aria-label="Sections"><div class="wrap"><a href="#summary">Summary</a><a href="#my-role">My role</a><a href="#business">Business</a><a href="#monetization">Monetization</a><a href="#match-data">Match data</a><a href="#players">Players</a><a href="#insights">AI insights</a><a href="#feed">Feed</a><a href="#web">Web</a></div></nav>
+
+    <section class="wrap case-section glance" id="summary" aria-labelledby="sumTitle">
+      <h2 id="sumTitle">In 30 seconds</h2>
+      <dl class="glance-grid">
+        <div><dt>The challenge</dt><dd>Dense live data for more than 20 sports, on web, iOS and Android, in a free app that earns through ads, odds and partnerships.</dd></div>
+        <div><dt>My part</dt><dd>Since 2019, from Digital Product Designer through Design Team Lead, Head of Design and Product Design Lead to Principal Product Designer.</dd></div>
+        <div><dt>The constraint</dt><dd>Commercial space has to earn its place without pushing the live game out of view.</dd></div>
+        <div><dt>What it led to</dt><dd>One design system and component library shared by web, iOS and Android, Code Connected and synced with GitHub.</dd></div>
+      </dl>
+    </section>
 
     <section class="fx fx-band fx-section" id="my-role" aria-labelledby="roleTitle">
       <div class="wrap">
@@ -84,7 +97,7 @@
       </div>
     </section>
 
-    <section class="wrap case-section">
+    <section class="wrap case-section" id="business">
       <div class="case-text reveal">
         <div><span class="eyebrow">02</span><h2 style="margin-top:14px">One audience. Many businesses.</h2></div>
         <div><p>The free app is the engine: a huge, loyal sports audience. Every business line around it is only as strong as the fan experience at the centre.</p></div>
@@ -104,7 +117,7 @@
       </div>
     </section>
 
-    <section class="wrap case-section">
+    <section class="wrap case-section" id="monetization">
       <div class="case-text reveal">
         <div><span class="eyebrow">03</span><h2 style="margin-top:14px">Earn without breaking the game</h2></div>
         <div><p>I see monetization as part of the design work. A few principles that guide how I approach commercial features:</p></div>
@@ -158,28 +171,28 @@
         </figcaption>
       </figure>
     </section>
-    <section class="wrap case-section">
+    <section class="wrap case-section" id="match-data">
       <div class="case-text reveal">
         <div><span class="eyebrow">04</span><h2 style="margin-top:14px">The numbers behind every game</h2></div>
         <div><p>A match page tells the whole game at a glance: score, momentum, then every key moment in order.</p><p>Box scores work at a glance and in depth — each row ends with the Sofascore Rating, one colour-coded number per performance.</p></div>
       </div>
       <div class="stage stage--light stage--trio reveal"><img class="device device--back" src="../assets/projects/sofascore/devices/ios-match.png?v=2" alt="Barcelona 3–3 Inter Champions League semi-final with goals, match momentum and substitutions on iPhone" loading="lazy"><img class="device" src="../assets/projects/sofascore/devices/ios-boxscore.png" alt="Basketball box score on iPhone with Sofascore Ratings" loading="lazy"><img class="device device--back" src="../assets/projects/sofascore/devices/ios-player.png" alt="Lionel Messi’s season with average rating and heatmap on iPhone" loading="lazy"></div>
     </section>
-    <section class="wrap case-section">
+    <section class="wrap case-section" id="players">
       <div class="case-text reveal">
         <div><span class="eyebrow">05</span><h2 style="margin-top:14px">Players, in depth</h2></div>
         <div><p>A living profile for every player — rankings, form and career records, on phone and iPad. Dense data, calm layout.</p></div>
       </div>
       <div class="stage stage--white reveal"><img class="device device--back" src="../assets/projects/sofascore/devices/ipad-details.png" alt="Jannik Sinner’s ranking, Grand Slam record and profile on iPad" loading="lazy" style="left:16.5%;top:8.5%;width:40%"><img class="device" src="../assets/projects/sofascore/devices/ios-profile.png" alt="Jannik Sinner’s Grand Slam record and profile on iPhone" loading="lazy" style="left:59.5%;top:12%;width:23%"></div>
     </section>
-    <section class="wrap case-section">
+    <section class="wrap case-section" id="insights">
       <div class="case-text reveal">
         <div><span class="eyebrow">06</span><h2 style="margin-top:14px">Predictions &amp; AI insights</h2></div>
         <div><p>Result probabilities, expert picks and AI-generated insights before kick-off — and after it, whether the forecast was right.</p></div>
       </div>
       <div class="stage stage--blue reveal"><img class="device" src="../assets/projects/sofascore/devices/android-predictions.png?v=2" alt="Real Madrid vs Juventus result probability table on Android" loading="lazy" style="left:27%;top:8.5%;width:22%"><img class="device device--back" src="../assets/projects/sofascore/devices/android-season.png" alt="Lionel Messi’s season rating on Android" loading="lazy" style="left:51%;top:14.5%;width:22%"></div>
     </section>
-    <section class="wrap case-section">
+    <section class="wrap case-section" id="feed">
       <div class="case-text reveal">
         <div><span class="eyebrow">07</span><h2 style="margin-top:14px">A feed made for you</h2></div>
         <div><p>Clips, shot maps and stories from the teams you follow give fans a reason to open the app between matches, not just on match day.</p></div>
@@ -200,7 +213,7 @@
       </div>
       <div class="stage stage--white reveal"><img class="device" src="../assets/projects/sofascore/devices/ipad-feed.png" alt="Feed, highlights and a live match on iPad" loading="lazy" style="left:30%;top:8.5%;width:40%"></div>
     </section>
-    <section class="wrap case-section">
+    <section class="wrap case-section" id="web">
       <div class="case-text reveal">
         <div><span class="eyebrow">10</span><h2 style="margin-top:14px">On the web</h2></div>
         <div><p>The same product in any browser: familiar from the app, responsive from a wide desktop dashboard down to a phone.</p><a class="web-cta web-cta--sofa" href="https://www.sofascore.com/" target="_blank" rel="noopener">Explore sofascore.com <span aria-hidden="true">↗</span></a></div>
@@ -226,6 +239,12 @@
         <a href="we-dentify.html"><span class="title">We-Dentify →</span></a>
       </div>
     </div>
+    <section class="fx fx-section hi-next work-contact" aria-labelledby="contactCta">
+      <div class="wrap hi-next-inner">
+        <h2 class="fx-h2 fx-h2--md" id="contactCta">Have a project in mind? <em>Let’s frame it.</em></h2>
+        <a class="fx-btn fx-btn--red fx-btn--xl" href="../contact.html">Let’s talk <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -239,8 +258,8 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261219p"></script>
-  <script src="../js/blueprint.js?v=20261219p"></script>
-  <script src="../js/fx.js?v=20261219p"></script>
+  <script src="../js/main.js?v=20261219q"></script>
+  <script src="../js/blueprint.js?v=20261219q"></script>
+  <script src="../js/fx.js?v=20261219q"></script>
 </body>
 </html>
