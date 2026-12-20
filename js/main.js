@@ -440,3 +440,25 @@ document.querySelectorAll('.carousel').forEach((c) => {
   if (header) new MutationObserver(req).observe(header, { attributes: true, attributeFilter: ['class'] });
   update();
 })();
+
+// Design to code: one set of values drives the card, the code, the spec and the diff
+(() => {
+  const root = document.querySelector('[data-loop]');
+  if (!root) return;
+  const form = root.querySelector('form'), card = root.querySelector('.loop-card'), o = (k) => root.querySelector(`[data-o="${k}"]`);
+  const hex = { green: '#2DD4A7', pink: '#FF4670', purple: '#8B7FF0' }, label = { join: 'Join', joined: 'Joined', full: 'Full' };
+  const says = { join: 'Tap joins the group and opens the chat.', joined: 'Tap opens the group. Outline button.', full: 'Button is disabled. The card still opens the group.' };
+  const base = { title: 'Weekend hikers', color: 'green', state: 'join' };
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const line = { title: (v) => `title="${v.title}"`, color: (v) => `color="mota.${v.color}"`, state: (v) => `action="${v.state}"` };
+  const draw = () => {
+    const v = { title: form.elements.title.value.trim() || 'Untitled group', color: form.elements.color.value, state: form.elements.state.value };
+    o('title').textContent = v.title; o('btn').textContent = label[v.state];
+    card.style.setProperty('--c', hex[v.color]); card.className = `loop-card is-${v.state}`;
+    o('code').innerHTML = '<b>&lt;GroupCard</b>\n' + Object.values(line).map((f) => '  ' + esc(f(v)).replace(/(&quot;.*&quot;)/, '<em>$1</em>')).join('\n') + '\n<b>/&gt;</b>';
+    o('spec').innerHTML = [`Title: ${esc(v.title)}, wraps when long`, `Colour: mota.${v.color} (${hex[v.color]})`, `State: ${label[v.state]}. ${says[v.state]}`].map((t) => `<li>${t}</li>`).join('');
+    const ch = Object.keys(line).filter((k) => v[k] !== base[k]);
+    o('diff').innerHTML = ch.length ? ch.map((k) => `<b>- ${esc(line[k](base))}</b>\n<em>+ ${esc(line[k](v))}</em>`).join('\n') : 'No changes yet. Edit the card to open one.';
+  };
+  form.addEventListener('input', draw); draw();
+})();
