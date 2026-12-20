@@ -3060,16 +3060,16 @@ main:has(> .fx:last-child) + .site-footer, main:has(> .fx + .float-work:last-chi
 /* Hi: carousel pause */
 .hi-pause { position: absolute; right: clamp(12px, 2vw, 28px); bottom: clamp(26px, 3.4vh, 38px); z-index: 3; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid rgba(244, 244, 241, .3); border-radius: 50%; background: rgba(11, 11, 12, .82); color: #F4F4F1; cursor: pointer; padding: 0; }
 .hi-pause:hover { border-color: #F4F4F1; } .hi-pause svg { width: 14px; height: 14px; fill: currentColor; }
-/* desktop with a pointer: covers are black and red line work, the original colours come back on hover */
+/* desktop with a pointer: covers sit under a smooth red shade, the original colours come back on hover */
 @media (min-width: 1100px) and (hover: hover) {
-  .hi-proj-img { position: relative; background: #0B0B0C; border-color: rgba(244, 0, 48, .28); }
-  .hi-proj-img img { filter: grayscale(1) invert(0) brightness(var(--br, 1)) contrast(var(--ct, 1.4)); transition: filter .35s var(--ease), transform .5s var(--ease); }
-  .hi-proj[data-tone="light"] .hi-proj-img img { filter: grayscale(1) invert(1) brightness(var(--br, 1.9)) contrast(var(--ct, 1)); }
-  .hi-proj[href*="sofascore"] { --ct: 2.2; } .hi-proj[href*="frame-lab"] { --br: 2.8; --ct: 1.6; } .hi-proj[href*="we-dentify"] { --br: 3; } .hi-proj[href*="moti-rive"] { --br: 2.4; --ct: 1.5; } .hi-proj[href*="interceptor"], .hi-proj[href*="mozda"] { --br: .9; --ct: 1.5; }
-  .hi-proj-img::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .35s var(--ease); }
-  .hi-proj-img::before { background: #A30020; mix-blend-mode: multiply; }
-  .hi-proj:hover .hi-proj-img img, .hi-proj:focus-visible .hi-proj-img img, .hi-proj[data-tone="light"]:hover .hi-proj-img img, .hi-proj[data-tone="light"]:focus-visible .hi-proj-img img { filter: grayscale(0) invert(0) brightness(1) contrast(1); }
-  .hi-proj:hover .hi-proj-img::before, .hi-proj:focus-visible .hi-proj-img::before { opacity: 0; }
+  .hi-proj-img { position: relative; isolation: isolate; background: #16070B; border-color: rgba(244, 0, 48, .3); }
+  .hi-proj-img img { filter: grayscale(1) brightness(var(--br, 1)); transition: filter .35s var(--ease), transform .5s var(--ease); }
+  .hi-proj[data-tone="light"] { --br: .8; } .hi-proj[href*="frame-lab"] { --br: 1.6; } .hi-proj[href*="sofascore"] { --br: 1.15; }
+  .hi-proj-img::before, .hi-proj-img::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .35s var(--ease); }
+  .hi-proj-img::before { background: linear-gradient(135deg, #D3132F, #8E0B22 55%, #4E0715); mix-blend-mode: multiply; }
+  .hi-proj-img::after { background: #1C060C; mix-blend-mode: screen; }
+  .hi-proj:hover .hi-proj-img img, .hi-proj:focus-visible .hi-proj-img img { filter: grayscale(0) brightness(1); }
+  .hi-proj:hover .hi-proj-img::before, .hi-proj:hover .hi-proj-img::after, .hi-proj:focus-visible .hi-proj-img::before, .hi-proj:focus-visible .hi-proj-img::after { opacity: 0; }
 }
 /* desktop: the project strip at 70% */
 @media (min-width: 1100px) {
@@ -3081,10 +3081,10 @@ main:has(> .fx:last-child) + .site-footer, main:has(> .fx + .float-work:last-chi
 
 /* Hi: credibility */
 .hi-cred { padding-block: clamp(40px, 5vw, 72px) clamp(32px, 4vw, 56px); }
-.hi-cred .fx-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(16px, 3vw, 48px); margin-top: 0; }
-.hi-cred .fx-num { min-width: 0; align-content: start; }
+.hi-cred .fx-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); margin-top: 0; }
+.hi-cred .fx-num { min-width: 0; align-content: start; gap: 12px; padding: clamp(20px, 2.4vw, 36px); border: 1px solid var(--fx-line); border-radius: 18px; background: rgba(255, 255, 255, .025); }
 .hi-cred .fx-num > span { font-size: 16px; line-height: 1.4; }
-@media (max-width: 560px) { .hi-cred .fx-num > span { font-size: 14px; } }
+@media (max-width: 720px) { .hi-cred .fx-nums { grid-template-columns: minmax(0, 1fr); } }
 .hi-cos { margin: clamp(24px, 3vw, 40px) 0 0; font-size: 16px; color: var(--fx-ink); } .hi-cos span:first-child { color: var(--fx-muted); margin-right: 8px; } .hi-cos .nb { white-space: nowrap; }
 
 /* Featured work */
