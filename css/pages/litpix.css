@@ -1,0 +1,52 @@
+/* LitPix — warm lightbox orange, slate and ink, as in the original 2016 brand. */
+
+/* Overview phones sit on white */
+.lp-phones { align-items: end; max-width: 735px; margin-inline: auto; }
+
+/* How it works: the animation with its steps written live underneath */
+.lp-how { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 2.6vw, 32px); padding: clamp(20px, 3vw, 40px); border-radius: 20px; background: #F7B466; }
+.lp-how > * { min-width: 0; }
+.lp-how .inline-gif { margin: 0 auto; max-width: 100%; }
+.lp-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px clamp(16px, 2vw, 28px); }
+.lp-steps li { display: grid; gap: 6px; align-content: start; padding-top: 14px; border-top: 2px solid #1A1919; }
+.lp-step-num { font-family: var(--font-title); font-weight: 700; font-size: 22px; line-height: 1; color: #fff; }
+.lp-step-name { font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4; color: #1A1919; }
+@media (max-width: 900px) { .lp-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .lp-steps { grid-template-columns: minmax(0, 1fr); } }
+
+/* Palette: white cards like the original swatches, chip flush on top (no nested corners) */
+.pal--litpix { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+.pal--litpix .sw { display: flex; flex-direction: column; margin: 0; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 10px 24px -18px rgba(21, 21, 21, .35); }
+.pal--litpix .sw-chip { display: block; aspect-ratio: 16 / 10; border-radius: 0; background: var(--c); box-shadow: none; }
+.pal--litpix .sw[style*="#FBFBFB"] .sw-chip { box-shadow: inset 0 -1px 0 var(--line); }
+.pal--litpix .sw-name { order: 2; padding: 0 14px 14px; font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.pal--litpix dl { order: 1; margin: 12px 14px 2px; font-size: 13px; letter-spacing: .04em; color: var(--muted); }
+.pal--litpix dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pal--litpix dd { margin: 0; }
+@media (max-width: 900px) { .pal--litpix { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .pal--litpix { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Icons on the brand orange */
+.lp-icons img { border-radius: 14px; }
+
+/* Long website capture, kept narrower so it reads like a page */
+.lp-web { max-width: 750px; margin-inline: auto; }
+
+
+/* Images shown a quarter smaller than the column, typography a third smaller */
+.lp-s { width: 75%; margin-inline: auto !important; }
+.lp-type { width: 67%; margin-inline: auto !important; }
+@media (max-width: 760px) { .lp-s, .lp-type { width: 100%; } }
+
+/* Steps follow the animation: the current step is lit, a white line runs along its top while that scene plays */
+.lp-steps li { position: relative; transition: opacity .35s var(--ease); }
+.lp-steps li::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: #fff; transform: scaleX(var(--p, 0)); transform-origin: left; }
+.lp-how.is-playing .lp-steps li { opacity: .45; }
+.lp-how.is-playing .lp-steps li.is-on { opacity: 1; }
+
+/* Palette a third smaller */
+.pal--litpix { width: 67%; margin-inline: auto; }
+@media (max-width: 760px) { .pal--litpix { width: 100%; } }
+
+/* Website capture: light gray stroke so its white edges read */
+.lp-web { outline: 1px solid var(--line); outline-offset: -1px; }

@@ -37,3 +37,8 @@
   .pal--opg .sw-name { font-size: 16px; }
   .pal--opg dl { font-size: 13px; }
 }
+
+/* In motion: frame half again as large as the shared motion frame; the logo keeps its size */
+.flm-fig.opgm-fig { width: 75%; }
+@media (max-width: 760px) { .flm-fig.opgm-fig { width: 100%; } }
+@media (max-width: 760px) { .opgm-fig .flm-frame { aspect-ratio: 5 / 4; } }
