@@ -37,3 +37,28 @@
 .compare .compare-row > .after .compare-label { color: #0080E2; }
 @media (min-width: 1100px) { .compare .compare-row > p { font-size: 17px; } }
 @media (max-width: 760px) { .compare { grid-template-columns: minmax(0, 1fr); } }
+
+/* Impact icons in We-Dentify's own icon style: blue disc, light-blue ring, white line glyph (as on the product site) */
+.impact-card .impact-icon { --ic: #fff; width: 56px; height: 56px; border-radius: 50% !important; position: relative;
+  background: #0080E2 !important; box-shadow: inset 0 0 0 2px #8FDCFF, 0 10px 22px -10px rgba(0, 128, 226, .55) !important; }
+.impact-card:nth-child(even) .impact-icon { background: #26BFB4 !important; box-shadow: inset 0 0 0 2px #A6EFE9, 0 10px 22px -10px rgba(38, 191, 180, .55) !important; }
+.impact-card .impact-icon::after { content: none !important; }
+.impact-card .impact-icon svg { width: 30px; height: 30px; fill: none; stroke: #fff !important; stroke-width: 1.7 !important; stroke-linecap: round; stroke-linejoin: round; }
+.impact-card .impact-icon svg .wf { fill: #fff; stroke: none; }
+.impact-card .impact-icon svg .wf + path { stroke: #0080E2 !important; }
+.impact-card:nth-child(even) .impact-icon svg .wf + path { stroke: #26BFB4 !important; }
+.impact-card:hover .impact-icon { transform: rotate(-6deg); }
+.impact-icon { transition: transform .4s cubic-bezier(.34, 1.56, .64, 1); }
+.impact-card .impact-icon, .impact-card:nth-child(even) .impact-icon { width: 56px !important; height: 56px !important; }
+.impact-card .impact-icon svg { width: 30px !important; height: 30px !important; }
+/* accents back in We-Dentify blue and teal instead of the site red */
+.impact-card .impact-num { color: #CFE6F8; }
+.impact-card:nth-child(even) .impact-num { color: #CBEFEC; }
+.impact-card .impact-shift .arrow { color: #0080E2; }
+.impact-card:nth-child(even) .impact-shift .arrow { color: #26BFB4; }
+.impact-card .impact-shift .now { background: #E3F2FD; color: #0068B8; box-shadow: none; }
+.impact-card:nth-child(even) .impact-shift .now { background: #E1F6F4; color: #138A82; box-shadow: none; }
+.impact-card { background: #F1F6FB; }
+/* flat icons: no glow */
+.impact-card .impact-icon { box-shadow: inset 0 0 0 2px #8FDCFF !important; }
+.impact-card:nth-child(even) .impact-icon { box-shadow: inset 0 0 0 2px #A6EFE9 !important; }

@@ -32,3 +32,12 @@
   .dc-who-card { width: 100%; }
   .dc-who-link { transform: rotate(90deg); }
 }
+
+/* Icons as editor tiles: dark like a code view, glyph in the side's colour (Claude orange, developer indigo) */
+.dc-ic { background: #1E1E22 !important; color: #F0A07E; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.dc-who--dev .dc-ic { background: #1E1E22 !important; color: #A9B0E8; }
+.dc-who-card h3 .dc-ic { background: #D9774F !important; color: #fff; }
+.dc-who--dev h3 .dc-ic { background: #4B4F7A !important; color: #fff; }
+.dc-ic svg { stroke-width: 1.9; }
+.dc-who-card li { font-family: inherit; }
+.dc-who-card li:hover .dc-ic { box-shadow: inset 0 0 0 1px currentColor; }

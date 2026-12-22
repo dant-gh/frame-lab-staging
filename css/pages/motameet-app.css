@@ -1,0 +1,47 @@
+/* MotaMeet — feature cards in the app's own language: mota circles (colour disc, chunky white glyph),
+   each section in its colour from the app loop (match green, stories orange, groups blue, chat purple),
+   trust on the brand's deep purple. */
+.mm-feats { --c: #F24972; list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 44px 14px; }
+.mm-feats li { position: relative; display: grid; gap: 8px; align-content: start; padding: 46px 24px 26px; border-radius: 28px;
+  background: color-mix(in srgb, var(--c) 7%, #fff); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 20%, transparent);
+  transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s; }
+.mm-feats li:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent), 0 22px 40px -28px var(--c); }
+.mm-feats h3 { font-size: 18px; }
+.mm-feats p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.mm-ic { position: absolute; top: -26px; left: 22px; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  background: radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--c) 55%, #fff), var(--c) 68%);
+  box-shadow: 0 0 0 4px #fff, 0 12px 22px -10px var(--c);
+  transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+.mm-feats li:hover .mm-ic { transform: translateY(-3px) rotate(-8deg) scale(1.06); }
+.mm-ic svg, .ft-ic svg { width: 30px; height: 30px; overflow: visible; }
+:is(.mm-ic, .ft-ic) svg * { fill: currentColor; stroke: none; }
+:is(.mm-ic, .ft-ic) svg .o { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+:is(.mm-ic, .ft-ic) svg .k { fill: var(--c); }
+:is(.mm-ic, .ft-ic) svg .ko { fill: none; stroke: var(--c); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+:is(.mm-ic, .ft-ic) svg .r { fill: currentColor; stroke: var(--c); stroke-width: 1.8; paint-order: stroke; }
+/* chat bubble corner on the purple messages set, a softer one on stories */
+.mm-feats[style*="#C961E2"] li { border-radius: 28px 28px 28px 8px; }
+.mm-feats[style*="#F5AE41"] li { border-radius: 28px 8px 28px 28px; }
+
+/* trust & safety: the brand's night purple */
+.mm-feats--trust li { background: #2B1F46; box-shadow: none; }
+.mm-feats--trust li:hover { box-shadow: 0 22px 40px -24px rgba(43, 31, 70, .8); }
+.mm-feats--trust h3 { color: #fff; }
+.mm-feats--trust p { color: rgba(255, 255, 255, .72); }
+.mm-feats--trust .mm-ic { box-shadow: 0 0 0 4px #fff, 0 12px 22px -10px var(--c); }
+
+/* "In 30 seconds" lists: small mota discs */
+.ft-ic { --c: #F24972; width: 44px; height: 44px; border-radius: 50% !important; color: #fff;
+  background: radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--c) 55%, #fff), var(--c) 68%) !important; box-shadow: 0 6px 14px -8px var(--c); }
+.ft-ic svg { width: 24px; height: 24px; }
+.ft--live li:nth-child(2) .ft-ic { --c: #0CC19E; } .ft--live li:nth-child(3) .ft-ic { --c: #F5AE41; } .ft--live li:nth-child(4) .ft-ic { --c: #00A0DC; }
+.ft--next .ft-ic { --c: #6B5CA5; }
+.ft-ic--moti { background: #FEE4E7 !important; box-shadow: none; overflow: hidden; }
+.ft-ic--moti svg * { fill: initial; }
+@media (prefers-reduced-motion: reduce) { .mm-feats li, .mm-ic { transition: none; } }
+
+/* flat icons: solid colour, no gloss or glow */
+.mm-ic { background: var(--c); box-shadow: 0 0 0 4px #fff; }
+.mm-feats--trust .mm-ic { box-shadow: 0 0 0 4px #fff; }
+.ft-ic { background: var(--c) !important; box-shadow: none; }
+.ft-ic--moti { background: #FEE4E7 !important; }

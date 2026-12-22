@@ -41,7 +41,7 @@ if ('IntersectionObserver' in window) {
     entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
     });
-  }, { rootMargin: '100000px 0px 20% 0px' });
+  }, { rootMargin: '100000px 0px 45% 0px' });
   items.forEach((el) => io.observe(el));
 } else {
   items.forEach((el) => el.classList.add('is-in'));
