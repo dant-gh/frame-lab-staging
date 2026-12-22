@@ -3810,3 +3810,6 @@ h3.case-sub.reveal { margin-top: clamp(16px, 2vw, 28px); }
 .case-specs--dark.fx-case::before { content: none; }
 .case-specs--dark .case-meta { border-top: 0; padding-top: 0; }
 @media (max-width: 760px) { .case-specs .platform-link { flex: 1 1 100%; } }
+
+/* project cards: a light divider under covers whose background is white, so image and text area separate */
+:is(.hi-proj-img, .feat-img, .card-media).is-light { position: relative; z-index: 1; box-shadow: 0 1px 0 var(--line); }
