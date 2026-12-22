@@ -3813,3 +3813,38 @@ h3.case-sub.reveal { margin-top: clamp(16px, 2vw, 28px); }
 
 /* project cards: a light divider under covers whose background is white, so image and text area separate */
 :is(.hi-proj-img, .feat-img, .card-media).is-light { position: relative; z-index: 1; box-shadow: 0 1px 0 var(--line); }
+/* home slider: project boxes have no outline or bottom line at rest (red edge only on hover/focus) */
+.hi-proj-img, .hi-proj-img.is-light { border-color: transparent; box-shadow: none; }
+@media (hover: hover) { .hi-proj:hover .hi-proj-img { border-color: var(--red); } }
+.hi-proj:focus-visible .hi-proj-img { border-color: var(--red); }
+
+/* Home — "What teams get" value map */
+.vg-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.vg-list > li { grid-column: span 2; display: grid; gap: 14px; align-content: start; padding: clamp(22px, 2.2vw, 30px); border-radius: 18px; background: var(--fx-panel); box-shadow: inset 0 0 0 1px var(--fx-line); }
+.vg-list > li:nth-child(n+4) { grid-column: span 3; }
+@media (max-width: 1000px) { .vg-list > li, .vg-list > li:nth-child(n+4) { grid-column: span 3; } .vg-list > li:last-child { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .vg-list { grid-template-columns: 1fr; } .vg-list > li, .vg-list > li:nth-child(n+4) { grid-column: auto; } }
+.vg-k { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font: 500 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--fx-muted); }
+.vg-k b { font-weight: 500; color: #FF5577; }
+.vg-list h3 { margin: 0; font-size: clamp(22px, 2vw, 28px); font-size: round(up, clamp(22px, 2vw, 28px), 1px); line-height: 1.15; }
+.vg-list p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--fx-muted); }
+.vg-shift { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+.vg-shift s, .vg-shift strong { padding: 6px 12px; border-radius: 999px; }
+.vg-shift s { background: rgba(244, 244, 241, .06); color: rgba(244, 244, 241, .55); text-decoration-color: rgba(244, 244, 241, .35); }
+.vg-shift span { color: #FF5577; }
+.vg-shift strong { font-weight: 600; color: #fff; box-shadow: inset 0 0 0 1px var(--red); }
+.vg-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid var(--fx-line); }
+.vg-who { display: flex; flex-wrap: wrap; gap: 6px; }
+.vg-who i { font-style: normal; font-size: 13px; padding: 4px 10px; border-radius: 999px; background: rgba(244, 244, 241, .08); color: rgba(244, 244, 241, .8); }
+.vg-foot a { font-size: 14px; font-weight: 600; color: #fff; text-decoration: none; }
+.vg-foot a:hover, .vg-foot a:focus-visible { color: #FF5577; }
+
+/* Sofascore — "What changed" strip under In 30 seconds */
+.vc-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+.vc-strip > div { display: grid; gap: 12px; align-content: start; padding: 26px clamp(16px, 2vw, 28px); }
+.vc-strip > div + div { border-left: 1px solid var(--line); }
+@media (max-width: 900px) { .vc-strip { grid-template-columns: 1fr; } .vc-strip > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+.vc-strip small { font: 500 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.vc-from { font-size: 16px; color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(107, 107, 107, .45); }
+.vc-into { font-size: clamp(19px, 1.6vw, 22px); font-size: round(up, clamp(19px, 1.6vw, 22px), 1px); font-weight: 700; line-height: 1.3; color: var(--ink); }
+.vc-strip { margin-bottom: clamp(24px, 3vw, 48px); }
