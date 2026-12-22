@@ -170,6 +170,14 @@ document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new 
   tiles.forEach((t) => wall.appendChild(t));
 })();
 
+// Captions written as "Label|Detail" show the label bold above the detail
+function setCap(el, txt) {
+  const [b, rest] = String(txt).split('|');
+  if (rest === undefined) { el.textContent = b; return; }
+  el.textContent = '';
+  const s = document.createElement('b'); s.textContent = b; el.append(s, rest);
+}
+document.querySelectorAll('.slideshow-cap').forEach((c) => { if (c.textContent.includes('|')) setCap(c, c.textContent); });
 // Slideshows: show one frame at a time (data-interval in ms)
 document.querySelectorAll('.slideshow').forEach((show) => {
   const slides = [...show.querySelectorAll('.slide')];
@@ -181,7 +189,7 @@ document.querySelectorAll('.slideshow').forEach((show) => {
     slides[i].classList.remove('is-active');
     i = (i + 1) % slides.length;
     slides[i].classList.add('is-active');
-    if (cap) cap.textContent = slides[i].dataset.cap || slides[i].alt;
+    if (cap) setCap(cap, slides[i].dataset.cap || slides[i].alt);
     if (count) count.textContent = `${i + 1} / ${slides.length}`;
   }, +show.dataset.interval || 500);
 });
@@ -414,7 +422,7 @@ document.querySelectorAll('.carousel').forEach((c) => {
   document.body.appendChild(probe);
   const fit = () => {
     title.style.fontSize = '';
-    if (!mq.matches) return;
+    if (!mq.matches || true) return;   // phones now use one headline size on every page (CSS); the hero graphic flexes instead
     const target = probe.offsetHeight;
     let fs = Math.ceil(parseFloat(getComputedStyle(title).fontSize));
     for (let n = 0; hero.offsetHeight > target && fs > 34 && n < 80; n++) { fs -= 1; title.style.fontSize = fs + 'px'; }
@@ -555,4 +563,38 @@ document.querySelectorAll('.carousel').forEach((c) => {
   document.addEventListener('visibilitychange', () => queue()); wide.addEventListener('change', () => queue());
   if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; queue(); }).observe(root);
   L.forEach((l, i) => { l.style.zIndex = i === cur ? ++z : 0; }); mark(); queue();
+})();
+
+// Project cards (Hi featured + Work): on desktop each card floats on the scroll at its own speed, so rows drift apart unevenly
+(() => {
+  const cards = [...document.querySelectorAll('.feats > .feat, .grid > .card, .imp > li, .fx-cards > .fx-card, .minis > .mini, .fx-viz')];
+  if (!cards.length) return;
+  const wide = matchMedia('(min-width: 1100px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const SPEED = [-.07, .05, -.03, .08, .02, -.06];
+  // cards in a grid's first row only drift down, so the title above stays clear; the range stays under half the row gap
+  cards.forEach((c) => {
+    const i = [...c.parentElement.children].indexOf(c);
+    c._k = c.matches('.card--wide, .feat--wide') ? .025 : c.matches('.fx-viz') ? -.05 : SPEED[i % SPEED.length];
+    c._max = c.parentElement.matches('.grid--3, .fx-cards, .minis') ? 32 : 46;
+    // single-row sets (What changed, expertise, more work, roadmap) may also rise a little
+    c._up = c.matches('.feats > .feat, .grid > .card') ? 0 : 22;
+  });
+  const firstRow = (c) => c.offsetTop - c.parentElement.firstElementChild.offsetTop < 8;
+  let raf = 0;
+  const run = () => {
+    raf = 0;
+    const on = wide.matches && !calm.matches, mid = innerHeight / 2;
+    for (const c of cards) {
+      if (!on) { c.style.translate = ''; continue; }
+      const r = c.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > innerHeight + 200) continue;
+      let y = Math.max(-c._max, Math.min(c._max, (r.top + r.height / 2 - mid) * c._k));
+      if (y < 0 && firstRow(c)) y = Math.max(y, -c._up);
+      c.style.translate = `0 ${y.toFixed(1)}px`;
+    }
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(run); };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+  wide.addEventListener('change', ask); calm.addEventListener('change', ask);
+  run();
 })();

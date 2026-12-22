@@ -1,0 +1,46 @@
+/* Porthop — nautical, night-sea palette panels (as in the original slides: navy water,
+   rounded colour tiles, light code over a bold caps name) and the five booking steps. */
+
+/* Booking steps, written live under the flow graphic */
+.ph-steps {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px clamp(16px, 2vw, 28px);
+}
+.ph-steps li { display: grid; gap: 6px; align-content: start; padding-top: 14px; border-top: 2px solid #309CEB; }
+.ph-step-num { font-family: var(--font-title); font-weight: 700; font-size: 22px; line-height: 1; color: #2B8CD3; }
+.ph-step-name { font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); line-height: 1.4; }
+@media (max-width: 900px) { .ph-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .ph-steps { grid-template-columns: minmax(0, 1fr); } }
+
+/* Palette panel: 20px corners + 44px padding — the gap is larger than the radius,
+   so the tiles inside are not concentric and keep their own 8px corner. */
+.ph-pal {
+  --r: 20px; --p: clamp(22px, 3.4vw, 44px);
+  display: grid; gap: clamp(28px, 3.4vw, 44px);
+  padding: var(--p); border-radius: var(--r);
+  background: radial-gradient(120% 140% at 100% 0%, #1D3651 0%, rgba(29, 54, 81, 0) 55%), linear-gradient(180deg, #152133, #111B29);
+  color: #fff;
+}
+.ph-pal-group { display: grid; gap: 16px; }
+.ph-pal-title { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #8FA3B8; }
+.pal--porthop { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 26px); }
+.pal--porthop .sw { display: flex; flex-direction: column; }
+.pal--porthop .sw-chip { aspect-ratio: 1; border-radius: 8px; box-shadow: none; }
+.pal--porthop .sw[style*="#FFFFFF"] .sw-chip { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
+.pal--porthop dl { order: 1; display: block; margin: 12px 0 0; font-size: 15px; color: #9AA6B4; letter-spacing: .04em; }
+.pal--porthop dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pal--porthop dd { margin: 0; }
+.pal--porthop .sw-name { order: 2; margin-top: 4px; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; line-height: 1.35; }
+
+/* Location colours as map pins */
+.pal--pins .sw-chip { width: 58%; margin: 8px auto 6px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); position: relative; }
+.pal--pins .sw-chip::after { content: ""; position: absolute; inset: 34%; border-radius: 50%; background: #131E2E; }
+.pal--pins .sw { text-align: center; }
+
+@media (max-width: 760px) {
+  .pal--porthop { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 22px; }
+}
+@media (max-width: 420px) {
+  .pal--porthop .sw-name { font-size: 13px; letter-spacing: .04em; }
+  .pal--porthop dl { font-size: 14px; }
+}

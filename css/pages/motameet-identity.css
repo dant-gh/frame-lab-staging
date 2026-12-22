@@ -1,0 +1,43 @@
+/* MotaMeet identity — concept text beside its graphic, and a playful live palette:
+   every colour is a round "mota" on a soft warm card, set in Figtree. */
+
+/* Concept: text column + the beige icon panel (stacked on small screens) */
+.mm-concept { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.mm-concept-text { display: grid; gap: 1.2em; font-size: 17px; line-height: 1.6; color: var(--muted); max-width: 52ch; }
+.mm-concept-text p { margin: 0; }
+.mm-concept-text .mm-concept-lead { font-size: clamp(20px, 1.7vw, 26px); font-size: round(up, clamp(20px, 1.7vw, 26px), 1px); line-height: 1.45; color: var(--ink); font-weight: 500; }
+/* The two explanations sit side by side as soft cards, each led by mota dots */
+.mm-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); margin-top: clamp(24px, 3vw, 40px); }
+.mm-note { --r: 28px; background: #F1EDE8; border-radius: var(--r); padding: clamp(24px, 3vw, 40px); }
+.mm-note h3 { margin: 18px 0 10px; font-size: 20px; line-height: 1.3; color: var(--ink); }
+.mm-note p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--muted); }
+.mm-dots { display: flex; gap: 8px; }
+.mm-dots i { width: 28px; height: 28px; border-radius: 50%; background: #F24972; }
+.mm-dots i:nth-child(2) { background: #0CC19E; }
+.mm-dots--app i { width: 22px; height: 22px; }
+.mm-dots--app i:nth-child(3) { background: #0CC19E; }
+@media (min-width: 1100px) { .mm-note p { font-size: 18px; } }
+@media (max-width: 760px) { .mm-notes { grid-template-columns: minmax(0, 1fr); } }
+.mm-concept-fig { margin: 0; }
+@media (min-width: 1100px) { .mm-concept-text { font-size: 18px; } }
+@media (max-width: 900px) {
+  .mm-concept { grid-template-columns: minmax(0, 1fr); }
+  .mm-concept-fig { order: -1; }
+}
+
+/* Palette */
+.pal-title { font-family: "Figtree", var(--font-title); font-weight: 700; font-size: 20px; color: var(--ink); margin: 0 0 clamp(16px, 2vw, 24px); }
+.pal--motameet { font-family: "Figtree", system-ui, sans-serif; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+.pal--motameet .sw { --r: 28px; --p: 24px; display: grid; align-content: start; background: #F1EDE8; border-radius: var(--r); padding: var(--p); }
+.pal--motameet .sw-chip { width: 88px; aspect-ratio: 1; border-radius: 50%; box-shadow: none; }
+.pal--motameet .sw[style*="#F1EDE8"] { background: #FFFFFF; box-shadow: inset 0 0 0 1px #E6E0D8; }
+.pal--motameet .sw[style*="#FFFFFF"] .sw-chip { box-shadow: inset 0 0 0 1px #DDD6CC; }
+.pal--motameet .sw-name { margin-top: 18px; font-size: 20px; font-weight: 700; color: #2C1F47; }
+.pal--motameet dl { margin-top: 10px; gap: 3px 14px; font-size: 15px; color: #4A4458; }
+.pal--motameet dt { font-weight: 700; color: #2C1F47; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; align-self: center; }
+@media (max-width: 560px) {
+  .pal--motameet .sw { --p: 20px; grid-template-columns: 64px minmax(0, 1fr); column-gap: 18px; align-items: start; }
+  .pal--motameet .sw-chip { width: 64px; grid-row: 1 / span 2; }
+  .pal--motameet .sw-name { margin-top: 2px; }
+  .pal--motameet .sw dl { grid-column: 2; }
+}

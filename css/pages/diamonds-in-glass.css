@@ -1,0 +1,61 @@
+/* Diamonds in Glass — quiet, cool and premium: spaced small caps over a hairline,
+   colours shown as glass spheres with a soft highlight and reflection. */
+.dig-block { margin: 0; }
+.dig-label {
+  display: block;
+  margin: 0 0 clamp(20px, 2.6vw, 32px);
+  padding-bottom: 12px;
+  border-bottom: 1px solid #D1D6D9;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #485C7D;
+}
+.pal--dig {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 56px) clamp(16px, 3vw, 48px);
+  padding: clamp(8px, 1vw, 16px) clamp(0px, 4vw, 64px);
+}
+.pal--dig .sw { display: grid; justify-items: center; text-align: center; }
+.pal--dig .sw-chip {
+  position: relative;
+  width: min(100%, 168px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255,255,255,.55) 0 6%, rgba(255,255,255,.14) 18%, transparent 42%),
+    radial-gradient(circle at 70% 82%, rgba(255,255,255,.18), transparent 38%),
+    var(--c);
+  box-shadow:
+    inset 0 0 0 1px rgba(30, 34, 35, .08),
+    inset 0 -14px 28px rgba(0, 0, 0, .10),
+    0 18px 28px -18px rgba(30, 34, 35, .45);
+}
+.pal--dig .sw-name {
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  color: #21282E;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 600px) {
+  .pal--dig { gap: 24px 10px; padding: 0; }
+  .pal--dig .sw-name { font-size: 12px; letter-spacing: .04em; margin-top: 10px; }
+}
+
+/* Flat colour tiles instead of glass spheres, smaller on desktop;
+   type and button sheets at half width (Danko, 2026-12-22) */
+.pal--dig { max-width: 760px; margin-inline: auto; gap: clamp(20px, 2.4vw, 32px) clamp(12px, 1.6vw, 20px); padding: 0; }
+.pal--dig .sw { justify-items: stretch; text-align: left; }
+.pal--dig .sw-chip {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgba(30, 34, 35, .08);
+}
+.pal--dig .sw-name { margin-top: 12px; font-size: 14px; letter-spacing: .14em; }
+.dig-block > .figure { width: 50%; margin-inline: auto; }
+@media (max-width: 760px) { .dig-block > .figure { width: 100%; } }

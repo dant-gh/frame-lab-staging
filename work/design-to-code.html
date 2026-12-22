@@ -19,7 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Lexend+Giga:wght@600&family=Sora:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="../css/style.css?v=20261222v">
+  <link rel="stylesheet" href="../css/style.css?v=20261225f">
+  <link rel="stylesheet" href="../css/pages/design-to-code.css?v=20261225f">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -51,7 +52,7 @@
       </div>
     </section>
 
-    <section class="wrap case-cover case-cover--dark"><figure class="figure figure--natural reveal" style="margin:0"><img src="../assets/projects/motameet-app/workflow/02-figma-claude-simulators.jpg?v=3" alt="Claude reads the Figma frame Groups / Card and its tokens, edits the GroupCard component, and runs the app on the iOS Simulator and the Android Emulator" width="2880" height="1800"></figure></section>
+    <section class="wrap case-cover case-cover--dark"><figure class="figure figure--natural reveal" style="margin:0"><img src="../assets/projects/motameet-app/workflow/02-figma-claude-simulators-ui.jpg" alt="Claude reads the Figma frame Groups / Card and its tokens, edits the GroupCard component, and runs the app on the iOS Simulator and the Android Emulator" width="2716" height="1636"></figure></section>
 
     <nav class="case-nav" aria-label="Sections"><div class="wrap"><a href="#summary">Summary</a><a href="#problems">Problems</a><a href="#try">Try it</a><a href="#canvas">Design</a><a href="#pull-request">Pull request</a><a href="#release">Release</a><a href="#who">Who does what</a><a href="#video">Same loop, video</a></div></nav>
 
@@ -69,7 +70,7 @@
 
     <section class="wrap case-section" id="problems">
       <div class="case-text reveal"><div><span class="eyebrow">01</span><h2 style="margin-top:14px">The tools will change. The problems won’t.</h2></div><div><p>Figma, Claude and GitHub are what I use today. What lasts is a workflow where design, specs and code can’t quietly drift apart.</p></div></div>
-      <div class="calls calls--2 reveal" role="table" aria-label="Workflow problems and what replaces them"><div role="row" class="calls-h"><span role="columnheader">What usually breaks</span><span role="columnheader">What I do instead</span></div><div role="row"><span role="cell" data-h="What usually breaks">Design and code drift apart</span><span role="cell" data-h="What I do instead">Code Connect links each Figma component to the real one in code.</span></div><div role="row"><span role="cell" data-h="What usually breaks">Specs are written by hand</span><span role="cell" data-h="What I do instead">Claude drafts the spec from the component, its tokens and its states. I check and correct it.</span></div><div role="row"><span role="cell" data-h="What usually breaks">Prototypes take too long</span><span role="cell" data-h="What I do instead">Ideas become working prototypes on iOS and Android simulators.</span></div><div role="row"><span role="cell" data-h="What usually breaks">Components are rebuilt slightly differently</span><span role="cell" data-h="What I do instead">Every change starts from the same tokens and components.</span></div><div role="row"><span role="cell" data-h="What usually breaks">Handoff loses context</span><span role="cell" data-h="What I do instead">Changes arrive as pull requests, with the design, the code and the checks in one place.</span></div><div role="row"><span role="cell" data-h="What usually breaks">The same work is done again and again</span><span role="cell" data-h="What I do instead">Scripts in GitHub build new video scenes from Moti’s rig and the app screens.</span></div></div>
+      <ol class="dc-fixes" aria-label="Workflow problems and what replaces them"><li class="dc-fix reveal"><span class="dc-num">01</span><p class="dc-break"><span class="dc-k">Breaks</span>Design and code drift apart</p><p class="dc-instead"><span class="dc-k">Instead</span>Code Connect links each Figma component to the real one in code.</p></li><li class="dc-fix reveal"><span class="dc-num">02</span><p class="dc-break"><span class="dc-k">Breaks</span>Specs are written by hand</p><p class="dc-instead"><span class="dc-k">Instead</span>Claude drafts the spec from the component, its tokens and its states. I check and correct it.</p></li><li class="dc-fix reveal"><span class="dc-num">03</span><p class="dc-break"><span class="dc-k">Breaks</span>Prototypes take too long</p><p class="dc-instead"><span class="dc-k">Instead</span>Ideas become working prototypes on iOS and Android simulators.</p></li><li class="dc-fix reveal"><span class="dc-num">04</span><p class="dc-break"><span class="dc-k">Breaks</span>Components are rebuilt slightly differently</p><p class="dc-instead"><span class="dc-k">Instead</span>Every change starts from the same tokens and components.</p></li><li class="dc-fix reveal"><span class="dc-num">05</span><p class="dc-break"><span class="dc-k">Breaks</span>Handoff loses context</p><p class="dc-instead"><span class="dc-k">Instead</span>Changes arrive as pull requests, with the design, the code and the checks in one place.</p></li><li class="dc-fix reveal"><span class="dc-num">06</span><p class="dc-break"><span class="dc-k">Breaks</span>The same work is done again and again</p><p class="dc-instead"><span class="dc-k">Instead</span>Scripts in GitHub build new video scenes from Moti’s rig and the app screens.</p></li></ol>
     </section>
 
     <section class="wrap case-section" id="try">
@@ -92,23 +93,20 @@
 
     <section class="wrap case-section" id="canvas">
       <div class="case-text reveal"><div><span class="eyebrow">03</span><h2 style="margin-top:14px">Start from the real design system</h2></div><div><p>Through the Figma MCP server, Claude reads the design system’s frames, tokens and components. Code Connect links them to the real components in code.</p></div></div>
-      <figure class="web-shot reveal"><div class="figure figure--natural"><img src="../assets/projects/motameet-app/workflow/01-design-canvas.jpg" alt="The MotaMeet design system in Figma: app screens on the canvas, the selected Group card component with its colour and spacing variables, Code Connect and a prototype link" loading="lazy" width="2880" height="1800"></div></figure>
+      <figure class="web-shot reveal"><div class="figure figure--natural"><img src="../assets/projects/motameet-app/workflow/01-design-canvas-ui.jpg" alt="The MotaMeet design system in Figma: app screens on the canvas, the selected Group card component with its colour and spacing variables, Code Connect and a prototype link" loading="lazy" width="2716" height="1636"></div></figure>
     </section>
     <section class="wrap case-section" id="pull-request">
       <div class="case-text reveal"><div><span class="eyebrow">04</span><h2 style="margin-top:14px">Every change is a pull request</h2></div><div><p>Each change is tested on iOS and Android simulators, then goes to GitHub as a pull request. The developer reads it like any other code.</p></div></div>
-      <figure class="web-shot reveal"><div class="figure figure--natural"><img src="../assets/projects/motameet-app/workflow/03-github-pull-request.jpg" alt="A GitHub pull request for the new Group card with passing checks and approval from the developer" loading="lazy" width="2880" height="1800"></div></figure>
+      <figure class="web-shot reveal"><div class="figure figure--natural"><img src="../assets/projects/motameet-app/workflow/03-github-pull-request-ui.jpg" alt="A GitHub pull request for the new Group card with passing checks and approval from the developer" loading="lazy" width="2716" height="1636"></div></figure>
     </section>
     <section class="wrap case-section" id="release">
       <div class="case-text reveal"><div><span class="eyebrow">05</span><h2 style="margin-top:14px">From merge to the stores</h2></div><div><p>Once approved, the change goes through the developer’s release process to the App Store and Google Play.</p></div></div>
-      <figure class="web-shot reveal"><div class="figure figure--natural"><img src="../assets/projects/motameet-app/workflow/04-release-to-stores.jpg" alt="Release pipeline from a merged pull request through CI builds, beta testing and store review to the App Store and Google Play" loading="lazy" width="2880" height="1800"></div></figure>
+      <figure class="web-shot reveal"><div class="figure figure--natural"><img src="../assets/projects/motameet-app/workflow/04-release-to-stores-ui.jpg" alt="Release pipeline from a merged pull request through CI builds, beta testing and store review to the App Store and Google Play" loading="lazy" width="2716" height="1636"></div></figure>
     </section>
 
     <section class="wrap case-section" id="who">
       <div class="case-text reveal"><div><span class="eyebrow">06</span><h2 style="margin-top:14px">Who does what</h2></div><div><p>The loop makes the handoff shorter. It does not replace engineering.</p></div></div>
-      <div class="glance-split">
-        <div><h3>Me, with Claude</h3><ul><li>Design system, tokens and components</li><li>Specs and working prototypes</li><li>UI changes as pull requests</li><li>Checks on iOS and Android simulators</li></ul></div>
-        <div><h3>The developer</h3><ul><li>Architecture and backend</li><li>Security</li><li>Review of every pull request</li><li>Releases to the stores</li></ul></div>
-      </div>
+      <div class="dc-who"><div class="dc-who-card dc-who--me reveal"><h3><span class="dc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></span>Me, with Claude</h3><ul><li><span class="dc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="3.5"/><rect x="4" y="13" width="7" height="7" rx="3.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>Design system, tokens and components</li><li><span class="dc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>Specs and working prototypes</li><li><span class="dc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M6 8.2v7.6M18 15.8V10a3 3 0 0 0-3-3h-4M13 5l-2 2 2 2"/></svg></span>UI changes as pull requests</li><li><span class="dc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span>Checks on iOS and Android simulators</li></ul></div><span class="dc-who-link" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M6 8.2v7.6M18 15.8V10a3 3 0 0 0-3-3h-4M13 5l-2 2 2 2"/></svg></span><div class="dc-who-card dc-who--dev reveal"><h3><span class="dc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span>The developer</h3><ul><li><span class="dc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg></span>Architecture and backend</li><li><span class="dc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>Security</li><li><span class="dc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span>Review of every pull request</li><li><span class="dc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span>Releases to the stores</li></ul></div></div>
       <p class="case-note">Workflow screens are illustrations recreated for this case study, using the real MotaMeet app screens.</p>
     </section>
     <section class="wrap case-section" id="video">
@@ -118,7 +116,7 @@
     <div class="wrap">
       <div class="next-project">
         <span class="eyebrow">Next project</span>
-        <a href="motameet-app.html"><span class="title">MotaMeet →</span></a>
+        <a href="motameet-app.html"><span class="title">MotaMeet 2026 →</span></a>
       </div>
     </div>
     <section class="fx fx-section hi-next work-contact" aria-labelledby="contactCta">
@@ -140,8 +138,8 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261222v"></script>
-  <script src="../js/blueprint.js?v=20261222v"></script>
-  <script src="../js/fx.js?v=20261222v"></script>
+  <script src="../js/main.js?v=20261225f"></script>
+  <script src="../js/blueprint.js?v=20261225f"></script>
+  <script src="../js/fx.js?v=20261225f"></script>
 </body>
 </html>

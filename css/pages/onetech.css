@@ -1,0 +1,52 @@
+/* OneTech — a technical spirit: the colours sit on a dark construction grid, square chips
+   with their name set inside (as in the guidelines), codes in monospace. */
+
+.ot-colors {
+  border-radius: var(--radius);
+  background:
+    linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px) 0 0 / 24px 24px,
+    #1B1F24;
+  color: #fff;
+  padding: clamp(24px, 4vw, 56px);
+}
+.ot-colors-head {
+  margin: 0 0 clamp(20px, 3vw, 36px);
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, .18);
+  font-family: "Raleway", var(--font-body, sans-serif);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.pal--onetech { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: clamp(20px, 3vw, 40px); }
+/* padding of the panel is larger than its radius, so the chips are square (outer radius − padding ≤ 0) */
+.pal--onetech .sw-chip { position: relative; aspect-ratio: 16 / 10; border-radius: 0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.pal--onetech .sw-chip span {
+  position: absolute; left: 14px; bottom: 12px;
+  font-family: "Raleway", sans-serif; font-weight: 800; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: #fff;
+}
+.pal--onetech .sw-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pal--onetech dl { margin-top: 16px; gap: 6px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: rgba(255, 255, 255, .72); }
+.pal--onetech dt { color: #fff; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+
+/* Typography: live Raleway specimen in a 4:3 frame, matching its neighbour */
+.ot-type {
+  container-type: inline-size;
+  aspect-ratio: 4 / 3;
+  display: grid; align-content: center; gap: 7cqi;
+  border-radius: var(--radius);
+  outline: 1px solid var(--line); outline-offset: -1px;
+  background: #fff;
+  color: #242930;
+  text-align: center;
+  font-family: "Raleway", sans-serif;
+  padding: 4cqi;
+}
+.ot-type-set { display: grid; gap: 2cqi; }
+.ot-type-name { margin: 0; font-weight: 300; color: #7B8287; font-size: 12px; font-size: round(up, clamp(12px, 3cqi, 20px), 1px); letter-spacing: .03em; }
+.ot-type-glyphs { margin: 0; display: grid; line-height: 1.2; font-size: 14px; font-size: round(up, clamp(12px, 4.4cqi, 40px), 1px); }
+.ot-type-glyphs--light { font-weight: 300; }
+.ot-type-glyphs--bold { font-weight: 800; }
+@media (max-width: 560px) { .pal--onetech .sw-chip { aspect-ratio: 3 / 1; } }

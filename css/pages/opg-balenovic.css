@@ -1,0 +1,39 @@
+/* OPG Balenović — brand colours as honeycomb cells on a warm beeswax panel,
+   names in a sturdy serif like the wordmark. */
+
+.pal--opg {
+  --r: 20px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 22px);
+  padding: clamp(24px, 4vw, 52px) clamp(20px, 3.5vw, 48px) clamp(28px, 4.5vw, 60px);
+  border-radius: var(--r);
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(249, 198, 35, .16), transparent 70%),
+    #FBF4E6;
+}
+.pal--opg .sw { display: grid; justify-items: center; text-align: center; }
+/* honeycomb: every other cell sits half a step lower */
+.pal--opg .sw:nth-child(even) { transform: translateY(clamp(14px, 2.4vw, 34px)); }
+.pal--opg .sw-chip {
+  width: 100%; max-width: 132px; aspect-ratio: 1 / 1.1547;
+  border-radius: 0; box-shadow: none;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.pal--opg .sw-name {
+  margin-top: 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 18px; line-height: 1.25; color: #3B2410;
+}
+.pal--opg dl { display: block; margin-top: 4px; font-size: 14px; color: #7A5A3A; }
+.pal--opg dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.pal--opg dd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .02em; }
+
+@media (max-width: 900px) {
+  .pal--opg { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: clamp(28px, 5vw, 40px); }
+  .pal--opg .sw:nth-child(even) { transform: none; }
+  .pal--opg .sw:nth-child(3n+2) { transform: translateY(clamp(14px, 4vw, 28px)); }
+}
+@media (max-width: 420px) {
+  .pal--opg .sw-name { font-size: 16px; }
+  .pal--opg dl { font-size: 13px; }
+}

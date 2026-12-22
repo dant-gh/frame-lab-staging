@@ -1,0 +1,34 @@
+/* Design to code — problems as numbered before/after cards, and the two roles
+   as icon lists joined by the pull request. Nested radius: 24 − 16 = 8. */
+.dc-fixes { list-style: none; margin: clamp(28px, 3vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); counter-reset: none; }
+.dc-fix { --r: 24px; --p: 16px; position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 12px; padding: var(--p); border-radius: var(--r); background: var(--surface, #F4F4F1); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.dc-fix:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -26px rgba(21, 21, 21, .35); }
+.dc-num { padding: 8px 8px 0; font-family: var(--font-title); font-size: 28px; font-weight: 700; line-height: 1; color: var(--red); }
+.dc-fix p { margin: 0; }
+.dc-k { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.dc-break { padding: 0 8px; font-size: 20px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+.dc-break .dc-k { color: #9A9A95; }
+.dc-instead { padding: 14px 16px; border-radius: calc(var(--r) - var(--p)); background: #fff; font-size: 16px; line-height: 1.55; color: var(--muted); }
+.dc-instead .dc-k { color: #17A673; }
+@media (min-width: 1100px) { .dc-instead { font-size: 17px; } }
+@media (max-width: 1000px) { .dc-fixes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .dc-fixes { grid-template-columns: minmax(0, 1fr); } }
+
+.dc-who { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(28px, 3vw, 48px); }
+.dc-who-card { --r: 24px; --p: 16px; align-self: stretch; padding: var(--p); border-radius: var(--r); background: #FBEFE9; }
+.dc-who--dev { background: #ECEEF6; }
+.dc-who-card h3 { display: flex; align-items: center; gap: 12px; margin: 8px 8px 16px; font-size: 20px; }
+.dc-who-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.dc-who-card li { display: flex; align-items: center; gap: 14px; padding: 10px 16px 10px 10px; border-radius: calc(var(--r) - var(--p)); background: #fff; font-size: 17px; line-height: 1.35; color: var(--ink); transition: transform .3s var(--ease); }
+.dc-who-card li:hover { transform: translateX(4px); }
+.dc-ic { flex: none; width: 40px; height: 40px; border-radius: 4px; display: grid; place-items: center; background: #FBEFE9; color: #D9774F; }
+.dc-who--dev .dc-ic { background: #ECEEF6; color: #4B4F7A; }
+.dc-who-card h3 .dc-ic { background: #D9774F; color: #fff; border-radius: 8px; }
+.dc-who--dev h3 .dc-ic { background: #4B4F7A; }
+.dc-ic svg, .dc-who-link svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dc-who-link { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; }
+@media (max-width: 760px) {
+  .dc-who { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .dc-who-card { width: 100%; }
+  .dc-who-link { transform: rotate(90deg); }
+}

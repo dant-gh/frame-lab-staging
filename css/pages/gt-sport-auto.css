@@ -1,0 +1,122 @@
+/* GT Sport Auto — live colour palettes in a racing spirit:
+   slanted (parallelogram) chips, bold italic names, speed-line and chequered accents. */
+
+.gt-pal {
+  --gt-red: #FF2C22;
+  --gt-ink: #1E1E1E;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #0D0D0D;
+  color: #FFFFFF;
+  padding: clamp(28px, 4.5vw, 64px) clamp(24px, 4.5vw, 64px) clamp(32px, 5vw, 72px);
+}
+.gt-pal + .gt-pal { margin-top: clamp(16px, 2vw, 24px); }
+
+/* chequered flag band, slanted like the diamond pattern */
+.gt-pal::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -40px;
+  width: min(42%, 420px);
+  height: 36px;
+  background: repeating-conic-gradient(var(--gt-red) 0 25%, transparent 0 50%) 0 0 / 24px 24px;
+  transform: skewX(-24deg);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%);
+  mask-image: linear-gradient(90deg, transparent, #000 70%);
+  opacity: .9;
+  pointer-events: none;
+}
+
+.gt-pal-head {
+  margin: 0 0 clamp(24px, 3.5vw, 44px);
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-size: round(up, clamp(22px, 2.4vw, 32px), 1px);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+/* speed line: one long bar and two short slanted dashes, as in the brand line */
+.gt-pal-head::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 120px;
+  height: 10px;
+  background:
+    linear-gradient(var(--gt-red), var(--gt-red)) 0 0 / 70px 100% no-repeat,
+    linear-gradient(var(--gt-red), var(--gt-red)) 80px 0 / 22px 100% no-repeat,
+    linear-gradient(var(--gt-red), var(--gt-red)) 110px 0 / 10px 100% no-repeat;
+  transform: skewX(-30deg);
+}
+
+.pal--gt {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 44px);
+  margin: 0;
+}
+.pal--gt .sw { margin: 0; display: grid; align-content: start; gap: 18px; }
+.pal--gt .sw-chip {
+  display: block;
+  aspect-ratio: 4 / 3;
+  margin: 0 6% 0 8%;
+  background: var(--c);
+  transform: skewX(-14deg);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+}
+.pal--gt .sw-name {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  font-size: 18px;
+  line-height: 1.2;
+  margin: 6px 0 0;
+  padding-left: 14px;
+  border-left: 4px solid var(--gt-red);
+  color: inherit;
+}
+.pal--gt dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 18px;
+  font-size: 15px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+}
+.pal--gt dt {
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding-top: 2px;
+  color: rgba(255, 255, 255, .55);
+}
+.pal--gt dd { margin: 0; }
+
+/* light version for the gradients */
+.gt-pal--light { background: #F3F3F3; color: var(--gt-ink); }
+.gt-pal--light .sw-chip { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
+.gt-pal--light dt { color: rgba(30, 30, 30, .55); }
+.gt-pal--light::after { background: repeating-conic-gradient(var(--gt-ink) 0 25%, transparent 0 50%) 0 0 / 24px 24px; opacity: .85; }
+
+@media (max-width: 760px) {
+  .pal--gt { grid-template-columns: 1fr; gap: 32px; }
+  .pal--gt .sw { gap: 14px; }
+  .pal--gt .sw-chip { aspect-ratio: 3 / 1; margin: 0 4% 0 6%; }
+  .gt-pal::after { width: 46%; height: 24px; background-size: 16px 16px; }
+}
+.pal--gt dd { white-space: nowrap; }
+
+/* No chequered band or speed line on the palettes (Danko, 2026-12-22) */
+.gt-pal::after, .gt-pal--light::after, .gt-pal-head::after { content: none !important; display: none !important; }

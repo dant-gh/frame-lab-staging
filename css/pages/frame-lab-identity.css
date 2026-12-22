@@ -1,0 +1,72 @@
+/* Frame Lab — live palette in the brand's precise, construction-grid spirit:
+   hairline frames, a faint unit grid over each chip, Lexend Giga names, ruled spec rows. */
+
+.pal--frame-lab {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg);
+}
+.pal--frame-lab .sw { margin: 0; display: flex; flex-direction: column; }
+.pal--frame-lab .sw + .sw { border-left: 1px solid var(--line); }
+
+/* chip: flat colour with the 40-unit construction grid drawn over it */
+.pal--frame-lab .sw-chip {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 0; /* outer radius is clipped by the container (padding 0 → inner radius = outer) */
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, .13) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(255, 255, 255, .13) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--c);
+}
+.pal--frame-lab .sw--white .sw-chip {
+  background:
+    linear-gradient(rgba(21, 21, 21, .06) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(21, 21, 21, .06) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--c);
+}
+
+.pal--frame-lab .sw-name {
+  display: block;
+  margin: 0;
+  padding: 20px 22px 14px;
+  font-family: var(--font-brand);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.pal--frame-lab dl {
+  margin: 0 22px 20px;
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.pal--frame-lab dt,
+.pal--frame-lab dd { margin: 0; padding: 9px 0; border-top: 1px solid var(--line); }
+.pal--frame-lab dt {
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 11px;
+}
+
+@media (max-width: 760px) {
+  .pal--frame-lab { grid-template-columns: 1fr; }
+  .pal--frame-lab .sw + .sw { border-left: 0; border-top: 1px solid var(--line); }
+  .pal--frame-lab .sw-chip { aspect-ratio: 16 / 7; }
+}
+.pal--frame-lab dd { white-space: nowrap; }

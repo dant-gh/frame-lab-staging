@@ -1,0 +1,89 @@
+/* Domality — palette rebuilt live: solid, stable strips on a slanted cold-grey band,
+   families offset left/right like the original sheet. Square, grid-built, no rounding. */
+.dm-colours {
+  position: relative;
+  display: grid;
+  gap: clamp(28px, 3.4vw, 44px);
+  padding: clamp(40px, 6vw, 88px) clamp(16px, 6vw, 96px);
+  isolation: isolate;
+}
+.dm-colours::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #EDF0F2, #D5D9DD);
+  clip-path: polygon(0 16%, 100% 0, 100% 72%, 0 100%);
+}
+.dm-row { width: min(100%, 820px); }
+.dm-row--l { justify-self: start; }
+.dm-row--r { justify-self: end; }
+.dm-fam {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: #1D1D1E;
+}
+.pal--domality {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+}
+.pal--domality .sw { position: relative; }
+.pal--domality .sw-chip {
+  aspect-ratio: auto;
+  height: clamp(84px, 8vw, 110px);
+  border-radius: 0;
+  box-shadow: none;
+}
+.pal--domality .sw-name {
+  position: absolute;
+  left: clamp(8px, 1.1vw, 16px);
+  bottom: clamp(8px, 1.1vw, 16px);
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(29, 29, 30, .78);
+}
+/* light text on the dark charcoal and navy strips */
+.dm-row:nth-child(2) .sw-name,
+.dm-row:nth-child(3) .sw-name { color: rgba(255, 255, 255, .82); }
+
+.dm-type {
+  display: grid;
+  gap: clamp(20px, 2.6vw, 32px);
+  justify-content: center;
+  padding-block: clamp(12px, 2vw, 24px);
+}
+.dm-type-row {
+  margin: 0;
+  display: grid;
+  grid-template-columns: clamp(180px, 17vw, 250px) minmax(0, 580px);
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 36px);
+}
+.dm-type-row .cap { margin: 0; text-align: right; }
+.dm-type-row .cap b {
+  color: #A3A6AB;
+  font-size: clamp(20px, 2vw, 30px);
+  font-size: round(up, clamp(20px, 2vw, 30px), 1px);
+  letter-spacing: 0;
+}
+.dm-type-row--light .cap b { font-weight: 300; }
+.dm-type-row img { display: block; width: 100%; height: auto; }
+
+@media (max-width: 700px) {
+  .dm-colours { padding-inline: 0; }
+  .dm-colours::before { clip-path: polygon(0 6%, 100% 0, 100% 94%, 0 100%); }
+  .pal--domality .sw-name { font-size: 12px; left: 6px; bottom: 6px; letter-spacing: 0; }
+  .dm-type-row { grid-template-columns: 1fr; gap: 8px; }
+  .dm-type-row .cap { text-align: left; }
+}
+
+/* Slanted grey band with rounded corners (Danko, 2026-12-22): a skewed rounded
+   rectangle instead of a sharp clip-path polygon. */
+.dm-colours::before { clip-path: none; inset: 7% 0; border-radius: 24px; transform: skewY(-4deg); }
+@media (max-width: 700px) { .dm-colours::before { clip-path: none; inset: 3% 0; border-radius: 16px; transform: skewY(-2deg); } }
+.inline-gif img { border-radius: var(--radius); }

@@ -1,0 +1,99 @@
+/* MCE — clean medical feel: colours as rounded capsules stacked 2 / 3 / 4,
+   codes set inside each capsule; Montserrat + Open Sans specimen set live. */
+.mce-colour-type {
+  display: grid;
+  gap: clamp(48px, 6vw, 88px);
+  padding-block: clamp(8px, 2vw, 24px);
+}
+.pal--mce {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: clamp(12px, 1.6vw, 26px);
+}
+.pal--mce .mce-row {
+  display: flex;
+  justify-content: center;
+  --g: clamp(8px, 1.4vw, 26px);
+  gap: var(--g);
+  width: 100%;
+}
+/* every capsule the same size, so rows of 2 / 3 / 4 form a pyramid */
+.pal--mce .sw { flex: 0 0 min(240px, calc((100% - 3 * var(--g)) / 4)); min-width: 0; position: relative; }
+.pal--mce .sw-chip {
+  aspect-ratio: 292 / 150;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px -14px rgba(18, 21, 33, .45);
+}
+.pal--mce .sw-name {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  font-family: "Montserrat", var(--font-body, sans-serif);
+  font-weight: 600;
+  font-size: clamp(12px, 1.4vw, 24px);
+  font-size: round(up, clamp(12px, 1.4vw, 24px), 1px);
+  letter-spacing: .02em;
+  color: #fff;
+}
+.pal--mce .sw--light .sw-name { color: #fff; text-shadow: 0 1px 2px rgba(18, 21, 33, .25); }
+
+.mce-type { display: grid; gap: clamp(28px, 3.6vw, 52px); margin: 0; justify-content: center; }
+.mce-type > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 15ch) minmax(0, auto);
+  gap: clamp(16px, 3vw, 48px);
+  align-items: baseline;
+}
+.mce-type dt {
+  text-align: right;
+  font-size: clamp(20px, 2.2vw, 36px);
+  font-size: round(up, clamp(20px, 2.2vw, 36px), 1px);
+  color: #B9BBC8;
+}
+.mce-type dt:first-child { font-family: "Montserrat", sans-serif; font-weight: 600; }
+.mce-type > div:last-child dt { font-family: "Open Sans", sans-serif; font-weight: 400; }
+.mce-type dd {
+  margin: 0;
+  color: #2F3856;
+  font-size: clamp(16px, 2.3vw, 38px);
+  font-size: round(up, clamp(16px, 2.3vw, 38px), 1px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.mce-type--m { font-family: "Montserrat", sans-serif; font-weight: 600; }
+.mce-type--o { font-family: "Open Sans", sans-serif; font-weight: 400; }
+
+/* Size labels sit live under the logo columns of the guideline image
+   (columns measured on the 1920px artwork: 414–795, 905–1190, 1312–1505). */
+.mce-sizes-cap { margin-top: clamp(12px, 1.6vw, 20px); }
+.mce-sizes {
+  margin: 0;
+  grid-template-columns: 21.56% 19.84% 5.73% 14.84% 6.35% 10.05% 1fr;
+  gap: 0;
+}
+.mce-sizes > div { justify-self: center; width: max-content; max-width: 18ch; text-align: center; }
+.mce-sizes > div:nth-child(1) { grid-column: 2; }
+.mce-sizes > div:nth-child(2) { grid-column: 4; }
+.mce-sizes > div:nth-child(3) { grid-column: 6; }
+.mce-sizes dt { color: #2B3AC5; }
+@media (max-width: 900px) {
+  .mce-sizes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-size: 15px; }
+  .mce-sizes > div:nth-child(n) { grid-column: auto; width: auto; justify-self: stretch; }
+}
+
+@media (max-width: 640px) {
+  .mce-type > div { grid-template-columns: 1fr; gap: 6px; }
+  .mce-type dt { text-align: left; }
+}
+
+/* Smaller palette (Danko, 2026-12-22) */
+.pal--mce { width: 100%; max-width: 720px; margin-inline: auto; }
+.pal--mce .mce-row { --g: clamp(8px, 1vw, 14px); }
+.pal--mce .sw { flex-basis: min(160px, calc((100% - 3 * var(--g)) / 4)); }
+.pal--mce .sw-name { font-size: clamp(11px, 1vw, 16px); font-size: round(up, clamp(11px, 1vw, 16px), 1px); }
+
+/* Palette framed like one image: the site's light frame line around it */
+.pal--mce { box-sizing: border-box; max-width: 960px; padding: clamp(28px, 4vw, 56px) clamp(16px, 8vw, 120px); border-radius: var(--radius); outline: 1px solid var(--line); outline-offset: -1px; background: #fff; }

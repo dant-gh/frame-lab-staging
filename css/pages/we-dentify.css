@@ -1,0 +1,39 @@
+/* We-Dentify — user-type cards: the white illustration box gets its own rounded corners.
+   Nested-radius rule (outer radius − inset) gives 6px − 28px+ < 0, so the 8px minimum applies. */
+.summary img { border-radius: 8px; }
+
+/* Before / after as cards instead of a flat table (Danko, 2026-12-22).
+   Card radius 24, padding 16 around the "after" panel → panel radius 8. */
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); border: 0; }
+.compare .compare-head { display: none; }
+.compare .compare-row {
+  --r: 24px; --p: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-content: start;
+  padding: var(--p);
+  border: 0;
+  border-radius: var(--r);
+  background: #F1F6FB;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.compare .compare-row:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -24px rgba(0, 72, 140, .35); }
+.compare .compare-title { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; padding: 12px 12px 4px; }
+.compare .compare-icon { width: 48px; height: 48px; }
+.compare .compare-label { display: block; margin-bottom: 6px; font-size: 12px; }
+.compare .compare-row > p { margin: 0; padding: 0 12px; font-size: 16px; line-height: 1.6; }
+.compare .compare-row > p:not(.after) { color: #7A8794; }
+.compare .compare-row > p:not(.after)::after {
+  content: ""; display: block; width: 14px; height: 14px; margin: 14px 0 0;
+  border-right: 2px solid #0080E2; border-bottom: 2px solid #0080E2; transform: rotate(45deg); opacity: .7;
+}
+.compare .compare-row > .after {
+  padding: 16px 18px;
+  border-radius: calc(var(--r) - var(--p));
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 0 rgba(0, 72, 140, .06);
+}
+.compare .compare-row > .after .compare-label { color: #0080E2; }
+@media (min-width: 1100px) { .compare .compare-row > p { font-size: 17px; } }
+@media (max-width: 760px) { .compare { grid-template-columns: minmax(0, 1fr); } }
