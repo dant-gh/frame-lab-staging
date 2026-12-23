@@ -375,8 +375,18 @@ document.querySelectorAll('.carousel').forEach((c) => {
       track.scrollLeft = pos;
       if (pos >= setW * 2) { pos -= setW; track.scrollLeft = pos; }
     }
+    if (centreMq.matches && t - lastC > 80) { lastC = t; centre(); }
     requestAnimationFrame(tick);
   };
+  // phones and touch screens: the cover nearest the middle of the screen drops its red shade
+  const centreMq = window.matchMedia('(max-width: 1099px), (hover: none)');
+  let lastC = 0, cur = null;
+  const centre = () => {
+    const mid = window.innerWidth / 2; let best = null, bd = Infinity;
+    for (const c of track.children) { const r = c.getBoundingClientRect(); if (r.right < 0 || r.left > window.innerWidth) continue; const d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = c; } }
+    if (best !== cur) { if (cur) cur.classList.remove('is-center'); if (best) best.classList.add('is-center'); cur = best; }
+  };
+  centreMq.addEventListener('change', () => { if (!centreMq.matches && cur) { cur.classList.remove('is-center'); cur = null; } });
   track.addEventListener('scroll', () => { if (!drag && Math.abs(track.scrollLeft - pos) > 2) { hold(); wrap(); } }, { passive: true });
   track.addEventListener('wheel', () => hold(), { passive: true });
   track.addEventListener('touchstart', () => hold(4000), { passive: true });

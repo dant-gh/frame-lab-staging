@@ -3932,3 +3932,29 @@ h3.case-sub.reveal { margin-top: clamp(16px, 2vw, 28px); }
   .js .fx-nums .zr em { clip-path: inset(0 100% 0 0); }
   .js .fx-nums.is-in .zr em { animation: zo-draw 1.1s cubic-bezier(.65, 0, .35, 1) .15s forwards; }
 }
+/* Home · How I contributed: MotaMeet product → brand → Moti → reels */
+.iu-brand ol { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 14px); margin: 0; padding: 0; list-style: none; }
+.iu-brand ol::before { content: ""; position: absolute; left: 12%; right: 12%; top: 46%; border-top: 1px dashed rgba(255, 255, 255, .28); }
+.iu-brand li { position: relative; display: grid; gap: 4px; color: #fff; font-weight: 600; font-size: 15px; }
+.iu-brand small { margin-top: 8px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; font-weight: 500; letter-spacing: .12em; color: #2DD4A7; }
+.ib-t { position: relative; display: grid; place-items: center; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; background: #3A2D58; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.ib-t img { display: block; }
+.ib-app img, .ib-reel img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.ib-reel img { object-position: 50% 45%; }
+.ib-logo img { width: 58%; height: auto; }
+.ib-moti img { width: 92%; height: auto; }
+.ib-reel svg { position: absolute; right: 8px; bottom: 8px; width: 22px; height: 22px; padding: 5px; border-radius: 50%; background: rgba(0, 0, 0, .45); fill: #fff; }
+@media (max-width: 480px) { .iu-brand li { font-size: 13px; } .ib-reel svg { width: 18px; height: 18px; right: 5px; bottom: 5px; } }
+/* Hi slider on phones, tablets and touch screens: the same red shade; the cover in the middle of the screen shows its real colours */
+@media (max-width: 1099px), (hover: none) {
+  .hi-proj-img { position: relative; isolation: isolate; background: #16070B; border-color: rgba(244, 0, 48, .3); }
+  .hi-proj-img img { filter: grayscale(1) brightness(var(--br, 1)); transition: filter .25s var(--ease), transform .5s var(--ease); }
+  .hi-proj[data-tone="light"] { --br: .8; } .hi-proj[href*="frame-lab"] { --br: 1.6; } .hi-proj[href*="sofascore"] { --br: 1.15; }
+  .hi-proj-img::before, .hi-proj-img::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .25s var(--ease); }
+  .hi-proj-img::before { background: linear-gradient(135deg, #D3132F, #8E0B22 55%, #4E0715); mix-blend-mode: multiply; }
+  .hi-proj-img::after { background: #1C060C; mix-blend-mode: screen; }
+  .hi-proj.is-center .hi-proj-img img { filter: grayscale(0) brightness(1); }
+  .hi-proj.is-center .hi-proj-img::before, .hi-proj.is-center .hi-proj-img::after { opacity: 0; }
+}
+/* Hi slider: no frame on the covers, at rest, on hover or in the middle on phones (keyboard focus keeps its outline) */
+.hi-proj-img, .hi-proj:hover .hi-proj-img, .hi-proj.is-center .hi-proj-img, .hi-proj:focus-visible .hi-proj-img { border: 0; }
