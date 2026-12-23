@@ -32,10 +32,10 @@
     const nums = wrap.querySelectorAll('[data-to]');
     if (calm) return;
     const run = () => nums.forEach((n) => {
-      const to = parseFloat(n.dataset.to), dec = (n.dataset.to.split('.')[1] || '').length, t0 = performance.now(), dur = 1500;
+      const from = parseFloat(n.dataset.from || 0), to = parseFloat(n.dataset.to), dec = (n.dataset.to.split('.')[1] || '').length, t0 = performance.now(), dur = 1500;
       const step = (t) => {
         const k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
-        n.textContent = (to * ease).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+        n.textContent = (from + (to - from) * ease).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
         if (k < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
