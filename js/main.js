@@ -567,7 +567,7 @@ document.querySelectorAll('.carousel').forEach((c) => {
 
 // Project cards (Hi featured + Work): on desktop each card floats on the scroll at its own speed, so rows drift apart unevenly
 (() => {
-  const cards = [...document.querySelectorAll('.feats > .feat, .grid > .card, .imp > li, .fx-cards > .fx-card, .minis > .mini, .fx-viz')];
+  const cards = [...document.querySelectorAll('.feats > .feat, .grid > .card, .imp > li, .fx-cards:not(.fx-pillars) > .fx-card, .minis > .mini, .fx-viz:not(.fx-pillar .fx-viz)')];
   if (!cards.length) return;
   const wide = matchMedia('(min-width: 1100px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
   const SPEED = [-.07, .05, -.03, .08, .02, -.06];

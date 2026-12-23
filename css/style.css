@@ -3851,3 +3851,16 @@ h3.case-sub.reveal { margin-top: clamp(16px, 2vw, 28px); }
 
 /* home value block: room above the title, its dark band starts after a light section */
 .fx-section.vg { padding-top: clamp(72px, 9vw, 136px); }
+
+/* Home: strategy-to-production pillars (merged method sections) */
+.fx-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.fx-pillar { padding: 12px; gap: 0; }
+.fx-pillar .fx-viz { aspect-ratio: 16 / 10; border-radius: 6px; }
+.fx-pillar-txt { display: grid; gap: 10px; padding: 22px 14px 14px; }
+.fx-pillar-txt .fx-card-num { margin: 0; }
+.fx-pillar h3 em { font-style: normal; color: var(--red); }
+@media (max-width: 760px) { .fx-pillars { grid-template-columns: 1fr; } .fx-pillar .fx-viz { aspect-ratio: 4 / 3; } }
+/* Home: tighter rhythm between secondary sections */
+#how-i-work.fx-section, #more.fx-section, #about-me.fx-section { padding-top: clamp(56px, 6vw, 96px); }
+.hi-me-sec { padding-bottom: clamp(72px, 9vw, 128px); }
+.hi-me .fx-cta { margin: 6px 0 0; flex-wrap: wrap; }
