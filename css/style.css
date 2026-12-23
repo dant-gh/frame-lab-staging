@@ -3923,3 +3923,6 @@ h3.case-sub.reveal { margin-top: clamp(16px, 2vw, 28px); }
 .hi-cred .fx-nums { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1100px) { .hi-cred .fx-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .hi-cred .fx-nums { grid-template-columns: minmax(0, 1fr); } }
+/* Home: MotaMeet matching card (shared motas light up; match card names them) */
+.iu-match li.on img { box-shadow: none; }
+.iu-match li:not(.on) { opacity: .55; }
