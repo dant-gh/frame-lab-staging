@@ -580,21 +580,33 @@ document.querySelectorAll('.carousel').forEach((c) => {
     c._up = c.matches('.feats > .feat, .grid > .card') ? 0 : 22;
   });
   const firstRow = (c) => c.offsetTop - c.parentElement.firstElementChild.offsetTop < 8;
-  let raf = 0;
+  // only single-row sets drift; cards in a grid with more than one row never move, so containers never overlap or offset
+  const measure = () => {
+    for (const c of cards) {
+      const p = c.parentElement, kids = [...p.children];
+      const rows = new Set(kids.map((k) => Math.round(k.offsetTop))).size;
+      const gap = parseFloat(getComputedStyle(p).rowGap) || 0;
+      const lim = rows > 1 ? 0 : Infinity; // grids with more than one row stay still
+      c._lim = Math.min(c._max, lim); c._upLim = Math.min(c._up, lim);
+    }
+  };
+  let raf = 0, dirty = true;
   const run = () => {
     raf = 0;
     const on = wide.matches && !calm.matches, mid = innerHeight / 2;
+    if (on && dirty) { for (const c of cards) c.style.translate = ''; measure(); dirty = false; }
     for (const c of cards) {
       if (!on) { c.style.translate = ''; continue; }
       const r = c.getBoundingClientRect();
       if (r.bottom < -200 || r.top > innerHeight + 200) continue;
-      let y = Math.max(-c._max, Math.min(c._max, (r.top + r.height / 2 - mid) * c._k));
-      if (y < 0 && firstRow(c)) y = Math.max(y, -c._up);
+      let y = Math.max(-c._lim, Math.min(c._lim, (r.top + r.height / 2 - mid) * c._k));
+      if (y < 0 && firstRow(c)) y = Math.max(y, -c._upLim);
       c.style.translate = `0 ${y.toFixed(1)}px`;
     }
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(run); };
-  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
-  wide.addEventListener('change', ask); calm.addEventListener('change', ask);
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', () => { dirty = true; ask(); });
+  addEventListener('load', () => { dirty = true; ask(); });
+  wide.addEventListener('change', () => { dirty = true; ask(); }); calm.addEventListener('change', ask);
   run();
 })();
