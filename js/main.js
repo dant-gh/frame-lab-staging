@@ -620,3 +620,39 @@ document.querySelectorAll('.carousel').forEach((c) => {
   wide.addEventListener('change', () => { dirty = true; ask(); }); calm.addEventListener('change', ask);
   run();
 })();
+
+// ---------- Phones: the hero is the whole first screen ----------
+// The dotted graphic takes whatever height the text leaves, so the title, text and actions (or chips) sit on the
+// bottom edge of the screen. On load they build upwards: actions first, then the text, then the title.
+(() => {
+  const mq = matchMedia('(max-width: 759px)');
+  const SETS = [
+    ['.fx-hero--hi', '.fx-hero--hi > .fx-hero-inner > .hx', ['.fx-hero--hi .fx-cta', '.fx-hero--hi .hi-lead', '.fx-hero--hi .fx-title']],
+    ['.fx-hero--work', '.fx-hero--work .hx', ['.fx-hero--work .chips', '.fx-hero--work .fx-title']],
+    ['.fx-about', '.fx-about .about-intro > .hx', ['.about-intro-txt .fx-cta', '.about-intro-txt .fx-lead', '.about-intro-txt h1']],
+    ['.fx-contact', '.fx-contact .hx', ['.fx-contact .mail-row', '.fx-contact .contact-body > .lead', '.fx-contact .contact-body > h1']],
+  ];
+  const set = SETS.find(([h]) => document.querySelector(h));
+  if (!set) return;
+  const hx = document.querySelector(set[1]);
+  const items = set[2].map((s) => document.querySelector(s)).filter(Boolean);
+  if (!hx || !items.length) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lastW = 0;
+  const fit = () => {
+    if (!mq.matches) { hx.style.removeProperty('--hx-fold'); document.documentElement.classList.remove('hero-fold'); return; }
+    if (innerWidth === lastW && hx.style.getPropertyValue('--hx-fold')) return;   // ignore the address bar sliding
+    lastW = innerWidth;
+    document.documentElement.classList.add('hero-fold');
+    hx.style.setProperty('--hx-fold', '200px');
+    let first = items[0].offsetHeight, n = items[0];                            // the lowest thing on the first screen
+    while (n) { first += n.offsetTop; n = n.offsetParent; }                     // (offsets ignore the build-up animation)
+    const room = innerHeight - first - 24;                                     // 24px breathing space at the bottom
+    hx.style.setProperty('--hx-fold', Math.max(170, Math.round(200 + room)) + 'px');
+    window.dispatchEvent(new Event('resize'));                                 // let the graphic redraw at its new size
+  };
+  if (!calm && mq.matches) items.forEach((el, k) => { el.classList.add('hb-up'); el.style.setProperty('--hb', k); });
+  fit();
+  addEventListener('load', fit);
+  let t; addEventListener('resize', (e) => { if (!e.isTrusted) return; clearTimeout(t); t = setTimeout(fit, 150); });
+})();

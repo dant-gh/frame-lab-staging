@@ -15,7 +15,7 @@
 .mm-dots i { width: 28px; height: 28px; border-radius: 50%; background: #F24972; }
 .mm-dots i:nth-child(2) { background: #0CC19E; }
 .mm-dots--app i { width: 22px; height: 22px; }
-.mm-dots--app i:nth-child(3) { background: #0CC19E; }
+.mm-dots--app i:nth-child(3) { background: #fff; box-shadow: inset 0 0 0 2px #484985; }  /* default mota: ink ring, any mota */
 @media (min-width: 1100px) { .mm-note p { font-size: 18px; } }
 @media (max-width: 760px) { .mm-notes { grid-template-columns: minmax(0, 1fr); } }
 .mm-concept-fig { margin: 0; }

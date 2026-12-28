@@ -114,6 +114,13 @@
           return [x, y, z];
         },
         code: (u, j) => code(u, j, V),
+        // design system: a fanned deck of swatch cards, like a colour fan, opening from one pivot
+        system(u, j) {
+          const c = Math.floor(j / 4), r = (j % 4) / 3, t = u / (1 - 1 / U);
+          const ang = (c - 2.5) * .26, sAl = t * 1.62, w = (r - .5) * .3;
+          const dx = Math.sin(ang), dy = Math.cos(ang), nx = Math.cos(ang), ny = -Math.sin(ang);
+          return [dx * sAl + nx * w, -.86 + dy * sAl + ny * w, (c - 2.5) * .07 - .04 * Math.sin(t * Math.PI)];
+        },
         // design components: three layers pulled apart, like an exploded component (base, card, button)
         parts(u, j) {
           const layer = Math.floor(j / 8), r = (j % 8) / 7;
@@ -122,8 +129,8 @@
           return [x * (1 - layer * .08), y * (1 - layer * .08), (layer - 1) * .46 - top];
         },
       });
-      m.seq = [['mess', 1.1], ['frame', 2.8], ['app', 2.6], ['web', 2.6], ['mess', .9], ['code', 2.6], ['parts', 2.8]];
-      m.label = { frame: 'Frame', app: 'App', web: 'Website', code: 'Code', parts: 'Components' };
+      m.seq = [['mess', 1.1], ['frame', 2.8], ['app', 2.6], ['web', 2.6], ['mess', .9], ['code', 2.6], ['system', 2.8], ['parts', 2.8]];
+      m.label = { frame: 'Frame', app: 'App', web: 'Website', code: 'Code', system: 'Design system', parts: 'Components' };
       m.rest = 'frame';
       return m;
     },
