@@ -3,6 +3,24 @@
 // Parts never overlap (placed with collision checks, labels included). Flows run along the connectors;
 // the pointer or a touch lights nearby parts in red with selection corners and a measuring crosshair,
 // and a click or tap sends a ring through the drawing.
+// labels: draw "→" as a small drawn arrow (same shape as the site's arrow icon), never as a glyph
+const arrowText = (ctx, txt, x, y) => {
+  const parts = txt.split('→');
+  if (parts.length < 2) { ctx.fillText(txt, x, y); return; }
+  const fs = parseFloat(ctx.font.match(/(\d+(?:\.\d+)?)px/)?.[1] || 10), aw = fs * .9, gap = fs * .35;
+  ctx.save(); ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = Math.max(1, fs / 10); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.setLineDash([]);
+  let cx = x;
+  parts.forEach((p, i) => {
+    const t = p.trim(); if (i && t === '' && i === parts.length - 1) return;
+    if (t) { ctx.fillText(t, cx, y); cx += ctx.measureText(t).width; }
+    if (i < parts.length - 1) {
+      const ay = y - fs * .35, x0 = cx + gap, x1 = x0 + aw, h = aw * .38;
+      ctx.beginPath(); ctx.moveTo(x0, ay); ctx.lineTo(x1, ay); ctx.moveTo(x1 - h, ay - h); ctx.lineTo(x1, ay); ctx.lineTo(x1 - h, ay + h); ctx.stroke();
+      cx = x1 + gap;
+    }
+  });
+  ctx.restore();
+};
 (() => {
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const P = () => new Path2D();
@@ -626,7 +644,7 @@
         ctx.save();
         ctx.translate(e.x + e.ox, e.y + e.oy);
         ctx.fillStyle = `rgba(${col},${Math.min(0.8, (0.16 + e.a * 0.5) * f)})`;
-        ctx.fillText(e.label.toUpperCase(), 0, -8);
+        arrowText(ctx, e.label.toUpperCase(), 0, -8);
         // selection corners, like a frame picked in Figma, when active
         if (e.a > 0.05) {
           const g = 8, x0 = -6, y0 = -20, x1 = e.w * e.sc + 6, y1 = e.h * e.sc + 6;

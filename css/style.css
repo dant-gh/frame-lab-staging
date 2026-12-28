@@ -4032,3 +4032,18 @@ h3.case-sub.reveal { margin-top: clamp(16px, 2vw, 28px); }
 .own-scope small { color: rgba(255, 255, 255, .72); }
 .own-scope li { background: #fff; color: #1B2A9E; box-shadow: none; }
 .own-scope .off li { background: #0A0F2E; color: rgba(255, 255, 255, .78); }
+/* Phones: the dotted graphic sits on top, headline, text and actions below it (Hi, Work, About, Contact) */
+@media (max-width: 759px) {
+  .hx { -webkit-touch-callout: none; }
+  .fx-hero--hi > .fx-hero-inner, .fx-hero--work > .fx-hero-inner, .fx-about .about-intro { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; }
+  .fx-hero--hi > .fx-hero-inner > .hx, .fx-hero--work > .fx-hero-inner > .hx, .fx-about .about-intro > .hx, .fx-contact .contact-side > .hx { order: -1; flex: 1 1 auto; width: 100%; height: auto; min-height: clamp(220px, 40svh, 380px); max-height: 52svh; aspect-ratio: auto; margin: 0 0 8px; }
+  .fx-contact .contact-side > .hx { flex: none; height: clamp(240px, 42svh, 380px); margin-bottom: 20px; }
+  .fx-hero.fx-hero--work, .fx-hero.fx-about { display: flex; flex-direction: column; min-height: calc(100svh - var(--hh, 64px)); }
+  .fx-hero--work > .fx-hero-inner, .fx-about > .about-intro { flex: 1; }
+  .fx-hero.under-header > .fx-hero-inner, .fx-hero.fx-hero--hi.under-header > .fx-hero-inner { padding-top: calc(var(--hh, 64px) + 8px); }
+  .fx-hero--hi > .fx-hero-inner, .fx-hero--work > .fx-hero-inner { padding-top: 8px; }
+}
+/* Text arrows: the same drawn arrow icon as the buttons, never the → glyph */
+.ar { display: inline-block; width: .9em; height: .9em; vertical-align: -.08em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.hx-cap .ar, .sn-hud .ar, .dec-hud .ar { width: 1.1em; height: 1.1em; vertical-align: -.22em; stroke-width: 2; }
+.calls:not(.calls--2) > div:not(.calls-h) > span:nth-child(1)::after, .calls:not(.calls--2) > div:not(.calls-h) > span:nth-child(2)::after { content: ""; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat; }

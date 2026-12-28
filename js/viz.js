@@ -1,5 +1,9 @@
 // Hi page capability graphs: crosshair + live coordinates on every graph, plus one hover trick per graph
 (() => {
+  const AR = { '→': 'M4 12h16M13 5l7 7-7 7', '↑': 'M12 20V4M5 11l7-7 7 7', '↔': 'M3 12h18M7 7l-5 5 5 5M17 7l5 5-5 5' };
+  const esc = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  // text with arrows drawn as the site's arrow icon, not glyphs
+  const setTxt = (el, t) => { el.innerHTML = esc(t).replace(/[→↑↔]/g, (c) => `<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="${AR[c]}"/></svg>`); };
   const vizzes = document.querySelectorAll('.fx-viz[data-viz]');
   if (!vizzes.length) return;
   const NS = 'http://www.w3.org/2000/svg';
@@ -21,7 +25,7 @@
     const svg = viz.querySelector('svg');
     const hud = document.createElement('span'); hud.className = 'fx-hud'; viz.appendChild(hud);
     const idle = { roadmap: 'Q1 → Q4', untangle: 'drag ↔', revenue: 'UX ↑ · REV ↑', tokens: '128 → 3', spec: 'v3 · 8 LN', pipeline: '4 STEPS', output: '12 TYPES' }[kind] || '';
-    hud.textContent = idle;
+    setTxt(hud, idle);
     let xh = null, xv, xhz, xc;
     if (svg && kind !== 'untangle') {
       xh = mk('g', { class: 'fx-xh' }, svg);
@@ -81,8 +85,8 @@
         const lh = r.height ? parseFloat(getComputedStyle(pre).lineHeight) : 0;
         const i = lh ? Math.floor((e.clientY - r.top) / lh) : -1;
         lines.forEach((l, k) => l.classList.toggle('is-hot', k === i));
-        note.textContent = i >= 0 && i < lines.length ? `L${String(i + 1).padStart(2, '0')} → ${specNotes[i]}` : '// hover a line to resolve tokens';
-        hud.textContent = i >= 0 && i < lines.length ? `LN ${i + 1} · COL ${Math.max(1, Math.round((e.clientX - r.left) / r.width * 44))}` : idle;
+        setTxt(note, i >= 0 && i < lines.length ? `L${String(i + 1).padStart(2, '0')} → ${specNotes[i]}` : '// hover a line to resolve tokens');
+        setTxt(hud, i >= 0 && i < lines.length ? `LN ${i + 1} · COL ${Math.max(1, Math.round((e.clientX - r.left) / r.width * 44))}` : idle);
       } else if (kind === 'pipeline') {
         let best = null, bd = 1e9;
         pnodes.forEach((n) => { const d = Math.abs(n.dataset.x - p.x); if (d < bd) { bd = d; best = n; } });
@@ -102,7 +106,7 @@
       }
     };
     const leave = () => {
-      viz.classList.remove('is-hover'); hud.textContent = idle;
+      viz.classList.remove('is-hover'); setTxt(hud, idle);
       if (tip) tip.classList.remove('is-on');
       nodes.forEach((n) => n.classList.remove('is-hot')); cols.forEach((c) => c.classList.remove('is-hot'));
       if (ut) setCut(250);

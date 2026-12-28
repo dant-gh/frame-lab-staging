@@ -54,31 +54,77 @@
   const loadImg = (src) => new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
   const inPoly = (poly, x, y) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
 
+  // a square-ish tube that runs along open polylines (model units), points spaced evenly by length
+  const tubeAlong = (paths, r, e = .35) => {
+    const segs = []; let L = 0;
+    paths.forEach((pts, pi) => { for (let q = 0; q < pts.length - 1; q++) { const [ax, ay] = pts[q], [bx, by] = pts[q + 1], l = Math.hypot(bx - ax, by - ay); segs.push({ pi, ax, ay, bx, by, l, d0: L }); L += l; } });
+    const at = (d, pi) => {
+      let sg = segs.find((g) => g.pi === pi && d >= g.d0 && d <= g.d0 + g.l);
+      if (!sg) { const own = segs.filter((g) => g.pi === pi); sg = d < own[0].d0 ? own[0] : own[own.length - 1]; }
+      const k = Math.min(1, Math.max(0, (d - sg.d0) / sg.l)); return [sg.ax + (sg.bx - sg.ax) * k, sg.ay + (sg.by - sg.ay) * k];
+    };
+    return (u, j, V) => {
+      const d = u * L * .9999, sg = segs.find((g) => d >= g.d0 && d < g.d0 + g.l) || segs[segs.length - 1];
+      const own = segs.filter((g) => g.pi === sg.pi), lo = own[0].d0, hi = own[own.length - 1].d0 + own[own.length - 1].l;
+      const c = at(d, sg.pi), a = at(Math.max(lo, d - r * 1.6), sg.pi), b = at(Math.min(hi, d + r * 1.6), sg.pi);
+      let tx = b[0] - a[0], ty = b[1] - a[1]; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+      const p = (j / V) * TAU, cn = sp(Math.cos(p), e) * r, sn = sp(Math.sin(p), e) * r;
+      return [c[0] - ty * cn, c[1] + tx * cn, sn];
+    };
+  };
+  const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  // a soft raised box on a flat panel: 1 inside, easing to 0 over `soft` at the edges
+  const bump = (x, y, cx, cy, w, h, soft = .05) => sstep(w + soft, w, Math.abs(x - cx)) * sstep(h + soft, h, Math.abs(y - cy));
+  // a rounded panel on the grid: u across, j down, corners pulled in so points never bunch
+  const panel = (u, j, U, V, W2, H2, rc) => {
+    let x = (u / (1 - 1 / U) - .5) * 2 * W2, y = (.5 - j / (V - 1)) * 2 * H2;
+    const qx = Math.abs(x) - (W2 - rc), qy = Math.abs(y) - (H2 - rc);
+    if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy); if (l > rc) { x = Math.sign(x) * (W2 - rc + qx / l * rc); y = Math.sign(y) * (H2 - rc + qy / l * rc); } }
+    return [x, y];
+  };
+
   const MODES = {
+    // Hi: the things Danko makes. The Frame Lab mark, an app, a website, design to code, and design components.
+    // Every form is drawn on the same u×v grid, so each point glides to its twin in the next form.
     hi: () => {
       const U = 56, V = 24;
+      const k = 2.05 / 28, P = (X, Y) => [(X - 20) * k, (20 - Y) * k];
+      const mark = tubeAlong([[P(26, 14), P(10, 14), P(10, 34)], [P(30, 6), P(30, 26), P(14, 26)]], 2 * k);
+      const code = tubeAlong([[[-.5, .46], [-.98, 0], [-.5, -.46]], [[.2, .64], [-.2, -.64]], [[.5, .46], [.98, 0], [.5, -.46]]], .085);
       const m = gridBase(U, V, {
-        idea(u, j) { const t = u * TAU, p = (j / (V - 1)) * Math.PI; return [Math.sin(p) * Math.cos(t), Math.cos(p), Math.sin(p) * Math.sin(t)]; },
-        loop(u, j) { const t = u * TAU, p = (j / V) * TAU, R = .74, r = .32; return [(R + r * Math.cos(p)) * Math.cos(t), r * Math.sin(p), (R + r * Math.cos(p)) * Math.sin(t)]; },
-        system(u, j) { const t = u * TAU - Math.PI, p = (j / (V - 1) - .5) * Math.PI, e = .22, s = .82; return [s * sp(Math.cos(p), e) * sp(Math.cos(t), e), s * sp(Math.sin(p), e), s * sp(Math.cos(p), e) * sp(Math.sin(t), e)]; },
-        problem(u, j) {
-          const t = u * TAU, a = knotC(t), b = knotC(t + .01);
-          let tx = b[0] - a[0], ty = b[1] - a[1], tz = b[2] - a[2]; const tl = Math.hypot(tx, ty, tz); tx /= tl; ty /= tl; tz /= tl;
-          let nx = tz, ny = 0, nz = -tx; const nl = Math.hypot(nx, nz) || 1; nx /= nl; nz /= nl;
-          const bx = ty * nz - tz * ny, by = tz * nx - tx * nz, bz = tx * ny - ty * nx;
-          const p = (j / V) * TAU, r = .16, c = Math.cos(p) * r, s = Math.sin(p) * r;
-          return [(a[0] + c * nx + s * bx) * 1.25, (a[1] + c * ny + s * by) * 1.25, (a[2] + c * nz + s * bz) * 1.25];
+        frame: (u, j) => mark(u, j, V),
+        // an app screen: photo, name, three rows and a tab bar, raised softly from the phone face
+        app(u, j) {
+          const [x, y] = panel(u, j, U, V, .54, 1.04, .2);
+          const ph = Math.max(0, 1 - Math.hypot(x, y - .48) / .27);
+          const z = -.08 * Math.cos(x / .54 * 1.57) * Math.cos(y / 1.04 * 1.57)
+            - .17 * Math.sqrt(ph * (2 - ph)) * (ph > 0 ? 1 : 0)
+            - .08 * (bump(x, y, 0, .08, .3, .03) + bump(x, y, 0, -.2, .38, .07) + bump(x, y, 0, -.44, .38, .07))
+            - .06 * bump(x, y, 0, -.88, .4, .03);
+          return [x, y, z];
+        },
+        // a website: browser bar, a headline block, a picture, three cards
+        web(u, j) {
+          const [x, y] = panel(u, j, U, V, 1.12, .74, .1);
+          const z = .05 * Math.cos(x / 1.12 * 1.57)
+            - .05 * bump(x, y, 0, .66, 1.1, .03, .03)
+            - .06 * bump(x, y, -.48, .3, .42, .16)
+            - .1 * bump(x, y, .58, .26, .34, .2, .08)
+            - .05 * (bump(x, y, -.72, -.42, .26, .18) + bump(x, y, 0, -.42, .26, .18) + bump(x, y, .72, -.42, .26, .18));
+          return [x, y, z];
+        },
+        code: (u, j) => code(u, j, V),
+        // design components: three layers pulled apart, like an exploded component (base, card, button)
+        parts(u, j) {
+          const layer = Math.floor(j / 8), r = (j % 8) / 7;
+          const [x, y] = panel(u, r * (V - 1), U, V, .62, .62, .16);
+          const top = layer === 2 ? .07 * bump(x, y, 0, -.24, .36, .1) + .06 * Math.max(0, 1 - Math.hypot(x, y - .16) / .22) : layer === 1 ? .04 * bump(x, y, 0, 0, .44, .44) : 0;
+          return [x * (1 - layer * .08), y * (1 - layer * .08), (layer - 1) * .46 - top];
         },
       });
-      m.live = (k, i, t, o) => {
-        if (k !== 'flow') return false;
-        const x = (m.un[i] - .5) * 2.3, z = (m.vn[i] * V / (V - 1) - .5) * 1.6;
-        o[0] = x; o[2] = z; o[1] = .2 * Math.sin(x * 2.6 + t * 1.7) * Math.cos(z * 2.4 - t * 1.1) + .1 * Math.sin(x * 5 - t * 2.3);
-        return true;
-      };
-      m.seq = [['mess', 1.1], ['idea', 2.6], ['problem', 2.6], ['mess', .9], ['system', 2.6], ['flow', 2.8], ['loop', 2.6]];
-      m.label = { idea: 'Idea', problem: 'Problem', system: 'System', flow: 'Flow', loop: 'Loop' };
-      m.rest = 'system';
+      m.seq = [['mess', 1.1], ['frame', 2.8], ['app', 2.6], ['web', 2.6], ['mess', .9], ['code', 2.6], ['parts', 2.8]];
+      m.label = { frame: 'Frame', app: 'App', web: 'Website', code: 'Code', parts: 'Components' };
+      m.rest = 'frame';
       return m;
     },
 
@@ -263,7 +309,7 @@
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     };
 
-    const ptr = { x: -9999, y: -9999, sx: -9999, sy: -9999, on: 0, k: 0 };
+    const ptr = { x: -9999, y: -9999, sx: -9999, sy: -9999, on: 0, k: 0, h0: 0, hold: 0, held: false, ht: 0 };
     let ay = sway ? 0 : .6, ax = tilt, spin = sway ? 0 : .32, dragging = false, moved = 0, lx = 0, ly = 0, vy = 0, vx = 0;
     const rings = [];
     const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
@@ -276,7 +322,9 @@
       t += dt;
       if (!still && !morphing && t > holdUntil) { step = step + 1 >= SEQ.length ? (M.loopFrom || 0) : step + 1; go(SEQ[step][0]); }
       lastDt = dt;
-      ptr.k += ((ptr.on ? 1 : 0) - ptr.k) * .1;
+      // touch hold: the push grows and opens wider the longer a finger stays down
+      ptr.hold = ptr.h0 ? Math.min(1, (performance.now() - ptr.h0) / 900) : ptr.hold * .9;
+      ptr.k += ((ptr.on ? 1 + ptr.hold * 1.3 : 0) - ptr.k) * .1;
       ptr.sx += (ptr.x - ptr.sx) * .2; ptr.sy += (ptr.y - ptr.sy) * .2;
       if (!dragging) {
         // flat forms (portrait, map) sway and drift back to face the viewer; round forms keep spinning
@@ -285,7 +333,7 @@
       }
       const cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
       rot = [cy, sy, cx, sx];
-      const R = S * .6;
+      const R = S * (.6 + ptr.hold * .35);
       let done = true;
       for (let i = 0; i < N; i++) {
         live(cur, i, t, o);
@@ -370,6 +418,7 @@
     const at = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     host.addEventListener('pointermove', (e) => {
       const [x, y] = at(e); ptr.x = x; ptr.y = y; if (ptr.sx < -999) { ptr.sx = x; ptr.sy = y; } ptr.on = 1;
+      if (e.pointerType !== 'mouse' && ptr.h0) { const dx = x - lx; moved += Math.abs(dx) + Math.abs(y - ly); ay += dx * .01; vy = dx * .6; lx = x; ly = y; }  // finger: swipe sideways to spin
       if (dragging) { const dx = x - lx, dy = y - ly; moved += Math.abs(dx) + Math.abs(dy); ay += dx * .01; ax = Math.max(-1.2, Math.min(1.2, ax + dy * .01)); vy = dx * .6; vx = dy * .3; lx = x; ly = y; }
       if (still) frame(0);
     });
@@ -377,9 +426,19 @@
     host.addEventListener('pointerdown', (e) => {
       const [x, y] = at(e); lx = x; ly = y; moved = 0;
       if (e.pointerType === 'mouse') { dragging = true; host.classList.add('is-drag'); }
-      else { ptr.x = x; ptr.y = y; ptr.sx = x; ptr.sy = y; ptr.on = 1; clearTimeout(ptr.tm); ptr.tm = setTimeout(() => { ptr.on = 0; }, 900); }
+      else {
+        ptr.x = x; ptr.y = y; ptr.sx = x; ptr.sy = y; ptr.on = 1; ptr.h0 = performance.now(); ptr.held = false;
+        clearTimeout(ptr.ht); ptr.ht = setTimeout(() => { ptr.held = true; rings.push({ x: ptr.x, y: ptr.y, t }); if (navigator.vibrate) navigator.vibrate(8); }, 320);
+      }
     });
+    const endTouch = () => { clearTimeout(ptr.ht); const held = ptr.held; ptr.h0 = 0; ptr.held = false; ptr.on = 0; return held; };
+    host.addEventListener('pointercancel', (e) => { if (e.pointerType !== 'mouse') endTouch(); });
     window.addEventListener('pointerup', (e) => {
+      if (e.pointerType !== 'mouse' && ptr.h0) {
+        const held = endTouch();
+        // let go after a hold: a burst and a flick of spin, no scramble
+        if (held) { rings.push({ x: ptr.x, y: ptr.y, t }); vy += 18; if (still) frame(0); return; }
+      }
       const was = dragging; dragging = false; host.classList.remove('is-drag');
       if (!host.contains(e.target) || moved > 6) return;
       if (!was && e.pointerType === 'mouse') return;
