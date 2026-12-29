@@ -600,7 +600,112 @@ const arrowText = (ctx, txt, x, y) => {
     // rulers on the right and bottom edges. Dots near the pointer (or a tap) turn the project accent,
     // and a click's ring sweeps through them.
     const topo = !!cv.closest('.fx-hero');
+    // ---------- Project marks for the hero lattice ----------
+    // Each project gets a tiny drawing of something it is about, about 16 px across, drawn in thin line.
+    const ACC2 = (getComputedStyle(host).getPropertyValue('--bp2') || '').trim() || HOT;
+    // hovered marks take the colour of the glow under them: the top-right colour fading into the
+    // bottom-left one (swapped where the header swaps its glows), lifted a little so dark colours still read
+    const rgbOf = (v) => v.split(',').map(Number);
+    const swapped = host.classList.contains('fx-case--swap');
+    const cTR = rgbOf(swapped ? ACC2 : HOT), cBL = rgbOf(swapped ? HOT : ACC2);
+    const under = (x, y) => {
+      const a = Math.hypot((W - x) / W, y / H), b = Math.hypot(x / W, (H - y) / H), k = a / (a + b || 1);
+      return cTR.map((v, i) => Math.round((v + (cBL[i] - v) * k) * 0.78 + 255 * 0.22)).join(',');
+    };
+    const hs1 = (v) => { const r = Math.sin(v * 127.1 + 311.7) * 43758.5453; return r - Math.floor(r); };
+    const S = (c, f) => { c.beginPath(); f(); c.stroke(); };
+    let pSeed = 0; for (const ch of (cv.dataset.bp || location.pathname)) pSeed = (pSeed * 31 + ch.charCodeAt(0)) % 9973;
+    const DOT = (c, x, y) => { c.beginPath(); c.arc(x, y, 1.8, 0, 7); c.fill(); };
+    const DASH = (c, x, y) => S(c, () => { c.moveTo(x - 4, y); c.lineTo(x + 4, y); });
+    const PLUS = (c, x, y) => S(c, () => { c.moveTo(x - 3.5, y); c.lineTo(x + 3.5, y); c.moveTo(x, y - 3.5); c.lineTo(x, y + 3.5); });
+    const RING = (c, x, y) => S(c, () => c.arc(x, y, 3, 0, 7));
+    const MOTIF = {
+      plus: { draw: (c, x, y) => S(c, () => { c.moveTo(x - 3.5, y); c.lineTo(x + 3.5, y); c.moveTo(x, y - 3.5); c.lineTo(x, y + 3.5); }) },
+      // MotaMeet: mota rings, an icon dot inside some, like interests on the picker
+      mota: { draw: (c, x, y, n) => { S(c, () => c.arc(x, y, 6, 0, 7)); if (n > .5) { c.beginPath(); c.arc(x, y, 2, 0, 7); c.fill(); } } },
+      // Moti: keyframes on Rive timeline tracks, with a playhead running across
+      moti: {
+        rows: true,
+        under: (c, W, H, t, side) => {
+          for (let y = 96; y < H; y += 96) { c.fillStyle = `rgba(244,244,241,${.035})`; c.fillRect(0, y - .5, W, 1); }
+          const px = ((t * 46) % (W + 200)) - 100;
+          c.fillStyle = `rgba(${HOT},.22)`; c.fillRect(px, 0, 1, H);
+          c.beginPath(); c.moveTo(px - 5, 0); c.lineTo(px + 6, 0); c.lineTo(px + .5, 8); c.closePath(); c.fill();
+        },
+        draw: (c, x, y, n) => { c.beginPath(); c.moveTo(x, y - 5); c.lineTo(x + 5, y); c.lineTo(x, y + 5); c.lineTo(x - 5, y); c.closePath(); n > .45 ? c.fill() : c.stroke(); },
+      },
+      // Sofascore: attack momentum bars, up for home and down for away
+      sofascore: { draw: (c, x, y, n, t) => { for (let k = -2; k <= 2; k++) { const v = hs1(n * 50 + k) * (.6 + .4 * Math.sin(t * .8 + n * 9 + k)); const h = 2 + v * 8, up = hs1(n * 80 + k) > .4; c.fillRect(x + k * 3 - 1, up ? y - h : y, 2, h); } } },
+      // GT Sport Auto: slanted speed strokes
+      gt: { draw: (c, x, y) => S(c, () => { for (let k = 0; k < 3; k++) { c.moveTo(x - 8 + k * 4, y + 5); c.lineTo(x - 2 + k * 4, y - 5); } }) },
+      // OPG Balenović: honeycomb cells
+      hive: { draw: (c, x, y, n) => { S(c, () => { for (let k = 0; k < 6; k++) { const a = Math.PI / 3 * k + Math.PI / 6; c[k ? 'lineTo' : 'moveTo'](x + 7 * Math.cos(a), y + 7 * Math.sin(a)); } c.closePath(); }); } },
+      // We-Dentify: chat bubbles
+      bubble: { draw: (c, x, y, n) => S(c, () => { c.roundRect ? c.roundRect(x - 7, y - 5, 14, 9, 4) : c.rect(x - 7, y - 5, 14, 9); const s = n > .5 ? 1 : -1; c.moveTo(x + s * 2, y + 4); c.lineTo(x + s * 4, y + 8); c.lineTo(x + s * 5, y + 4); }) },
+      // LitPix: lightbox slides, photo frames with a lit centre
+      slides: { draw: (c, x, y, n) => { S(c, () => c.rect(x - 7, y - 5, 14, 10)); if (n > .55) c.fillRect(x - 4, y - 2, 8, 4); } },
+      // Porthop: waves
+      wave: { draw: (c, x, y, n, t) => S(c, () => { for (let k = 0; k <= 16; k++) { const xx = x - 8 + k, yy = y + 2.5 * Math.sin(k * .8 + t * 1.4 + n * 6); k ? c.lineTo(xx, yy) : c.moveTo(xx, yy); } }) },
+      // Domality: roofs, the home outline
+      home: { draw: (c, x, y) => S(c, () => { c.moveTo(x - 7, y - 1); c.lineTo(x, y - 7); c.lineTo(x + 7, y - 1); c.moveTo(x - 5, y - 2.5); c.lineTo(x - 5, y + 6); c.lineTo(x + 5, y + 6); c.lineTo(x + 5, y - 2.5); }) },
+      // Diamonds in Glass: faceted stones
+      gem: { draw: (c, x, y) => S(c, () => { c.moveTo(x - 7, y - 2); c.lineTo(x - 4, y - 6); c.lineTo(x + 4, y - 6); c.lineTo(x + 7, y - 2); c.lineTo(x, y + 7); c.closePath(); c.moveTo(x - 7, y - 2); c.lineTo(x + 7, y - 2); c.moveTo(x - 2, y - 6); c.lineTo(x, y + 7); c.lineTo(x + 2, y - 6); }) },
+      // Med Control Evaluation: a pulse line
+      pulse: { wide: true, draw: (c, x, y) => S(c, () => { c.moveTo(x - 12, y); c.lineTo(x - 4, y); c.lineTo(x - 2, y - 6); c.lineTo(x + 1, y + 6); c.lineTo(x + 3, y - 2); c.lineTo(x + 5, y); c.lineTo(x + 12, y); }) },
+      // MCE logo: the lens in the c
+      lens: { draw: (c, x, y) => { S(c, () => c.arc(x, y, 6.5, .6, Math.PI * 2 - .6)); S(c, () => c.arc(x, y, 2.6, 0, 7)); } },
+      // Nolte: the N on its grid
+      nmark: { draw: (c, x, y) => S(c, () => { c.moveTo(x - 5, y + 6); c.lineTo(x - 5, y - 6); c.lineTo(x + 5, y + 6); c.lineTo(x + 5, y - 6); }) },
+      // OneTech: circuit traces ending in a pad
+      trace: { draw: (c, x, y, n) => { const s = n > .5 ? 1 : -1; S(c, () => { c.moveTo(x - 8, y + 5 * s); c.lineTo(x - 2, y + 5 * s); c.lineTo(x + 4, y - 1 * s); c.lineTo(x + 4, y - 4 * s); }); S(c, () => c.arc(x + 4, y - 6 * s, 2, 0, 7)); } },
+      // Temple GCSE: exam ticks
+      tick: { draw: (c, x, y) => S(c, () => { c.moveTo(x - 6, y); c.lineTo(x - 2, y + 4); c.lineTo(x + 6, y - 5); }) },
+      // Other logos and Frame Lab identity: vector anchor points with their handles
+      anchor: { draw: (c, x, y, n) => { const a = n * 3; S(c, () => { c.moveTo(x - 9 * Math.cos(a), y - 9 * Math.sin(a)); c.lineTo(x + 9 * Math.cos(a), y + 9 * Math.sin(a)); }); c.fillRect(x - 2, y - 2, 4, 4); S(c, () => { c.arc(x - 9 * Math.cos(a), y - 9 * Math.sin(a), 1.6, 0, 7); }); S(c, () => { c.arc(x + 9 * Math.cos(a), y + 9 * Math.sin(a), 1.6, 0, 7); }); } },
+      // Design system: token swatches in a row
+      swatch: { draw: (c, x, y, n) => { for (let k = -1; k <= 1; k++) { const on = hs1(n * 30 + k) > .55; S(c, () => (c.roundRect ? c.roundRect(x + k * 6 - 2.5, y - 2.5, 5, 5, 1) : c.rect(x + k * 6 - 2.5, y - 2.5, 5, 5))); if (on) c.fillRect(x + k * 6 - 2.5, y - 2.5, 5, 5); } } },
+      // Interceptor vs Pedestrian: little delta-wing ships
+      ship: { draw: (c, x, y) => S(c, () => { c.moveTo(x - 7, y + 5); c.lineTo(x, y - 7); c.lineTo(x + 7, y + 5); c.lineTo(x, y + 2); c.closePath(); }) },
+      // Možda dogodine: music notes
+      note: { draw: (c, x, y) => { S(c, () => { c.moveTo(x + 2, y + 4); c.lineTo(x + 2, y - 7); c.lineTo(x + 7, y - 5); }); c.beginPath(); c.ellipse(x - 0.5, y + 4.5, 2.8, 2.1, -0.4, 0, 7); c.fill(); } },
+      // Shots animated: play buttons
+      play: { draw: (c, x, y, n) => { S(c, () => { c.moveTo(x - 3, y - 5); c.lineTo(x + 5, y); c.lineTo(x - 3, y + 5); c.closePath(); }); if (n > .6) S(c, () => c.arc(x + 0.5, y, 8.5, 0, 7)); } },
+      // Design to code: a tag
+      code: { draw: (c, x, y) => S(c, () => { c.moveTo(x - 4, y - 5); c.lineTo(x - 9, y); c.lineTo(x - 4, y + 5); c.moveTo(x + 4, y - 5); c.lineTo(x + 9, y); c.lineTo(x + 4, y + 5); c.moveTo(x + 2, y - 6); c.lineTo(x - 2, y + 6); }) },
+    };
+    const companions = {
+      mota: [DOT, RING], moti: [], sofascore: [DOT, DASH], gt: [DASH], hive: [DOT], bubble: [DOT, RING], slides: [DOT, DASH],
+      wave: [DOT, DASH], home: [DOT, PLUS], gem: [DOT, PLUS], pulse: [PLUS, DOT], lens: [DOT, RING], nmark: [PLUS, DASH],
+      trace: [DOT, DASH], tick: [PLUS, DOT], anchor: [PLUS, DOT], swatch: [RING, DOT], code: [DASH, DOT], plus: [DOT], ship: [DOT, DASH], note: [DOT, PLUS], play: [RING, DOT],
+    };
+    for (const k in companions) if (MOTIF[k]) MOTIF[k].alt = companions[k];
+    MOTIF.ship.spin = true; MOTIF.gem.spin = false; MOTIF.hive.spin = true; MOTIF.trace.spin = true;
+    Object.assign(MOTIF, {
+      'design-system': MOTIF.swatch, 'design-to-code': MOTIF.code,
+      motameet: MOTIF.mota, 'motameet-app': MOTIF.mota, 'motameet-identity': MOTIF.mota,
+      'gt-sport-auto': MOTIF.gt, 'opg-balenovic': MOTIF.hive, 'we-dentify': MOTIF.bubble, 'we-dentify-identity': MOTIF.bubble,
+      litpix: MOTIF.slides, porthop: MOTIF.wave, domality: MOTIF.home, 'diamonds-in-glass': MOTIF.gem,
+      'med-control-evaluation': MOTIF.pulse, 'mce-identity': MOTIF.lens, 'nolte-identity': MOTIF.nmark, onetech: MOTIF.trace,
+      'temple-gcse': MOTIF.tick, 'interceptor-vs-pedestrian': MOTIF.ship, 'mozda-dogodine': MOTIF.note, 'shots-animated': MOTIF.play, 'other-logos': MOTIF.anchor, 'frame-lab-identity': MOTIF.anchor,
+    });
+
+    // text boxes in the hero (back link, title, label, lead), re-measured twice a second; the
+    // pattern drops to a third of its strength behind them, with a soft 24 px edge
+    let txt = [], txtT = -9;
+    const measureTxt = () => {
+      const o = cv.getBoundingClientRect();
+      txt = [...host.querySelectorAll('.case-hero > :not(.case-meta)')].map((el) => {
+        const r = el.getBoundingClientRect();
+        return [r.left - o.left - 16, r.top - o.top - 12, r.right - o.left + 16, r.bottom - o.top + 12];
+      });
+    };
+    const veil = (x, y) => {
+      let d = 99;
+      for (const b of txt) d = Math.min(d, Math.max(b[0] - x, x - b[2], b[1] - y, y - b[3]));
+      return d <= 0 ? 0.32 : d >= 24 ? 1 : 0.32 + 0.68 * (d / 24);
+    };
     const drawTopo = () => {
+      if (t - txtT > 0.5) { measureTxt(); txtT = t; }
       const hot = (x, y) => {
         let a = 0;
         if (pointer.k > 0.02) a = Math.max(0, 1 - Math.hypot(x - pointer.sx, y - pointer.sy) / (small ? 150 : 220)) * pointer.k;
@@ -611,16 +716,36 @@ const arrowText = (ctx, txt, x, y) => {
         return a;
       };
       const side = (x) => (small ? 0.75 : 0.35 + 0.65 * Math.min(1, Math.max(0, (x / W - 0.2) / 0.4)));
-      // lattice: dots every 24 px, a "+" every 4th crossing, softly faded at the top and bottom
-      const g = 24;
+      // lattice: dots every 24 px; about four in ten of the 48 px crossings carry one of the project's
+      // marks (its main mark most often, sometimes a smaller companion), nudged off the grid, sized and
+      // ordered at random per page, with a slow wave of light running across them
+      const g = 24, mk = MOTIF[cv.dataset.bp] || MOTIF.plus, alts = mk.alt || [];
+      ctx.lineWidth = 1; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      if (mk.under) mk.under(ctx, W, H, t, side);
       for (let y = g, j = 1; y < H; y += g, j++) {
         const fy = Math.min(1, (H - y) / (H * 0.25)) * Math.min(1, y / (H * 0.2));
         for (let x = g, i = 1; x < W; x += g, i++) {
-          const base = 0.1 * side(x) * fy, h = hot(x, y);
+          const v = veil(x, y), base = 0.1 * side(x) * fy * v, h = hot(x, y) * v;
           if (base + h < 0.01) continue;
-          ctx.fillStyle = h > 0.04 ? `rgba(${HOT},${Math.min(0.8, base + h * 0.7)})` : `rgba(244,244,241,${base})`;
-          if (i % 4 === 0 && j % 4 === 0) { ctx.fillRect(x - 3, y - 0.5, 7, 1); ctx.fillRect(x - 0.5, y - 3, 1, 7); }
-          else ctx.fillRect(x - 0.5, y - 0.5, 1.2, 1.2);
+          const r = (k) => hs1(i * 7.13 + j * 3.71 + k * 1.618 + pSeed);
+          const slot = mk.rows ? j % 4 === 0 && i % 2 === 0 && r(0) < 0.5 : i % 2 === 0 && j % 2 === 0 && r(0) < 0.42;
+          if (!slot) {
+            ctx.fillStyle = h > 0.04 ? `rgba(${under(x, y)},${Math.min(0.8, base + h * 0.7)})` : `rgba(244,244,241,${base * 0.5})`;
+            ctx.fillRect(x - 0.5, y - 0.5, 1.2, 1.2);
+            continue;
+          }
+          const n = r(1), wave = 0.75 + 0.25 * Math.sin(t * 0.7 - (x + y) * 0.006);
+          const draw = alts.length && r(2) > 0.66 ? alts[Math.floor(r(3) * alts.length)] : mk.draw;
+          const al = Math.min(0.75, base * 1.15 * wave + h * 0.8);
+          const tint = r(4) < 0.14;
+          const col = h > 0.04 ? under(x, y) : tint ? ACC2 : '244,244,241';
+          ctx.strokeStyle = ctx.fillStyle = `rgba(${col},${tint && h <= 0.04 ? Math.min(0.6, al * 1.6) : al})`;
+          const z = (small ? 1.2 : 1.45) * (0.72 + r(5) * 0.56);
+          const jx = mk.rows ? 0 : (r(6) - 0.5) * 16, jy = mk.rows ? 0 : (r(7) - 0.5) * 16;
+          ctx.save(); ctx.translate(x + jx, y + jy); ctx.scale(z, z); if (mk.spin) ctx.rotate(r(8) * Math.PI * 2);
+          ctx.lineWidth = 1.1 / z;
+          draw(ctx, 0, 0, n, t);
+          ctx.restore();
         }
       }
       // rulers: right and bottom edges, a tick every 8 px, longer every 40, a mono label every 160
