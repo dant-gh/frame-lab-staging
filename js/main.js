@@ -185,6 +185,23 @@ document.querySelectorAll('.slideshow').forEach((show) => {
   const count = show.querySelector('.slideshow-count');
   if (slides.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let i = 0;
+  // Keep the caption as tall as its longest text, so the page never changes height while it
+  // plays (scroll anchoring would nudge the page and the hide-on-scroll header would jump)
+  const box = cap && cap.closest('figcaption');
+  if (box) {
+    let lastW = 0;
+    const reserve = () => {
+      if (box.offsetWidth === lastW) return;
+      lastW = box.offsetWidth; box.style.minHeight = '';
+      let max = 0;
+      slides.forEach((s) => { setCap(cap, s.dataset.cap || s.alt); max = Math.max(max, box.offsetHeight); });
+      setCap(cap, slides[i].dataset.cap || slides[i].alt);
+      box.style.minHeight = max + 'px';
+    };
+    reserve();
+    window.addEventListener('resize', reserve);
+    if (document.fonts) document.fonts.ready.then(() => { lastW = 0; reserve(); });
+  }
   setInterval(() => {
     slides[i].classList.remove('is-active');
     i = (i + 1) % slides.length;
