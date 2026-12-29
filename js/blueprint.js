@@ -576,15 +576,8 @@ const arrowText = (ctx, txt, x, y) => {
     const mono = '9px ui-monospace, SFMono-Regular, Menlo, monospace';
     const fade = (x) => (small ? 0.6 : 0.5 + 0.5 * Math.min(1, Math.max(0, (x / W - 0.35) / 0.3)));
 
-    const draw = () => {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      pointer.k += ((pointer.on ? 1 : 0) - pointer.k) * 0.08;
-      pointer.sx += (pointer.x - pointer.sx) * 0.15; pointer.sy += (pointer.y - pointer.sy) * 0.15;
-      for (let i = ripples.length - 1; i >= 0; i--) if (t - ripples[i].t0 > 2.4) ripples.splice(i, 1);
-      const R = small ? 150 : 230;
-      const px = (pointer.sx - W / 2) * pointer.k, py = (pointer.sy - H / 2) * pointer.k;
-
+    // plain blueprint grid (dark story bands outside the hero)
+    const drawGrid = () => {
       ctx.lineWidth = 1;
       ctx.strokeStyle = 'rgba(244,244,241,0.025)';
       ctx.beginPath();
@@ -600,6 +593,63 @@ const arrowText = (ctx, txt, x, y) => {
         ctx.moveTo(x0, y); ctx.lineTo(W, y);
       }
       ctx.stroke();
+    };
+
+    // ---------- Hero: measuring stage ----------
+    // A technical backdrop for the dotted 3D objects: a faint dot lattice with "+" marks and measuring
+    // rulers on the right and bottom edges. Dots near the pointer (or a tap) turn the project accent,
+    // and a click's ring sweeps through them.
+    const topo = !!cv.closest('.fx-hero');
+    const drawTopo = () => {
+      const hot = (x, y) => {
+        let a = 0;
+        if (pointer.k > 0.02) a = Math.max(0, 1 - Math.hypot(x - pointer.sx, y - pointer.sy) / (small ? 150 : 220)) * pointer.k;
+        for (const rp of ripples) {
+          const age = t - rp.t0, band = 1 - Math.min(1, Math.abs(Math.hypot(x - rp.x, y - rp.y) - age * 420) / 70);
+          if (band > 0) a = Math.max(a, band * (1 - age / 2.4));
+        }
+        return a;
+      };
+      const side = (x) => (small ? 0.75 : 0.35 + 0.65 * Math.min(1, Math.max(0, (x / W - 0.2) / 0.4)));
+      // lattice: dots every 24 px, a "+" every 4th crossing, softly faded at the top and bottom
+      const g = 24;
+      for (let y = g, j = 1; y < H; y += g, j++) {
+        const fy = Math.min(1, (H - y) / (H * 0.25)) * Math.min(1, y / (H * 0.2));
+        for (let x = g, i = 1; x < W; x += g, i++) {
+          const base = 0.1 * side(x) * fy, h = hot(x, y);
+          if (base + h < 0.01) continue;
+          ctx.fillStyle = h > 0.04 ? `rgba(${HOT},${Math.min(0.8, base + h * 0.7)})` : `rgba(244,244,241,${base})`;
+          if (i % 4 === 0 && j % 4 === 0) { ctx.fillRect(x - 3, y - 0.5, 7, 1); ctx.fillRect(x - 0.5, y - 3, 1, 7); }
+          else ctx.fillRect(x - 0.5, y - 0.5, 1.2, 1.2);
+        }
+      }
+      // rulers: right and bottom edges, a tick every 8 px, longer every 40, a mono label every 160
+      if (!small) {
+        ctx.fillStyle = 'rgba(244,244,241,0.16)'; ctx.font = mono; ctx.textAlign = 'right';
+        for (let y = 0, n = 0; y < H; y += 8, n++) {
+          const L = n % 20 === 0 ? 12 : n % 5 === 0 ? 7 : 3;
+          ctx.fillRect(W - 1 - L, y, L, 1);
+          if (n % 20 === 0 && y > 100 && y < H - 40) ctx.fillText(String(y).padStart(4, '0'), W - 18, y + 3);
+        }
+        ctx.textAlign = 'left';
+        for (let x = 0, n = 0; x < W; x += 8, n++) {
+          const L = n % 20 === 0 ? 12 : n % 5 === 0 ? 7 : 3;
+          ctx.fillRect(x, H - 1 - L, 1, L);
+          if (n % 20 === 0 && x > 40 && x < W - 80) ctx.fillText(String(x).padStart(4, '0'), x + 4, H - 6);
+        }
+      }
+    };
+
+    const draw = () => {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      pointer.k += ((pointer.on ? 1 : 0) - pointer.k) * 0.08;
+      pointer.sx += (pointer.x - pointer.sx) * 0.15; pointer.sy += (pointer.y - pointer.sy) * 0.15;
+      for (let i = ripples.length - 1; i >= 0; i--) if (t - ripples[i].t0 > 2.4) ripples.splice(i, 1);
+      const R = small ? 150 : 230;
+      const px = (pointer.sx - W / 2) * pointer.k, py = (pointer.sy - H / 2) * pointer.k;
+
+      if (topo) drawTopo(); else drawGrid();
 
       for (const e of els) {
         // parallax stays well inside the gap between parts, so they never touch
