@@ -664,19 +664,22 @@ const arrowText = (ctx, txt, x, y) => {
       anchor: { draw: (c, x, y, n) => { const a = n * 3; S(c, () => { c.moveTo(x - 9 * Math.cos(a), y - 9 * Math.sin(a)); c.lineTo(x + 9 * Math.cos(a), y + 9 * Math.sin(a)); }); c.fillRect(x - 2, y - 2, 4, 4); S(c, () => { c.arc(x - 9 * Math.cos(a), y - 9 * Math.sin(a), 1.6, 0, 7); }); S(c, () => { c.arc(x + 9 * Math.cos(a), y + 9 * Math.sin(a), 1.6, 0, 7); }); } },
       // Design system: token swatches in a row
       swatch: { draw: (c, x, y, n) => { for (let k = -1; k <= 1; k++) { const on = hs1(n * 30 + k) > .55; S(c, () => (c.roundRect ? c.roundRect(x + k * 6 - 2.5, y - 2.5, 5, 5, 1) : c.rect(x + k * 6 - 2.5, y - 2.5, 5, 5))); if (on) c.fillRect(x + k * 6 - 2.5, y - 2.5, 5, 5); } } },
+      // Frame Lab identity: the logomark's L strokes, turned in quarter steps, sitting between the grid dots
+      ell: { draw: (c, x, y, n) => { const q = Math.floor(n * 4) * Math.PI / 2, cs = Math.cos(q), sn = Math.sin(q), R = (a, b) => [x + a * cs - b * sn, y + a * sn + b * cs];
+        const p0 = R(6, -5), p1 = R(-5, -5), p2 = R(-5, 7); S(c, () => { c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.lineTo(p2[0], p2[1]); }); } },
       // Interceptor vs Pedestrian: little delta-wing ships
       ship: { draw: (c, x, y) => S(c, () => { c.moveTo(x - 7, y + 5); c.lineTo(x, y - 7); c.lineTo(x + 7, y + 5); c.lineTo(x, y + 2); c.closePath(); }) },
       // Možda dogodine: music notes
       note: { draw: (c, x, y) => { S(c, () => { c.moveTo(x + 2, y + 4); c.lineTo(x + 2, y - 7); c.lineTo(x + 7, y - 5); }); c.beginPath(); c.ellipse(x - 0.5, y + 4.5, 2.8, 2.1, -0.4, 0, 7); c.fill(); } },
       // Shots animated: play buttons
-      play: { draw: (c, x, y, n) => { S(c, () => { c.moveTo(x - 3, y - 5); c.lineTo(x + 5, y); c.lineTo(x - 3, y + 5); c.closePath(); }); if (n > .6) S(c, () => c.arc(x + 0.5, y, 8.5, 0, 7)); } },
+      play: { draw: (c, x, y, n) => { S(c, () => { c.moveTo(x - 1.9, y - 4); c.lineTo(x + 4.1, y); c.lineTo(x - 1.9, y + 4); c.closePath(); }); if (n > .6) S(c, () => c.arc(x, y, 8.5, 0, 7)); } },
       // Design to code: a tag
       code: { draw: (c, x, y) => S(c, () => { c.moveTo(x - 4, y - 5); c.lineTo(x - 9, y); c.lineTo(x - 4, y + 5); c.moveTo(x + 4, y - 5); c.lineTo(x + 9, y); c.lineTo(x + 4, y + 5); c.moveTo(x + 2, y - 6); c.lineTo(x - 2, y + 6); }) },
     };
     const companions = {
       mota: [DOT, RING], moti: [], sofascore: [DOT, DASH], gt: [DASH], hive: [DOT], bubble: [DOT, RING], slides: [DOT, DASH],
       wave: [DOT, DASH], home: [DOT, PLUS], gem: [DOT, PLUS], pulse: [PLUS, DOT], lens: [DOT, RING], nmark: [PLUS, DASH],
-      trace: [DOT, DASH], tick: [PLUS, DOT], anchor: [PLUS, DOT], swatch: [RING, DOT], code: [DASH, DOT], plus: [DOT], ship: [DOT, DASH], note: [DOT, PLUS], play: [RING, DOT],
+      trace: [DOT, DASH], tick: [PLUS, DOT], anchor: [PLUS, DOT], swatch: [RING, DOT], code: [DASH, DOT], plus: [DOT], ship: [DOT, DASH], note: [DOT, PLUS], play: [RING, DOT], ell: [DOT],
     };
     for (const k in companions) if (MOTIF[k]) MOTIF[k].alt = companions[k];
     MOTIF.ship.spin = true; MOTIF.gem.spin = false; MOTIF.hive.spin = true; MOTIF.trace.spin = true;
@@ -686,7 +689,7 @@ const arrowText = (ctx, txt, x, y) => {
       'gt-sport-auto': MOTIF.gt, 'opg-balenovic': MOTIF.hive, 'we-dentify': MOTIF.bubble, 'we-dentify-identity': MOTIF.bubble,
       litpix: MOTIF.slides, porthop: MOTIF.wave, domality: MOTIF.home, 'diamonds-in-glass': MOTIF.gem,
       'med-control-evaluation': MOTIF.pulse, 'mce-identity': MOTIF.lens, 'nolte-identity': MOTIF.nmark, onetech: MOTIF.trace,
-      'temple-gcse': MOTIF.tick, 'interceptor-vs-pedestrian': MOTIF.ship, 'mozda-dogodine': MOTIF.note, 'shots-animated': MOTIF.play, 'other-logos': MOTIF.anchor, 'frame-lab-identity': MOTIF.anchor,
+      'temple-gcse': MOTIF.tick, 'interceptor-vs-pedestrian': MOTIF.ship, 'mozda-dogodine': MOTIF.note, 'shots-animated': MOTIF.play, 'other-logos': MOTIF.anchor, 'frame-lab-identity': MOTIF.ell,
     });
 
     // text boxes in the hero (back link, title, label, lead), re-measured twice a second; the
