@@ -484,7 +484,8 @@ document.querySelectorAll('.carousel').forEach((c) => {
   const place = () => {
     if (!header) { nav.style.top = '0px'; return; }
     const hidden = header.classList.contains('is-hidden');
-    if (!hidden || !hh) hh = header.offsetHeight;
+    // tuck 1 px under the header so fractional heights (3x phones) and its hairline never show a gap
+    if (!hidden || !hh) hh = Math.max(0, Math.floor(header.getBoundingClientRect().height) - 1);
     nav.style.top = hh + 'px';
     nav.style.transform = hidden ? `translateY(${-hh}px)` : '';
   };
