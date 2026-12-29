@@ -4249,3 +4249,6 @@ h3.case-sub.reveal { margin-top: clamp(16px, 2vw, 28px); }
   .site-header.is-scrolled .nav a:hover, .site-header.is-scrolled .nav a[aria-current="page"] { color: #0B0B0C; }
 }
 @media (max-width: 720px) { .site-header.is-scrolled:not(.menu-open) .menu-btn { color: #0B0B0C; } }
+/* Section tabs move with the header as one piece (same transform, timing and easing) */
+.case-nav { transition: transform .45s var(--ease); will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .case-nav { transition: none; } }

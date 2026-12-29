@@ -478,10 +478,19 @@ document.querySelectorAll('.carousel').forEach((c) => {
   const nav = document.querySelector('.case-nav');
   if (!nav) return;
   const row = nav.firstElementChild, links = [...nav.querySelectorAll('a')], secs = links.map((a) => document.getElementById(a.hash.slice(1)));
-  let cur = null, ticking = false;
+  let cur = null, ticking = false, hh = 0;
+  // the bar rides with the header as one piece: it sits right under it, and when the header slides away
+  // it slides up by the same height, with the same timing, in the same frame
+  const place = () => {
+    if (!header) { nav.style.top = '0px'; return; }
+    const hidden = header.classList.contains('is-hidden');
+    if (!hidden || !hh) hh = header.offsetHeight;
+    nav.style.top = hh + 'px';
+    nav.style.transform = hidden ? `translateY(${-hh}px)` : '';
+  };
   const update = () => {
     ticking = false;
-    nav.style.top = header && !header.classList.contains('is-hidden') ? header.offsetHeight + 'px' : '0px';
+    place();
     let on = null;
     secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.35) on = links[i]; });
     if (on === cur) return;
@@ -491,7 +500,7 @@ document.querySelectorAll('.carousel').forEach((c) => {
   };
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
-  if (header) new MutationObserver(req).observe(header, { attributes: true, attributeFilter: ['class'] });
+  if (header) new MutationObserver(() => { place(); req(); }).observe(header, { attributes: true, attributeFilter: ['class'] });
   update();
 })();
 

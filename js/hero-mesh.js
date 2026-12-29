@@ -72,6 +72,23 @@
       return [c[0] - ty * cn, c[1] + tx * cn, sn];
     };
   };
+  // like tubeAlong, but with sharp mitred corners, so the Frame reads exactly like the flat logomark.
+  // Samples are shared out per segment so one lands exactly on every corner (the square tip is a real point).
+  const tubeSquare = (paths, r, U, e = .35) => {
+    const segs = []; let L = 0;
+    paths.forEach((pts, pi) => { for (let q = 0; q < pts.length - 1; q++) { const [ax, ay] = pts[q], [bx, by] = pts[q + 1], l = Math.hypot(bx - ax, by - ay); segs.push({ pi, ax, ay, bx, by, l, tx: (bx - ax) / l, ty: (by - ay) / l }); L += l; } });
+    let left = U; segs.forEach((g, i) => { g.n = i === segs.length - 1 ? left : Math.max(2, Math.round(g.l / L * U)); left -= g.n; });
+    let c0 = 0; segs.forEach((g) => { g.i0 = c0; c0 += g.n; });
+    return (u, j, V) => {
+      const i = Math.round(u * U), si = Math.max(0, segs.findIndex((g) => i >= g.i0 && i < g.i0 + g.n)), g = segs[si];
+      const p = (j / V) * TAU, cn = sp(Math.cos(p), e) * r, sn = sp(Math.sin(p), e) * r;
+      const w = Math.min(2 * r, g.l / 2), nxt = segs[si + 1] && segs[si + 1].pi === g.pi ? segs[si + 1] : null, prv = segs[si - 1] && segs[si - 1].pi === g.pi ? segs[si - 1] : null;
+      let s = (i - g.i0) / g.n * g.l;
+      if (nxt && s > g.l - w) { const a = cn * (-nxt.ty * g.tx + nxt.tx * g.ty); s = g.l - w + (s - (g.l - w)) / w * (w + a); }
+      else if (prv && s < w) { const b = cn * (-prv.ty * g.tx + prv.tx * g.ty); s = b + s / w * (w - b); }
+      return [g.ax + g.tx * s - g.ty * cn, g.ay + g.ty * s + g.tx * cn, sn];
+    };
+  };
   const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   // a soft raised box on a flat panel: 1 inside, easing to 0 over `soft` at the edges
   const bump = (x, y, cx, cy, w, h, soft = .05) => sstep(w + soft, w, Math.abs(x - cx)) * sstep(h + soft, h, Math.abs(y - cy));
@@ -89,7 +106,7 @@
     hi: () => {
       const U = 56, V = 24;
       const k = 2.05 / 28, P = (X, Y) => [(X - 20) * k, (20 - Y) * k];
-      const mark = tubeAlong([[P(26, 14), P(10, 14), P(10, 34)], [P(30, 6), P(30, 26), P(14, 26)]], 2 * k);
+      const mark = tubeSquare([[P(26, 14), P(10, 14), P(10, 34)], [P(30, 6), P(30, 26), P(14, 26)]], 2 * k, U);
       const code = tubeAlong([[[-.5, .46], [-.98, 0], [-.5, -.46]], [[.2, .64], [-.2, -.64]], [[.5, .46], [.98, 0], [.5, -.46]]], .085);
       const m = gridBase(U, V, {
         frame: (u, j) => mark(u, j, V),
@@ -132,6 +149,7 @@
       m.seq = [['mess', 1.1], ['frame', 2.8], ['app', 2.6], ['web', 2.6], ['mess', .9], ['code', 2.6], ['system', 2.8], ['parts', 2.8]];
       m.label = { frame: 'Frame', app: 'App', web: 'Website', code: 'Code', system: 'Design system', parts: 'Components' };
       m.rest = 'frame';
+      m.face = ['frame'];
       return m;
     },
 
@@ -335,8 +353,13 @@
       ptr.sx += (ptr.x - ptr.sx) * .2; ptr.sy += (ptr.y - ptr.sy) * .2;
       if (!dragging) {
         // flat forms (portrait, map) sway and drift back to face the viewer; round forms keep spinning
-        if (sway) ay += ((yaw[cur] || 0) + Math.sin(t * .45) * sway - ay) * .03 + vy * dt; else ay += (spin + vy) * dt;
-        ax += vx * dt; vy *= .95; vx *= .95; ax += (tilt + (sway ? Math.sin(t * .31) * .03 : 0) - ax) * .02;
+        // forms that must read like the real thing (the Frame Lab mark) turn to face the viewer and only sway,
+        // so they are never seen from behind, mirrored
+        const face = M.face && M.face.includes(cur);
+        if (sway) ay += ((yaw[cur] || 0) + Math.sin(t * .45) * sway - ay) * .03 + vy * dt;
+        else if (face && !dragging) ay += (Math.round(ay / TAU) * TAU + Math.sin(t * .5) * .3 - ay) * .04 + vy * dt;
+        else ay += (spin + vy) * dt;
+        ax += vx * dt; vy *= .95; vx *= .95; ax += ((face ? .12 : tilt) + (sway ? Math.sin(t * .31) * .03 : 0) - ax) * .02;
       }
       const cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
       rot = [cy, sy, cx, sx];
@@ -471,7 +494,7 @@
     const wake = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(loop); };
     let rt;
     window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); if (still) frame(0); }, 120); });
-    if (still) { cur = M.rest; if (cap && LABEL[cur]) cap.textContent = LABEL[cur]; frame(0); return; }
+    if (still) { cur = M.rest; if (M.face && M.face.includes(cur)) { ay = 0; ax = .12; } if (cap && LABEL[cur]) cap.textContent = LABEL[cur]; frame(0); return; }
     go(SEQ[0][0]);
     host.hxShow = (k) => { const n = SEQ.findIndex((q) => q[0] === k); if (n >= 0) { step = n; go(k); holdUntil = t + 60; } };
     new IntersectionObserver(([en]) => { visible = en.isIntersecting; wake(); }).observe(host);
